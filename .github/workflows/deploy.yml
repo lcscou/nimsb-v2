@@ -19,5 +19,5 @@ jobs:
         port: 65002
         local_path: ./wordpress/wp-content/themes/unl/
         remote_path: ./websites/3j3jD8aLY/public_html/wp-content/themes/
-        sftp_only: true
+        # sftp_only: true
         password: ${{ secrets.PASSWORD }}
