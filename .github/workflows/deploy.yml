@@ -12,12 +12,11 @@ jobs:
     #   uses: php-actions/composer@v6
       
     - name: 📂 Sync files
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      uses: wlixcc/SFTP-Deploy-Action@v1.2.6
       with:
-        protocol: ftps
         port: 65002
         server: ${{ secrets.SERVER }}
         username: ${{ secrets.USERNAME }}
         password: ${{ secrets.PASSWORD }}
-        local-dir: ./wordpress/wp-content/themes/unl/
-        server-dir: ./home/u206228481/websites/3j3jD8aLY/public_html/wp-content/themes/unl/
+        local_path: ./wordpress/wp-content/themes/unl/
+        server_path: ./home/u206228481/websites/3j3jD8aLY/public_html/wp-content/themes/unl/
