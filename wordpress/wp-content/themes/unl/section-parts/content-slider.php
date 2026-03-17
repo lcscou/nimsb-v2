@@ -3,11 +3,16 @@ $sectionTitle = get_sub_field('titulo_seccao');
 $tipo = get_sub_field('tipo');
 $slides = get_sub_field('slides');
 
+if (!is_array($slides)) {
+    $slides = array();
+}
+
 $bg_image = '';
 $bg_color = '';
 $not_after = '';
 
 $general_bg = get_sub_field('image_background');
+$general_bg_url = is_array($general_bg) ? ($general_bg['url'] ?? '') : (is_string($general_bg) ? $general_bg : '');
 
 /**
  * Estilos
@@ -20,6 +25,8 @@ $spaces = $estilos['spaces'];
 
 
 $bg_clip = get_sub_field('video_de_fundo');
+$bg_clip_url = is_array($bg_clip) ? ($bg_clip['url'] ?? '') : (is_string($bg_clip) ? $bg_clip : '');
+$bg_clip_title = is_array($bg_clip) ? ($bg_clip['title'] ?? '') : '';
 
 //Text Color
 $color = '';
@@ -77,8 +84,8 @@ if ($size != "full" && $sectionTitle) {
 }
 ?>
 
-<?php if ($size == "full" || $general_bg != "") : ?>
-    <div <?php echo $id_fluid; ?> class="slider__section container-fluid container-fluid-slider g-0 <?php echo $background . $color; ?> <?php echo $pTop . $pBottom . $pStart . $pEnd . $mTop . $mBottom . $mStart . $mEnd; ?> <?php echo (!empty($general_bg) ? "slider__section--bg" : ""); ?>" style="background-image: url(<?php echo $general_bg['url']; ?>); background-position: center; background-repeat: no-repeat; background-size: cover;">
+<?php if ($size == "full" || $general_bg_url != "") : ?>
+    <div <?php echo $id_fluid; ?> class="slider__section container-fluid container-fluid-slider g-0 <?php echo $background . $color; ?> <?php echo $pTop . $pBottom . $pStart . $pEnd . $mTop . $mBottom . $mStart . $mEnd; ?> <?php echo (!empty($general_bg_url) ? "slider__section--bg" : ""); ?>" style="background-image: url(<?php echo esc_url($general_bg_url); ?>); background-position: center; background-repeat: no-repeat; background-size: cover;">
     <?php endif; ?>
     <?php if ($size != "full") : ?>
         <div <?php echo $id_container; ?> class="slider__section container slide-container <?php echo $background . $color; ?> <?php echo $pTop . $pBottom . $pStart . $pEnd . $mTop . $mBottom . $mStart . $mEnd; ?> ">
@@ -102,22 +109,29 @@ if ($size != "full" && $sectionTitle) {
                     <?php
                     $index = 0;
                     foreach ($slides as $slide) :
-                        if ($slide['opcoes_de_background']['imagem_de_background']) {
-                            $bg_image = 'background-image: url(' . $slide['opcoes_de_background']['imagem_de_background'] . '); background-position: center; background-repeat: no-repeat; background-size: cover;';
+                        if (!is_array($slide)) {
+                            $index++;
+                            continue;
+                        }
+                        $slide_bg_opts = isset($slide['opcoes_de_background']) && is_array($slide['opcoes_de_background']) ? $slide['opcoes_de_background'] : array();
+                        $slide_bg_img = $slide_bg_opts['imagem_de_background'] ?? '';
+                        $slide_bg_color = $slide_bg_opts['cor_do_background'] ?? '';
+                        if ($slide_bg_img) {
+                            $bg_image = 'background-image: url(' . $slide_bg_img . '); background-position: center; background-repeat: no-repeat; background-size: cover;';
                             $bg_color = 'background-color: transparent; ';
                             $not_after = 'not_after';
                         }
-                        if ($slide['opcoes_de_background']['cor_do_background']) {
-                            $bg_color = 'background-color: ' . $slide['opcoes_de_background']['cor_do_background'] . '; ';
+                        if ($slide_bg_color) {
+                            $bg_color = 'background-color: ' . $slide_bg_color . '; ';
                         }
-                        $colunas = $slide['grupo_colunas']['colunas'];
+                        $colunas = isset($slide['grupo_colunas']['colunas']) && is_array($slide['grupo_colunas']['colunas']) ? $slide['grupo_colunas']['colunas'] : array();
                     ?>
                         <div class="col-12 col-sm-6 col-md-4 col-list mb-4 px-3">
                             <div class="inner-post post-list" style="height: 100%;">
                                 <div class="inner-radius overflow-hidden" style="height: 100%;">
                                     <div class="thumbnail">
-                                        <a href="<?php echo $slide['link_slide']; ?>">
-                                            <img src="<?php echo $slide['imagem']['sizes']['horizontal']; ?>" alt="<?php echo $slide['imagem']['title']; ?>">
+                                        <a href="<?php echo esc_url($slide['link_slide'] ?? '#'); ?>">
+                                            <img src="<?php echo esc_url($slide['imagem']['sizes']['horizontal'] ?? ''); ?>" alt="<?php echo esc_attr($slide['imagem']['title'] ?? ''); ?>">
                                         </a>
                                     </div>
                                     <?php foreach ($colunas as $coluna) : ?>
@@ -135,38 +149,46 @@ if ($size != "full" && $sectionTitle) {
             </div>
         <?php else : ?>
 
-            <?php if ($bg_clip) : ?>
-                <?php if (pathinfo($bg_clip, PATHINFO_EXTENSION) == 'gif') : ?>
-                    <img src="<?php echo $bg_clip; ?>" alt="<?php echo $bg_clip['title']; ?>" class="slider__section--bg-clip">
+            <?php if ($bg_clip_url) : ?>
+                <?php if (pathinfo($bg_clip_url, PATHINFO_EXTENSION) == 'gif') : ?>
+                    <img src="<?php echo esc_url($bg_clip_url); ?>" alt="<?php echo esc_attr($bg_clip_title); ?>" class="slider__section--bg-clip">
                     <?php // Else if it's youtube add an iframe with the link 
                     ?>
-                <?php elseif (strpos($bg_clip, 'youtube') !== false) : ?>
-                    <iframe src="<?php echo $bg_clip; ?>" class="slider__section--bg-clip" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <?php elseif (strpos($bg_clip_url, 'youtube') !== false) : ?>
+                    <iframe src="<?php echo esc_url($bg_clip_url); ?>" class="slider__section--bg-clip" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <?php // Else if it's vimeo add an iframe with the link 
                     ?>
-                <?php elseif (strpos($bg_clip, 'vimeo') !== false) : ?>
-                    <iframe src="<?php echo $bg_clip; ?>" class="slider__section--bg-clip" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                <?php elseif (strpos($bg_clip_url, 'vimeo') !== false) : ?>
+                    <iframe src="<?php echo esc_url($bg_clip_url); ?>" class="slider__section--bg-clip" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
                     <?php // Else if it's a video add a video tag 
                     ?>
                 <?php else : ?>
                     <video autoplay muted loop playsinline preload="auto" class="slider__section--bg-clip">
-                        <source src="<?php echo $bg_clip; ?>" type="video/mp4">
+                        <source src="<?php echo esc_url($bg_clip_url); ?>" type="video/mp4">
                     </video>
                 <?php endif; ?>
             <?php endif; ?>
 
             <?php $index = 0; foreach ($slides as $slide) :
-                if ($slide['opcoes_de_background']['imagem_de_background'] && !$bg_clip) {
-                    $bg_image = 'background-image: url(' . $slide['opcoes_de_background']['imagem_de_background']['sizes']['banner-homepage'] . '); background-position: center; background-repeat: no-repeat; background-size: cover;';
+                if (!is_array($slide)) {
+                    $index++;
+                    continue;
+                }
+                $slide_bg_opts = isset($slide['opcoes_de_background']) && is_array($slide['opcoes_de_background']) ? $slide['opcoes_de_background'] : array();
+                $slide_bg_img = $slide_bg_opts['imagem_de_background'] ?? null;
+                $slide_bg_color = $slide_bg_opts['cor_do_background'] ?? '';
+                if ($slide_bg_img && !$bg_clip_url) {
+                    $slide_bg_banner = is_array($slide_bg_img) ? ($slide_bg_img['sizes']['banner-homepage'] ?? ($slide_bg_img['url'] ?? '')) : $slide_bg_img;
+                    $bg_image = 'background-image: url(' . $slide_bg_banner . '); background-position: center; background-repeat: no-repeat; background-size: cover;';
                     $bg_color = 'background-color: transparent; ';
                     $not_after = 'not_after';
                 }
-                if ($slide['opcoes_de_background']['cor_do_background']) {
-                    $bg_color = 'background-color: ' . $slide['opcoes_de_background']['cor_do_background'] . '; ';
+                if ($slide_bg_color) {
+                    $bg_color = 'background-color: ' . $slide_bg_color . '; ';
                 }
 
-                $link_slide =  $slide['link_slide'];
-                $colunas = $slide['grupo_colunas']['colunas'];
+                $link_slide = $slide['link_slide'] ?? '';
+                $colunas = isset($slide['grupo_colunas']['colunas']) && is_array($slide['grupo_colunas']['colunas']) ? $slide['grupo_colunas']['colunas'] : array();
             ?>
                 <div class="slide-index-<?php echo $index; ?> row slider g-0 py-5 align-items-center w-100" link_slide="<?php echo $link_slide; ?>" style="<?php echo $bg_image . '' . $bg_color; ?>">
                     <div class="col-12 ">

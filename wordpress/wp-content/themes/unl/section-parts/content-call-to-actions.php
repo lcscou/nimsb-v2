@@ -5,6 +5,8 @@ $call_to_actions = get_sub_field('call_to_action');
 $background = get_sub_field('background');
 $template = get_sub_field('template');
 $call_list = get_sub_field('call_to_actions');
+$link = null;
+$btn_plus = '';
 
 $btn_icon = get_home_url() . '/wp-content/uploads/2024/01/btn-plus.svg';
 
@@ -78,8 +80,14 @@ if($background){
                     $background_image = wp_get_attachment_image_src(get_post_thumbnail_id($call), "call_to_action");
                     $background_color = get_field('cor_de_background', $call);
                     $titulo = get_the_title($call);
-                    $content = the_content($call);
+                    $raw_excerpt = get_the_excerpt($call);
+                    $content = '';
+                    if (!empty($raw_excerpt)) {
+                        $content = wp_kses_post(wpautop(wp_trim_words($raw_excerpt, 20, '...')));
+                    }
                     $link = get_field('link', $call);
+                    $link_url = is_array($link) ? ($link['url'] ?? get_the_permalink($call)) : (is_string($link) ? $link : get_the_permalink($call));
+                    $link_target = is_array($link) ? ($link['target'] ?? '_self') : '_self';
 
                     $size_arr = end($count_arr);
 
@@ -124,7 +132,7 @@ if($background){
 
                     <?php else : ?>
                         <div class="call-col col-12 col-sm-6 col-xl-<?php echo $size_col ?> mb-0 mb-md-3">
-                                <a class="call__card--link d-block text-decoration-none" href="<?php echo $link ? $link['url'] : get_the_permalink($call); ?>" style="height: 100%;" target="<?php echo $link['target']; ?>">
+                                <a class="call__card--link d-block text-decoration-none" href="<?php echo esc_url($link_url); ?>" style="height: 100%;" target="<?php echo esc_attr($link_target); ?>">
                                 <?php if ($background_image) : ?>
                                     <div class="call-before-bg-img">
                                         <div class="inner-container call-bg-image position-relative d-block">
@@ -132,7 +140,7 @@ if($background){
                                         </div>
                                     </div>
                                     <div class="content py-3 px-2">
-                                        <?php echo $content; ?>
+                                     
                                         <?php if ($titulo) : ?>
                                             <h3 class="call__card--title fs-6"><?php echo $titulo; ?></h3>
                                         <?php endif; ?>
@@ -140,7 +148,9 @@ if($background){
                                 <?php else :  ?>
                                     <div class="inner-container position-relative d-block <?php echo $template; ?>">
                                         <div class="content  bg-white">
-                                            <?php echo $content; ?>
+                                            <?php if (!empty($content)) : ?>
+                                                <?php echo $content; ?>
+                                            <?php endif; ?>
                                             <?php if ($titulo) : ?>
                                                 <span class="fs-6 fw-bold c-green"><?php echo $titulo; ?></span>
                                             <?php endif; ?>
