@@ -1,0 +1,49 @@
+/*! ADMIN Queue Styles
+---------------------------------------------- */
+
+.sortable{
+
+    padding: 1.5rem;
+    background-color: #fff;
+}
+
+.sortable .list-group-item{
+
+    border: 1px solid #dcdcde;
+    position: relative;
+    padding: 10px 15px;
+    height: auto;
+    min-height: 20px;
+    max-width: 382px;
+    line-height: 2.30769230;
+    overflow: hidden;
+    word-wrap: break-word;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.53846153;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-right: 13em;
+    background-color: #f6f7f7;
+    cursor: pointer;
+}
+
+.sortable .link{
+
+    text-decoration: none;
+    font-size: .9rem;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 1rem;
+    background: #000;
+    color: #fff;
+}
+
+.sortable .link svg{
+
+    fill: #fff;
+}
