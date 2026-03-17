@@ -19,4 +19,4 @@ jobs:
         username: ${{ secrets.USERNAME }}
         password: ${{ secrets.PASSWORD }}
         local_path: ./wordpress/wp-content/themes/unl/
-        server_path: ./home/u206228481/websites/3j3jD8aLY/public_html/wp-content/themes/unl/
+        remote_path: ./home/u206228481/websites/3j3jD8aLY/public_html/wp-content/themes/unl/
