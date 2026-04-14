@@ -438,10 +438,18 @@
       });
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
+      console.log("link clicked");
+      console.log(link);
       if (!mobileMediaQuery.matches) {
         return;
       }
-      resetDesktopMenuState();
+      const parentItem = link.closest(".n__menu-item");
+      if (!parentItem) {
+        return;
+      }
+      const isOpen = parentItem.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      // resetDesktopMenuState();
     });
   });
   submenuToggles.forEach((toggle) => {
