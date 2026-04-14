@@ -505,7 +505,7 @@
 .n__header li:hover,
 .n__header a:hover {
   color: var(--highlight-teal) !important;
-  font-weight: 300;
+  font-weight: 300 !important;
   /* opacity: 0.9 ; */
 }
 
