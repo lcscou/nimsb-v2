@@ -125,7 +125,8 @@ add_action('after_setup_theme', 'unl_content_width', 0);
  *
  * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
  */
-function unl_widgets_init(){
+function unl_widgets_init()
+{
 	register_sidebar(
 		array(
 			'name'          => esc_html__('Sidebar', 'unl'),
@@ -159,9 +160,10 @@ function unl_scripts()
 	wp_enqueue_style('unl-style', get_stylesheet_uri(), array(), _S_VERSION);
 	wp_style_add_data('unl-style', 'rtl', 'replace');
 	wp_enqueue_style('flickity', get_template_directory_uri() . '/css/flickity.css', array(), _S_VERSION);
+	wp_enqueue_style('header', get_template_directory_uri() . '/css/header.css', array(), _S_VERSION);
 
 	wp_enqueue_script('unl-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
-	wp_enqueue_script('flickity', get_template_directory_uri() . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true); 
+	wp_enqueue_script('flickity', get_template_directory_uri() . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true);
 	wp_enqueue_script('flickity-fade', get_template_directory_uri() . '/js/flickity-fade.js', array('flickity'), _S_VERSION, true);
 	wp_enqueue_script('equalheight', get_template_directory_uri() . '/js/jquery.equalheight.min.js', array('jquery'), _S_VERSION, true);
 	wp_enqueue_script('inview', get_template_directory_uri() . '/js/jquery.inview.min.js', array('jquery'), _S_VERSION, true);
@@ -175,7 +177,7 @@ add_action('wp_enqueue_scripts', 'unl_scripts');
 
 /**
  * Implement the Custom Header feature.
- */ 
+ */
 require get_template_directory() . '/inc/custom-header.php';
 
 /**
@@ -435,35 +437,36 @@ add_filter('get_the_archive_title_prefix', '__return_empty_string');
 // add_action('init', 'eventosCat_hierarchical_taxonomy', 0);
 // function eventosCat_hierarchical_taxonomy(){
 
-	$labels = array(
-		'name' => _x('Categoria', 'taxonomy general name'),
-		'singular_name' => _x('Categoria', 'taxonomy singular name'),
-		'search_items' =>  __('Search Categoria'),
-		'all_items' => __('All Categoria'),
-		'parent_item' => __('Parent Categoria'),
-		'parent_item_colon' => __('Parent Categoria:'),
-		'edit_item' => __('Edit Categoria'),
-		'update_item' => __('Update Categoria'),
-		'add_new_item' => __('Add New Categoria'),
-		'new_item_name' => __('New Categoria Name'),
-		'menu_name' => __('Taxonomias'),
-	);
+$labels = array(
+	'name' => _x('Categoria', 'taxonomy general name'),
+	'singular_name' => _x('Categoria', 'taxonomy singular name'),
+	'search_items' =>  __('Search Categoria'),
+	'all_items' => __('All Categoria'),
+	'parent_item' => __('Parent Categoria'),
+	'parent_item_colon' => __('Parent Categoria:'),
+	'edit_item' => __('Edit Categoria'),
+	'update_item' => __('Update Categoria'),
+	'add_new_item' => __('Add New Categoria'),
+	'new_item_name' => __('New Categoria Name'),
+	'menu_name' => __('Taxonomias'),
+);
 
-	register_taxonomy('eventosCat', array('eventos'), array(
-		'hierarchical' => true,
-		'labels' => $labels,
-		'show_ui' => true,
-		'show_in_rest' => true,
-		'show_admin_column' => true,
-		'query_var' => true,
-		'rewrite' => array('slug' => 'eventos-category'),
-	));
+register_taxonomy('eventosCat', array('eventos'), array(
+	'hierarchical' => true,
+	'labels' => $labels,
+	'show_ui' => true,
+	'show_in_rest' => true,
+	'show_admin_column' => true,
+	'query_var' => true,
+	'rewrite' => array('slug' => 'eventos-category'),
+));
 // }
 
 
 
 //Call to action
-function custom_post_type_call_to_action(){
+function custom_post_type_call_to_action()
+{
 	// Set UI labels for Custom Post Type
 	$labels = array(
 		'name'                => _x('Call to action', 'Post Type General Name', 'lumiar'),
@@ -505,11 +508,12 @@ function custom_post_type_call_to_action(){
 	);
 	register_post_type('call_to_action', $args);
 }
-add_action('init', 'custom_post_type_call_to_action', 0); 
+add_action('init', 'custom_post_type_call_to_action', 0);
 
 
 //Calls
-function custom_post_type_calls(){
+function custom_post_type_calls()
+{
 	// Set UI labels for Custom Post Type
 	$labels = array(
 		'name'                => _x('Calls', 'Post Type General Name', 'lumiar'),
@@ -557,129 +561,132 @@ add_action('init', 'custom_post_type_calls', 0);
 /**
  * Crop Thumbnails
  */
-add_action( 'after_setup_theme', 'my_adjust_image_sizes' );
-function my_adjust_image_sizes() {
-    add_image_size( 'banner-homepage', 1920, 630, true );
-    add_image_size( 'horizontal', 1920, 1080, true );
-    add_image_size( 'horizontal-artigos', 1920, 650, true );
-    add_image_size( 'artigos', 450, 250, true );  
-    add_image_size( 'pessoas', 200, 250, true );  
-    add_image_size( 'call_to_action', 506, 430, true );  
-    add_image_size( 'call_to_action_images', 650, 400, true );  
-    add_image_size( 'artigos_lista', 560, 560, true );   
+add_action('after_setup_theme', 'my_adjust_image_sizes');
+function my_adjust_image_sizes()
+{
+	add_image_size('banner-homepage', 1920, 630, true);
+	add_image_size('horizontal', 1920, 1080, true);
+	add_image_size('horizontal-artigos', 1920, 650, true);
+	add_image_size('artigos', 450, 250, true);
+	add_image_size('pessoas', 200, 250, true);
+	add_image_size('call_to_action', 506, 430, true);
+	add_image_size('call_to_action_images', 650, 400, true);
+	add_image_size('artigos_lista', 560, 560, true);
 }
 
 /**
  * Breadcrumbs
  */
 
- function the_breadcrumb() {
+function the_breadcrumb()
+{
 
-    $sep = ' > ';
+	$sep = ' > ';
 
-    if (!is_front_page()) {
+	if (!is_front_page()) {
 
-        echo '<div class="breadcrumbs">';
-        echo '<a href="';
-        echo get_option('home');
-        echo '">';
-        // bloginfo('name');
+		echo '<div class="breadcrumbs">';
+		echo '<a href="';
+		echo get_option('home');
+		echo '">';
+		// bloginfo('name');
 		echo __('home', 'unl');
-        echo '</a>' . $sep;
+		echo '</a>' . $sep;
 
-        if (is_category() || is_single() ){
+		if (is_category() || is_single()) {
 			// print_r(get_the_category());
-            // the_category(' > ');
+			// the_category(' > ');
 			echo '<a href="/media-centre/news/">' .  __('News', 'unl') . '</a>';
-        } elseif (is_archive() || is_single()){
-            if ( is_day() ) {
-                printf( __( '%s', 'text_domain' ), get_the_date() );
-            } elseif ( is_month() ) {
-                printf( __( '%s', 'text_domain' ), get_the_date( _x( 'F Y', 'monthly archives date format', 'text_domain' ) ) );
-            } elseif ( is_year() ) {
-                printf( __( '%s', 'text_domain' ), get_the_date( _x( 'Y', 'yearly archives date format', 'text_domain' ) ) );
-            } else {
-                _e( 'Blog Archives', 'text_domain' );
-            }
-        }
+		} elseif (is_archive() || is_single()) {
+			if (is_day()) {
+				printf(__('%s', 'text_domain'), get_the_date());
+			} elseif (is_month()) {
+				printf(__('%s', 'text_domain'), get_the_date(_x('F Y', 'monthly archives date format', 'text_domain')));
+			} elseif (is_year()) {
+				printf(__('%s', 'text_domain'), get_the_date(_x('Y', 'yearly archives date format', 'text_domain')));
+			} else {
+				_e('Blog Archives', 'text_domain');
+			}
+		}
 
-        if (is_single()) {
-            echo $sep;
-            the_title();
-        }
+		if (is_single()) {
+			echo $sep;
+			the_title();
+		}
 
-        if (is_page()) {
-            echo the_title();
-        }
+		if (is_page()) {
+			echo the_title();
+		}
 
-        if (is_home()){
-            global $post;
-            $page_for_posts_id = get_option('page_for_posts');
-            if ( $page_for_posts_id ) { 
-                $post = get_post($page_for_posts_id);
-                setup_postdata($post);
-                the_title();
-                rewind_posts();
-            }
-        }
+		if (is_home()) {
+			global $post;
+			$page_for_posts_id = get_option('page_for_posts');
+			if ($page_for_posts_id) {
+				$post = get_post($page_for_posts_id);
+				setup_postdata($post);
+				the_title();
+				rewind_posts();
+			}
+		}
 
-        echo '</div>';
-    }
+		echo '</div>';
+	}
 }
 
 // Breadcrumbs
-function custom_wp_breadcrumbs() {
-    // Get the current post/page ID
-    $post_id = get_queried_object_id();
-    // Get the menu locations
-    $menu_locations = get_nav_menu_locations();
-    // Get the primary menu ID
-    $menu_id = $menu_locations['menu-pages'];
-    // Get the menu items
-    $menu_items = wp_get_nav_menu_items($menu_id);
-    // Get the current menu item
-    $current_menu_item = null;
-    $parent_menu_items = array();
-    // Find current menu item and its parents
-    foreach ($menu_items as $menu_item) {
-        if ($menu_item->object_id == $post_id) {
-            $current_menu_item = $menu_item;
-            // Get all parent menu items
-            $parent_id = $menu_item->menu_item_parent;
-            while ($parent_id != 0) {
-                foreach ($menu_items as $parent_item) {
-                    if ($parent_item->ID == $parent_id) {
-                        array_unshift($parent_menu_items, $parent_item);
-                        $parent_id = $parent_item->menu_item_parent;
-                        break;
-                    }
-                }
-            }
-            break;
-        }
-    }
-    
-    // Output the breadcrumbs
-    echo '<ul class="breadcrumbs list-unstyled p-0 m-0 d-inline-flex flex-wrap">';
-    echo "<li><a href='" . get_option('home') . "'>" . __('Home', 'unl') . "</a></li>";
-    
-    // Output parent menu items
-    foreach ($parent_menu_items as $item) {
-        echo ' <span class="separator d-block ms-2 c-gray">></span> ';
-        echo '<li class="ms-2"><span style="color: var(--blue); text-decoration: none; font-size: .8rem; text-transform: uppercase;">';
-        echo esc_html($item->title);
-        echo '</span></li>';
-    }
-    
-    // Output current page
-    if ($post_id) {
-        echo ' <span class="separator d-block ms-2 c-gray">></span> ';
-        echo '<li class="ms-2"><span style="color: var(--blue); text-decoration: none; font-size: .8rem; text-transform: uppercase;">';
-        echo get_the_title($post_id);
-        echo '</span></li>';
-    }
-    
-    echo '</ul>';
+function custom_wp_breadcrumbs()
+{
+	// Get the current post/page ID
+	$post_id = get_queried_object_id();
+	// Get the menu locations
+	$menu_locations = get_nav_menu_locations();
+	// Get the primary menu ID
+	$menu_id = $menu_locations['menu-pages'];
+	// Get the menu items
+	$menu_items = wp_get_nav_menu_items($menu_id);
+	// Get the current menu item
+	$current_menu_item = null;
+	$parent_menu_items = array();
+	// Find current menu item and its parents
+	foreach ($menu_items as $menu_item) {
+		if ($menu_item->object_id == $post_id) {
+			$current_menu_item = $menu_item;
+			// Get all parent menu items
+			$parent_id = $menu_item->menu_item_parent;
+			while ($parent_id != 0) {
+				foreach ($menu_items as $parent_item) {
+					if ($parent_item->ID == $parent_id) {
+						array_unshift($parent_menu_items, $parent_item);
+						$parent_id = $parent_item->menu_item_parent;
+						break;
+					}
+				}
+			}
+			break;
+		}
+	}
+
+	// Output the breadcrumbs
+	echo '<ul class="breadcrumbs list-unstyled p-0 m-0 d-inline-flex flex-wrap">';
+	echo "<li><a href='" . get_option('home') . "'>" . __('Home', 'unl') . "</a></li>";
+
+	// Output parent menu items
+	foreach ($parent_menu_items as $item) {
+		echo ' <span class="separator d-block ms-2 c-gray">></span> ';
+		echo '<li class="ms-2"><span style="color: var(--blue); text-decoration: none; font-size: .8rem; text-transform: uppercase;">';
+		echo esc_html($item->title);
+		echo '</span></li>';
+	}
+
+	// Output current page
+	if ($post_id) {
+		echo ' <span class="separator d-block ms-2 c-gray">></span> ';
+		echo '<li class="ms-2"><span style="color: var(--blue); text-decoration: none; font-size: .8rem; text-transform: uppercase;">';
+		echo get_the_title($post_id);
+		echo '</span></li>';
+	}
+
+	echo '</ul>';
 }
 
 
