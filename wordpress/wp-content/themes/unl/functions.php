@@ -194,6 +194,11 @@ require get_template_directory() . '/inc/template-functions.php';
 require get_template_directory() . '/inc/customizer.php';
 
 /**
+ * Custom menu walker.
+ */
+require get_template_directory() . '/inc/nimsb-menu-walker.php';
+
+/**
  * Load Jetpack compatibility file.
  */
 if (defined('JETPACK__VERSION')) {
@@ -611,7 +616,7 @@ function my_adjust_image_sizes() {
             global $post;
             $page_for_posts_id = get_option('page_for_posts');
             if ( $page_for_posts_id ) { 
-                $post = get_page($page_for_posts_id);
+                $post = get_post($page_for_posts_id);
                 setup_postdata($post);
                 the_title();
                 rewind_posts();
