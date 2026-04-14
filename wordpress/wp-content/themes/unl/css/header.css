@@ -505,3 +505,7 @@
   font-weight: 300 !important;
   /* opacity: 0.9 !important; */
 }
+
+.nimsb-search{
+    z-index: 32;
+}
