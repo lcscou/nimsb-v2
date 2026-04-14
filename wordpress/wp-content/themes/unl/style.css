@@ -7558,8 +7558,7 @@ body.n__menu-open {
 .n__header .n__nav-panel {
   display: flex;
   align-items: center;
-
-  font-family: var(--font-title);
+  font-family: "video light", serif;
   gap: 12px;
 }
 
@@ -7616,7 +7615,11 @@ body.n__menu-open {
   position: relative;
   padding: 0;
   margin: 0;
-  gap: 15px;
+  gap: 5px;
+}
+.n__header li.menu-item a {
+  padding: 0;
+
 }
 
 .n__header .n__nav-panel > .n__menu > .n__menu-item {
@@ -7635,12 +7638,14 @@ body.n__menu-open {
 .n__header .n__nav-panel > .n__menu > .n__menu-item > .n__submenu-toggle,
 .n__header .n__nav-panel > .n__menu > .n__menu-item > .n__sub-menu {
   position: relative;
+  
   z-index: 1;
 }
 
 .n__header .n__menu-link {
   text-decoration: none;
   color: var(--white);
+  
   font-size: 13px;
 }
 
@@ -7691,7 +7696,7 @@ body.n__menu-open {
   position: absolute;
   top: 100%;
   left: 0;
-
+font-family: var(--font-text);
   margin: 0;
   padding: 40px 0 30px;
   display: block;
