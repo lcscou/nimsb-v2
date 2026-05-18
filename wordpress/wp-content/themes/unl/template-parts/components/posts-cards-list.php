@@ -99,18 +99,21 @@ if (!function_exists('unl_archive_news_build_page_url')) {
                             </a>
 
                             <div class="archive-news-card__content">
-                                <p class="archive-news-card__date text-uppercase" aria-label="<?php echo esc_attr(get_the_date()); ?>">
-                                    <span class="day"><?php echo esc_html(get_the_date('d')); ?></span>
-                                    <span class="month"><?php echo esc_html(get_the_date('M')); ?></span>
-                                    <span class="year"><?php echo esc_html(get_the_date('Y')); ?></span>
-                                </p>
+                                <div class="archive-news-card__header">
+                                    <p class="archive-news-card__date text-uppercase" aria-label="<?php echo esc_attr(get_the_date()); ?>">
+                                        <span class="day"><?php echo esc_html(get_the_date('d')); ?></span>
+                                        <span class="month"><?php echo esc_html(get_the_date('M')); ?></span>
+                                        <span class="year"><?php echo esc_html(get_the_date('Y')); ?></span>
+                                    </p>
 
-                                <div class="archive-news-card__text">
-                                    <h3 class="archive-news-card__title">
-                                        <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                                    </h3>
-                                    <p class="archive-news-card__excerpt"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 26, '...')); ?></p>
+                                    <div class="archive-news-card__text">
+                                        <h3 class="archive-news-card__title">
+                                            <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                                        </h3>
+                                    </div>
                                 </div>
+
+                                <p class="archive-news-card__excerpt"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 26, '...')); ?></p>
                             </div>
                         </div>
                     </article>
