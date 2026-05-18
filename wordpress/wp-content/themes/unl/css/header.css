@@ -512,3 +512,26 @@
 .nimsb-search {
   z-index: 32;
 }
+
+li.mega-menu-item a {
+  /* 	outline: 1px solid red; */
+  color: white !important;
+  margin-bottom: 5px;
+}
+
+ul.mega-sub-menu li.mega-menu-item {
+  /* 	 	outline: 1px solid red !important; */
+  margin-bottom: 5px !important;
+}
+
+.offset-about {
+  margin-left: 25% !important;
+}
+
+.n__header .n__header__logo img {
+  position: relative;
+  z-index: 32;
+  height: 100px;
+  max-width: 270px;
+  object-fit: contain;
+}
