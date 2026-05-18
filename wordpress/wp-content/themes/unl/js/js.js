@@ -240,10 +240,6 @@
       }
     });
 
-    $(".lupa").on("click", function () {
-      $(".search-mobile").toggleClass("active");
-    });
-
     //Menu Secundary
     // if (!$('body').hasClass("home")) {
     //     if ($('#primary-menu > li').hasClass('current-menu-parent')) {
