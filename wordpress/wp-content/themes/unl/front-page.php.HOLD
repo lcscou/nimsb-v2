@@ -1,0 +1,57 @@
+<?php get_header(); ?>
+
+<div class="n__hero">
+    <div class="container">
+
+        <div id="n__hero-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#n__hero-carousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#n__hero-carousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#n__hero-carousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col">
+                            <div class="n__card-carousel">CARD 01</div>
+                        </div>
+                        <div class="col">
+                            <div class="n__card-carousel n__card-carousel-maked">
+                                <div class="n__card-carousel-masked-wrapper">
+                                    <img src="https://mediumorchid-capybara-348184.hostingersite.com/wp-content/uploads/2026/01/IMG_5772-1-e1765647762712-1536x650-1-506x430.jpeg" alt="Card 01" class="n__card-carousel-masked-img">
+
+                                </div>
+                                <a href="#" class="btn btn-primary btn-md">READ MORE <svg style="margin-left: 13px;"
+                                        width="16" height="16" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 35.2 58.16">
+                                        <g fill="#fff" stroke-width="0px">
+                                            <path
+                                                d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
+                                        </g>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- <button class="carousel-control-prev" type="button" data-bs-target="#n__hero-carousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#n__hero-carousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button> -->
+        </div>
+        <video preload="metadata" src="<?php echo get_asset('cell-loop.webm'); ?>" autoplay muted loop></video>
+
+    </div>
+
+    <?php get_footer(); ?>
