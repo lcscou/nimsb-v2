@@ -3,7 +3,7 @@
     "title": "Research Groups",
     "menu_order": 0,
     "active": true,
-    "post_type": "research-group",
+    "post_type": "research-groups",
     "advanced_configuration": true,
     "import_source": "",
     "import_date": "",
@@ -71,7 +71,7 @@
         "custom-fields"
     ],
     "taxonomies": "",
-    "has_archive": false,
+    "has_archive": true,
     "has_archive_slug": "",
     "rewrite": {
         "permalink_rewrite": "post_type_key",
@@ -85,5 +85,5 @@
     "delete_with_user": false,
     "register_meta_box_cb": "",
     "enter_title_here": "",
-    "modified": 1780050496
+    "modified": 1780054043
 }
