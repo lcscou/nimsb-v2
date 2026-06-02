@@ -13,7 +13,7 @@ $closed_positions = get_sub_field('closed_positions');
             <div class="row">
                 <div class="col-12 mx-auto">
                     <div class="section-title mb-5 mt-5">
-                        <h2 class="fs-1 mx-auto pe-0 text-center text-black" style="font-weight: 900;"><?php echo $sectionTitle; ?></h2>
+                        <h2 class="fs-1 mx-auto pe-0 text-center text-black unl-heading"><?php echo $sectionTitle; ?></h2>
                     </div>
                 </div>
             </div>
@@ -25,12 +25,12 @@ $closed_positions = get_sub_field('closed_positions');
                 <!-- <div class="col-12 col-md-8 mx-auto"> -->
                 <div class="col-12 mx-auto">
                     <div class="inner-latest">
-                        <?php echo $title ? '<h2 class="text-blue mb-4">' . $title . '</h2>' : ''; ?>
+                        <?php echo $title ? '<h2 class="text-blue mb-4 unl-subheading">' . $title . '</h2>' : ''; ?>
                         <?php if ($latest_positions['positions']) : ?>
                             <?php foreach ($latest_positions['positions'] as $latest) : ?>
                                 <div class="lastest-box">
                                     <div class="lastest-box__content">
-                                        <h3 class="text-black fs-4" style="line-height: 1.3;"><?php echo $latest['titulo']; ?></h3>
+                                        <h3 class="text-black fs-4 unl-card-heading" style="line-height: 1.3;"><?php echo $latest['titulo']; ?></h3>
                                         <?php echo $latest['descricao']; ?>
                                         <?php echo $latest['link'] ? '<a href="' . $latest['link'] . '" class="btn btn-latest" target="_blank">' .  __('More details', 'unl') . '</a>' : ''; ?>
                                     </div>
@@ -56,7 +56,7 @@ $closed_positions = get_sub_field('closed_positions');
                 <!-- Panels Opens and Closed  -->
                 <div class="col-12 mx-auto">
                     <div class="inner-career">
-                        <h3 class="mb-5" style="color: #ddb5fa;"><?php echo __('OTHER POSITIONS', 'unl'); ?></h3>
+                        <h3 class="mb-5 unl-card-heading" style="color: #ddb5fa;"><?php echo __('OTHER POSITIONS', 'unl'); ?></h3>
 
                         <div class="botoes-career d-flex">
                             <?php if ($open_positions) {
@@ -66,7 +66,7 @@ $closed_positions = get_sub_field('closed_positions');
                                             <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
                                         </g>
                                     </svg>';
-                                echo '</p>'; 
+                                echo '</p>';
                             } ?>
                             <?php if ($closed_positions) {
 

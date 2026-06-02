@@ -50,9 +50,13 @@ $terms = get_terms(array(
         <div class="col-12 col-md-4 col-temas">
             <?php if ($sectionTitle) : ?>
                 <div class="section-title mb-5 d-flex flex-wrap align-items-center">
-                    <h2 class="text-uppercase c-dark-green fs-4" style="font-weight: 900;"><?php echo $sectionTitle; ?></h2>
+                    <h2 class="text-uppercase c-dark-green fs-4 unl-heading"><?php echo $sectionTitle; ?></h2>
                     <!-- <a href=""><?php print_r($type); ?></a> -->
-                    <a style="position: relative; z-index: 2; color: #fff !important; " class="d-table bg-gradient-green c-white py-2 px-4 radius-25 text-decoration-none" href="<?php if($link){ echo $link; }else{ echo '#'; } ?>"><?php echo __('Mais '.$sectionTitle, 'unl'); ?></a>
+                    <a style="position: relative; z-index: 2; color: #fff !important; " class="d-table bg-gradient-green c-white py-2 px-4 radius-25 text-decoration-none" href="<?php if ($link) {
+                                                                                                                                                                                        echo $link;
+                                                                                                                                                                                    } else {
+                                                                                                                                                                                        echo '#';
+                                                                                                                                                                                    } ?>"><?php echo __('Mais ' . $sectionTitle, 'unl'); ?></a>
                 </div>
             <?php endif; ?>
             <div class="terms">
@@ -73,7 +77,7 @@ $terms = get_terms(array(
                 <div class="content-destaque content-inner position-relative overflow-hidden" style="height: 100%;">
                     <?php echo get_the_post_thumbnail(get_the_id(), 'horizontal'); ?>
                     <div class="content bottom-0 start-0 w-100 p-5 position-absolute text-light bg-gradient-black">
-                        <h2 class="title fs-4 fw-bold"><?php echo get_the_title(); ?></h2>
+                        <h2 class="title fs-4 fw-bold unl-card-heading"><?php echo get_the_title(); ?></h2>
                         <?php echo get_the_excerpt(); ?>
                         <div class="bottom-destaque botoes d-flex justify-content-between mt-4 align-items-end">
                             <a href="<?php echo get_the_permalink(); ?>" class="btn-more px-5 py-3 d-block border border-white c-white text-decoration-none radius-25 fw-bold"><?php echo __('Ler mais', 'unl'); ?></a>
@@ -126,10 +130,10 @@ $queryList = new WP_Query($list); ?>
             $queryList->the_post(); ?>
             <div class="col-12 col-sm-6 col-md-4 col-list mb-4">
                 <div class="inner-post post-list" style="height: 100%;">
-                    <div class="inner-radius overflow-hidden" style="height: 100%;"> 
+                    <div class="inner-radius overflow-hidden" style="height: 100%;">
                         <div class="thumbnail"><a href="<?php echo get_the_permalink(); ?>"><?php echo get_the_post_thumbnail(get_the_id(), 'artigos-verticais'); ?></a></div>
                         <div class="content-box p-3" style="height: 100%;">
-                            <h2 style="line-height: 1;"><a class="c-green post-list-title fw-bold fs-5 text-decoration-none" href="<?php echo get_the_permalink(); ?>"><?php echo get_the_title(); ?></a></h2>
+                            <h2 class="unl-card-heading" style="line-height: 1;"><a class="c-green post-list-title fw-bold fs-5 text-decoration-none unl-card-heading" href="<?php echo get_the_permalink(); ?>"><?php echo get_the_title(); ?></a></h2>
                             <?php echo get_the_excerpt(); ?>
                             <a class="d-table text-decoration-none mt-3 c-green" href="<?php echo get_the_permalink(); ?>"><?php echo __('Ler mais', 'nava-unl'); ?></a>
                         </div>

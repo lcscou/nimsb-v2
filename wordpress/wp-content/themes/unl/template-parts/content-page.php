@@ -58,7 +58,7 @@ if (get_field('background_banner_image')) {
 					<?php endif; ?>
 
 					<?php // if we are on the life-in-oeiras page-template 
-						?>
+					?>
 					<?php if (is_page_template('template-life-in-oeiras.php')): ?>
 
 						<div class="life-in-oeiras__schools">
@@ -98,11 +98,11 @@ if (get_field('background_banner_image')) {
 					<?php echo get_field('description') ? '<div class="col-12"><p class="mt-2" style="font-size: .8rem; color: var(--blue);">' . get_field('description') . '</p></div>' : ''; ?>
 					<div class="col-12 col-md-8 mx-auto">
 						<figcaption class="wp-caption-text"><?php if (get_the_title(get_post_thumbnail_id())) {
-							echo get_the_title(get_post_thumbnail_id());
-						}
-						if (get_the_post_thumbnail_caption()) {
-							echo ' - ' . get_the_post_thumbnail_caption();
-						} ?></figcaption>
+																echo get_the_title(get_post_thumbnail_id());
+															}
+															if (get_the_post_thumbnail_caption()) {
+																echo ' - ' . get_the_post_thumbnail_caption();
+															} ?></figcaption>
 					</div>
 				</div>
 			</div>
@@ -129,9 +129,9 @@ if (get_field('background_banner_image')) {
 					<div class="row title-page py-3">
 						<div class="title__wrapper col-12 mx-auto">
 							<!-- <div class="title__wrapper col-12 col-md-10 mx-auto"> -->
-							<h1 class="title title-g text-blue my-3"><?php echo get_the_title(); ?></h1>
+							<h1 class="title title-g text-blue my-3 unl-heading"><?php echo get_the_title(); ?></h1>
 							<?php if ($subtitle): ?>
-								<h2 class="subtitle text-blue"><?php echo esc_html($subtitle); ?></h2>
+								<h2 class="subtitle text-blue unl-subheading"><?php echo esc_html($subtitle); ?></h2>
 							<?php endif; ?>
 						</div>
 					</div>
@@ -140,7 +140,7 @@ if (get_field('background_banner_image')) {
 				<div class="container">
 					<div class="row title-page py-3">
 						<div class="col-12 mx-auto">
-							<h1 class="title title-g text-blue my-3"><?php echo get_field('title'); ?></h1>
+							<h1 class="title title-g text-blue my-3 unl-heading"><?php echo get_field('title'); ?></h1>
 						</div>
 					</div>
 				</div>
@@ -191,10 +191,10 @@ if (get_field('background_banner_image')) {
 
 					get_template_part('section-parts/content', 'artigos');
 
-					// elseif (get_row_layout() == 'relacional') :
-		
-					// 	get_template_part('section-parts/content', 'relacional');
-		
+				// elseif (get_row_layout() == 'relacional') :
+
+				// 	get_template_part('section-parts/content', 'relacional');
+
 				elseif (get_row_layout() == 'call_to_actions'):
 
 					get_template_part('section-parts/content', 'call-to-actions');
@@ -203,26 +203,26 @@ if (get_field('background_banner_image')) {
 
 					get_template_part('section-parts/content', 'colunas');
 
-					// elseif (get_row_layout() == 'banner') :
-		
-					// 	get_template_part('section-parts/content', 'banner');
-		
-					// elseif (get_row_layout() == 'quote') :
-		
-					// 	get_template_part('section-parts/content', 'quote');
-		
+				// elseif (get_row_layout() == 'banner') :
+
+				// 	get_template_part('section-parts/content', 'banner');
+
+				// elseif (get_row_layout() == 'quote') :
+
+				// 	get_template_part('section-parts/content', 'quote');
+
 				elseif (get_row_layout() == 'accordion'):
 
 					get_template_part('section-parts/content', 'accordion');
 
-					// elseif (get_row_layout() == 'researchers') :
-		
-					// 	get_template_part('section-parts/content', 'researchers');
-		
-					// elseif (get_row_layout() == 'newsletter') :
-		
-					// 	get_template_part('section-parts/content', 'newsletter');
-		
+				// elseif (get_row_layout() == 'researchers') :
+
+				// 	get_template_part('section-parts/content', 'researchers');
+
+				// elseif (get_row_layout() == 'newsletter') :
+
+				// 	get_template_part('section-parts/content', 'newsletter');
+
 				elseif (get_row_layout() == 'calls'):
 
 					get_template_part('section-parts/content', 'calls');

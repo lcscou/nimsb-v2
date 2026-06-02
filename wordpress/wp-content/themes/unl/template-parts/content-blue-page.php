@@ -65,9 +65,9 @@ $white_page_effects = get_field('white_page_effects') == 1 ? 'vision-page-effect
 				<div class="row title-page py-3">
 					<div class="title__wrapper col-12 mx-auto">
 						<!-- <div class="title__wrapper col-12 col-md-10 mx-auto"> -->
-						<h1 class="title title-g text-white my-3 text-capitalize fw-bold"><?php echo get_the_title(); ?></h1>
+						<h1 class="title title-g text-white my-3 text-capitalize fw-bold unl-heading"><?php echo get_the_title(); ?></h1>
 						<?php if ($subtitle) : ?>
-							<h2 class="subtitle text-white"><?php echo esc_html($subtitle); ?></h2>
+							<h2 class="subtitle text-white unl-subheading"><?php echo esc_html($subtitle); ?></h2>
 						<?php endif; ?>
 					</div>
 				</div>
@@ -76,7 +76,7 @@ $white_page_effects = get_field('white_page_effects') == 1 ? 'vision-page-effect
 			<div class="container">
 				<div class="row title-page py-3">
 					<div class="col-12 mx-auto">
-						<h1 class="title title-g text-white my-3 text-capitalize fw-bold"><?php echo get_field('title'); ?></h1>
+						<h1 class="title title-g text-white my-3 text-capitalize fw-bold unl-heading"><?php echo get_field('title'); ?></h1>
 					</div>
 				</div>
 			</div>

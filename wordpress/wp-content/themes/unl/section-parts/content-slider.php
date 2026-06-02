@@ -96,7 +96,7 @@ if ($size != "full" && $sectionTitle) {
                 <div class="row">
                     <div class="col-12">
                         <div class="section-title mb-5 mx-auto <?php echo $not_after; ?>">
-                            <h2 class="text-uppercase fs-4" style="font-weight: 900; <?php echo $bg_color; ?>"><?php echo $sectionTitle; ?></h2>
+                            <h2 class="text-uppercase fs-4 unl-heading" style="<?php echo $bg_color; ?>"><?php echo $sectionTitle; ?></h2>
                         </div>
                     </div>
                 </div>
@@ -144,7 +144,8 @@ if ($size != "full" && $sectionTitle) {
                                 </div>
                             </div>
                         </div>
-                    <?php $index++; endforeach; ?>
+                    <?php $index++;
+                    endforeach; ?>
                 </div>
             </div>
         <?php else : ?>
@@ -169,7 +170,8 @@ if ($size != "full" && $sectionTitle) {
                 <?php endif; ?>
             <?php endif; ?>
 
-            <?php $index = 0; foreach ($slides as $slide) :
+            <?php $index = 0;
+            foreach ($slides as $slide) :
                 if (!is_array($slide)) {
                     $index++;
                     continue;
@@ -244,7 +246,8 @@ if ($size != "full" && $sectionTitle) {
                         </div>
                     </div>
                 </div>
-            <?php $index++; endforeach; ?>
+            <?php $index++;
+            endforeach; ?>
         <?php endif; ?>
 
         </div>

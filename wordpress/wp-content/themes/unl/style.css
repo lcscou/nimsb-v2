@@ -1338,6 +1338,70 @@ html {
   margin-bottom: 2.5rem;
 }
 
+/* Unified headers across templates and section blocks. */
+.unl-heading {
+  font-family: "video light", sans-serif;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: 0.16rem;
+  line-height: 1.15;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.unl-subheading {
+  font-family: "Roboto", sans-serif;
+  font-size: clamp(1rem, 0.92rem + 0.45vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+  line-height: 1.45;
+  margin: 0.75rem 0 0;
+}
+
+.title-page .unl-heading {
+  margin-block: 0.5rem 0.25rem;
+}
+
+.section-title .unl-heading {
+  margin-bottom: 0;
+}
+
+.header-block__subtitle.unl-subheading h1,
+.header-block__subtitle.unl-subheading h2,
+.header-block__subtitle.unl-subheading h3,
+.header-block__subtitle.unl-subheading h4,
+.header-block__subtitle.unl-subheading h5,
+.header-block__subtitle.unl-subheading h6,
+.header-block__subtitle.unl-subheading p {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+.unl-card-heading,
+.unl-card-heading > a,
+a.unl-card-heading {
+  color: inherit;
+  font-family: "video light", sans-serif;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.08rem;
+  line-height: 1.28;
+  margin: 0;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.unl-card-subheading {
+  font-family: "Roboto", sans-serif;
+  font-size: clamp(0.78rem, 0.74rem + 0.2vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.06rem;
+  line-height: 1.35;
+}
+
 /* .life-in-oeiras__schools>img {
 
 	width: 100%;

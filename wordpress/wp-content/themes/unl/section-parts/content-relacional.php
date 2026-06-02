@@ -92,7 +92,7 @@ if ($template[0] == 'temas-destaque') : ?>
                     <div class="row section-title">
                         <div class="col-12">
                             <div class="section-title mb-5">
-                                <h2 class="text-uppercase c-dark-green fs-4" style="font-weight: 900;"><?php echo $sectionTitle; ?></h2>
+                                <h2 class="text-uppercase c-dark-green fs-4 unl-heading"><?php echo $sectionTitle; ?></h2>
                             </div>
                         </div>
                     </div>
@@ -106,7 +106,7 @@ if ($template[0] == 'temas-destaque') : ?>
                             <!--Section Title-->
                             <?php if ($sectionTitle) : ?>
                                 <div class="section-title mb-5">
-                                    <h2 class="text-uppercase c-dark-green fs-4" style="font-weight: 900;"><?php echo $sectionTitle; ?></h2>
+                                    <h2 class="text-uppercase c-dark-green fs-4 unl-heading"><?php echo $sectionTitle; ?></h2>
                                 </div>
                             <?php endif; ?>
                             <!--Temas-->
@@ -125,7 +125,7 @@ if ($template[0] == 'temas-destaque') : ?>
                             <div class="content-destaque content-inner position-relative border-bottom-top-radius-30 overflow-hidden" style="height: 100%;">
                                 <?php echo get_the_post_thumbnail($arrayIDs[0]); ?>
                                 <div class="content bottom-0 start-0 w-100 p-5 position-absolute text-light bg-gradient-black">
-                                    <h2 class="title fs-4 fw-bold"><?php echo get_the_title($arrayIDs[0]); ?></h2>
+                                    <h2 class="title fs-4 fw-bold unl-card-heading"><?php echo get_the_title($arrayIDs[0]); ?></h2>
                                     <?php echo get_the_excerpt($arrayIDs[0]); ?>
                                     <div class="bottom-destaque botoes d-flex justify-content-between mt-4 align-items-end">
                                         <a href="<?php echo get_the_permalink($arrayIDs[0]); ?>" class="btn-more px-5 py-3 d-block border border-white c-white text-decoration-none border-bottom-top-radius fw-bold"><?php echo __('Ler mais', 'unl'); ?></a>
@@ -146,7 +146,7 @@ if ($template[0] == 'temas-destaque') : ?>
                                         <div class="inner-radius border-bottom-top-radius-30 overflow-hidden">
                                             <div class="thumbnail"><?php echo get_the_post_thumbnail($listID); ?></div>
                                             <div class="content-box bg-light-green p-3">
-                                                <h2 class="c-green post-list-title fw-bold fs-4"><?php echo get_the_title($listID); ?></h2>
+                                                <h2 class="c-green post-list-title fw-bold fs-4 unl-card-heading"><?php echo get_the_title($listID); ?></h2>
                                                 <?php echo get_the_excerpt($listID); ?>
                                                 <a class="d-table text-decoration-none mt-3 c-green" href="<?php get_the_permalink($listID); ?>"><?php echo __('Ler mais', 'nava-unl'); ?></a>
                                             </div>
@@ -173,7 +173,7 @@ if ($template[0] == 'temas-destaque') : ?>
                                     <svg class="icon-title" xmlns="http://www.w3.org/2000/svg" width="28" height="14" viewBox="0 0 28 14" fill="none">
                                         <path d="M21.339 5.82324e-07C21.2331 2.2729 20.1376 4.47006 18.1663 5.85764C14.8169 8.21597 10.2363 7.34516 7.93523 3.91244C7.13013 2.71126 6.71814 1.35589 6.65838 1.86574e-06L-3.13127e-06 2.44784e-06C0.0623827 2.68869 0.857532 5.38921 2.45358 7.77116C6.8345 14.3068 15.5549 15.9651 21.9318 11.4752C25.7781 8.76713 27.8889 4.44104 28 0L21.339 5.82324e-07Z" fill="white" />
                                     </svg>
-                                    <h2 class="text-uppercase c-white fs-4 ps-5" style="font-weight: 900;"><?php echo $sectionTitle; ?></h2>
+                                    <h2 class="text-uppercase c-white fs-4 ps-5 unl-heading"><?php echo $sectionTitle; ?></h2>
                                 </div>
                             </div>
                         </div>
@@ -186,7 +186,7 @@ if ($template[0] == 'temas-destaque') : ?>
                                 <div class="col-12 col-sm-6 col-md-3 timeline-col pb-5">
                                     <div class="inner-timeline text-center">
                                         <?php echo get_the_post_thumbnail($conteudo); ?>
-                                        <h3 class="text-light pt-2 fs-5 fw-bolder text-center"><?php echo get_the_title($conteudo); ?></h3>
+                                        <h3 class="text-light pt-2 fs-5 fw-bolder text-center unl-card-heading"><?php echo get_the_title($conteudo); ?></h3>
                                         <!--Anos-->
                                         <?php if (get_field('anos', $conteudo)) { ?>
                                             <p class="text-center">(<?php echo get_field('anos', $conteudo); ?>)</p>
@@ -207,9 +207,9 @@ if ($template[0] == 'temas-destaque') : ?>
                 <div class="container">
                     <?php if ($sectionTitle) : ?>
                         <div class="row row-title w-100">
-                            <div class="col-12 col-md-8 mx-auto"> 
+                            <div class="col-12 col-md-8 mx-auto">
                                 <div class="section-title mb-5">
-                                    <h2 class="title-g-medium me-0 me-md-5" style="font-weight: 900; line-height: 1.2;"><?php echo $sectionTitle; ?></h2>
+                                    <h2 class="title-g-medium me-0 me-md-5 unl-heading" style="line-height: 1.2;"><?php echo $sectionTitle; ?></h2>
                                 </div>
                             </div>
                         </div>
@@ -221,7 +221,7 @@ if ($template[0] == 'temas-destaque') : ?>
                                     <div class="col-12 col-sm-6 col-md-3 pb-3">
                                         <div class="inner-person text-center">
                                             <?php echo get_the_post_thumbnail($conteudo, 'pessoas'); ?>
-                                            <h3 class="c-green pt-2 fs-5 fw-bolder text-center"><?php echo get_the_title($conteudo); ?></h3>
+                                            <h3 class="c-green pt-2 fs-5 fw-bolder text-center unl-card-heading"><?php echo get_the_title($conteudo); ?></h3>
                                             <!--Anos-->
                                             <?php if (get_field('local', $conteudo)) { ?>
                                                 <p class="text-center c-gray">(<?php echo get_field('local', $conteudo); ?>)</p>

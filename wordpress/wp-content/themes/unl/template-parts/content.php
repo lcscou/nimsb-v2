@@ -39,7 +39,7 @@
             <div class="col-12 col-md-10 mx-auto">
                 <div class="title-page mx-auto">
                     <?php
-                    the_title('<h1 class="title title-m my-3 mb-2">', '</h1>');
+                    the_title('<h1 class="title title-m my-3 mb-2 unl-heading">', '</h1>');
                     ?>
                 </div>
             </div>
@@ -106,7 +106,7 @@
                             <path d="M9 5L17.027 12.7" stroke="white" stroke-width="2.5" stroke-linecap="round" />
                             <path d="M17.0273 12.7002L9.00032 21.5002" stroke="white" stroke-width="2.5" stroke-linecap="round" />
                         </svg>
-                        <?php 
+                        <?php
                         if ($categories[0]->name == 'NIMSBinars') { ?>
                             <span class="me-3"><?php echo __('Back to ', 'unl') . $categories[0]->name; ?></span>
                         <?php } else { ?>
@@ -150,7 +150,7 @@ $related_posts = new WP_Query($args);
             <div class="row title-related">
                 <div class="col-12 mb-5">
                     <div class="content py-3 px-2 border" style="border-radius: 30px;">
-                        <h3 class="call__card--title fs-4 text-uppercase mb-0 p-0 fw-lighter"><?php echo __('News and events you might also be interested in', 'unl'); ?></h3>
+                        <h3 class="call__card--title fs-4 text-uppercase mb-0 p-0 fw-lighter unl-card-heading"><?php echo __('News and events you might also be interested in', 'unl'); ?></h3>
                     </div>
                 </div>
             </div>
@@ -163,7 +163,7 @@ $related_posts = new WP_Query($args);
                         <div class="inner-content my-3 p-2">
                             <div class="post-thumb mb-3" style="border-radius: 30px; overflow: hidden;"><a href="<?php echo get_the_permalink(); ?>"><?php echo get_the_post_thumbnail(get_the_id(), 'artigos_lista'); ?></a></div>
                             <div class="content py-3 px-2 border" style="border-radius: 30px; padding: 0 !important;">
-                                <h3 class="call__card--title fs-6"><?php echo get_the_title(); ?></h3>
+                                <h3 class="call__card--title fs-6 unl-card-heading"><?php echo get_the_title(); ?></h3>
                             </div>
                         </div>
                     </div>

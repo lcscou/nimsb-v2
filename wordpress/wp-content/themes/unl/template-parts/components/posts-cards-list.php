@@ -81,7 +81,7 @@ if (!function_exists('unl_archive_news_build_page_url')) {
     <div class="container">
         <div class="archive-news-cards__header row">
             <div class="col-12">
-                <h2 class="archive-news-cards__title"><?php echo esc_html($component_args['section_title']); ?></h2>
+                <h2 class="archive-news-cards__title unl-heading"><?php echo esc_html($component_args['section_title']); ?></h2>
             </div>
         </div>
 
@@ -107,7 +107,7 @@ if (!function_exists('unl_archive_news_build_page_url')) {
                                     </p>
 
                                     <div class="archive-news-card__text">
-                                        <h3 class="archive-news-card__title">
+                                        <h3 class="archive-news-card__title unl-card-heading">
                                             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                                         </h3>
                                     </div>

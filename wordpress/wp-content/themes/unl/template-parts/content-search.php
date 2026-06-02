@@ -33,7 +33,7 @@ $logo_src       = $custom_logo_id ? wp_get_attachment_image_url($custom_logo_id,
 				<span class="search-results-card__type"><?php echo esc_html($type_label); ?></span>
 			<?php endif; ?>
 
-			<h3 class="search-results-card__title">
+			<h3 class="search-results-card__title unl-card-heading">
 				<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 			</h3>
 

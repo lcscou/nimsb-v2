@@ -78,9 +78,9 @@ if (get_field('background_banner_image')) {
 				<div class="row title-page py-3">
 					<div class="title__wrapper col-12 mx-auto">
 						<!-- <div class="title__wrapper col-12 col-md-10 mx-auto"> -->
-						<h1 class="title title-g text-blue my-3"><?php echo get_the_title(); ?></h1>
+						<h1 class="title title-g text-blue my-3 unl-heading"><?php echo get_the_title(); ?></h1>
 						<?php if ($subtitle) : ?>
-							<h2 class="subtitle text-blue"><?php echo esc_html($subtitle); ?></h2>
+							<h2 class="subtitle text-blue unl-subheading"><?php echo esc_html($subtitle); ?></h2>
 						<?php endif; ?>
 					</div>
 				</div>
@@ -89,7 +89,7 @@ if (get_field('background_banner_image')) {
 			<div class="container">
 				<div class="row title-page py-3">
 					<div class="col-12 mx-auto">
-						<h1 class="title title-g text-blue my-3"><?php echo get_field('title'); ?></h1>
+						<h1 class="title title-g text-blue my-3 unl-heading"><?php echo get_field('title'); ?></h1>
 					</div>
 				</div>
 			</div>

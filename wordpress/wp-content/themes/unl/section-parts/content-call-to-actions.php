@@ -22,7 +22,7 @@ $btn_icon = get_home_url() . '/wp-content/uploads/2024/01/btn-plus.svg';
 $bg_color = '';
 
 
-if($background){
+if ($background) {
 
     switch ($background) {
         case 'white':
@@ -50,7 +50,7 @@ if($background){
             <div class="row">
                 <div class="col-12">
                     <div class="section-title mb-3">
-                        <h2 class="text-uppercase title-g px-5 py-3 text-white <?php echo $bg_color === 'white' ? '' : 'call__title text-blue mx-auto'; ?> <?php echo $centered_text ? 'd-block text-center' : '' ; ?>" style="font-weight: 600; background-color: var(--blue); border-radius: 60px;"><?php echo $sectionTitle; ?></h2>
+                        <h2 class="text-uppercase title-g px-5 py-3 text-white unl-heading <?php echo $bg_color === 'white' ? '' : 'call__title text-blue mx-auto'; ?> <?php echo $centered_text ? 'd-block text-center' : ''; ?>" style="background-color: var(--blue); border-radius: 60px;"><?php echo $sectionTitle; ?></h2>
                     </div>
                 </div>
             </div>
@@ -74,7 +74,8 @@ if($background){
 
 
                 <?php foreach ($call_list as $call) {
-                    //setup_postdata($call); ?>
+                    //setup_postdata($call); 
+                ?>
                     <!--Variables-->
                     <?php
                     $background_image = wp_get_attachment_image_src(get_post_thumbnail_id($call), "call_to_action");
@@ -107,9 +108,9 @@ if($background){
 
                         <div class="col-12 col-xl-6 mb-4">
                             <div class="inner-call-images position-relative">
-                                <?php if(!get_field('desabilitar_link', $call)) : ?> 
-                                <a class="d-block position-relative" href="<?php echo get_the_permalink($call); ?>">
-                                <?php endif; ?>
+                                <?php if (!get_field('desabilitar_link', $call)) : ?>
+                                    <a class="d-block position-relative" href="<?php echo get_the_permalink($call); ?>">
+                                    <?php endif; ?>
                                     <?php if ($image) : ?>
                                         <img class="w-100" src="<?php echo $image['sizes']['call_to_action_images']; ?>" alt="<?php echo $image['title']; ?>">
                                     <?php else : ?>
@@ -117,22 +118,22 @@ if($background){
                                     <?php endif; ?>
                                     <div class="content-call">
                                         <div class="inner-content-call">
-                                            <h3 class="text-white text-uppercase fw-bold"><?php echo get_the_title($call); ?></h3>
+                                            <h3 class="text-white text-uppercase fw-bold unl-card-heading"><?php echo get_the_title($call); ?></h3>
                                             <?php
                                             $subtitle = get_field('subtitle', $call);
-                                            echo $subtitle ? '<p class="text-white mb-0 font-video fs-5">' . $subtitle . '</p>' : '';
+                                            echo $subtitle ? '<p class="text-white mb-0 font-video fs-5 unl-card-subheading">' . $subtitle . '</p>' : '';
                                             ?>
                                         </div>
                                     </div>
-                                <?php if(!get_field('desabilitar_link', $call)) : ?>
-                                </a>
+                                    <?php if (!get_field('desabilitar_link', $call)) : ?>
+                                    </a>
                                 <?php endif; ?>
                             </div>
                         </div>
 
                     <?php else : ?>
                         <div class="call-col col-12 col-sm-6 col-xl-<?php echo $size_col ?> mb-0 mb-md-3">
-                                <a class="call__card--link d-block text-decoration-none" href="<?php echo esc_url($link_url); ?>" style="height: 100%;" target="<?php echo esc_attr($link_target); ?>">
+                            <a class="call__card--link d-block text-decoration-none" href="<?php echo esc_url($link_url); ?>" style="height: 100%;" target="<?php echo esc_attr($link_target); ?>">
                                 <?php if ($background_image) : ?>
                                     <div class="call-before-bg-img">
                                         <div class="inner-container call-bg-image position-relative d-block">
@@ -140,9 +141,9 @@ if($background){
                                         </div>
                                     </div>
                                     <div class="content py-3 px-2">
-                                     
+
                                         <?php if ($titulo) : ?>
-                                            <h3 class="call__card--title fs-6"><?php echo $titulo; ?></h3>
+                                            <h3 class="call__card--title fs-6 unl-card-heading"><?php echo $titulo; ?></h3>
                                         <?php endif; ?>
                                     </div>
                                 <?php else :  ?>
@@ -152,7 +153,7 @@ if($background){
                                                 <?php echo $content; ?>
                                             <?php endif; ?>
                                             <?php if ($titulo) : ?>
-                                                <span class="fs-6 fw-bold c-green"><?php echo $titulo; ?></span>
+                                                <span class="fs-6 fw-bold c-green unl-card-heading"><?php echo $titulo; ?></span>
                                             <?php endif; ?>
                                         </div>
                                         <?php echo $btn_plus; ?>

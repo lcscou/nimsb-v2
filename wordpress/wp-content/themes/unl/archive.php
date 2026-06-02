@@ -27,7 +27,7 @@ $json_links = get_field('links_json', 'category_' . $archive_id);
 			<div class="row title-page py-3">
 				<div class="col-12 col-md-8 mx-auto text-center">
 					<?php
-					the_archive_title('<h1 class="title title-g text-dark my-3" style="font-weight: 900;">', '</h1>');
+					the_archive_title('<h1 class="title title-g text-dark my-3 unl-heading">', '</h1>');
 					// the_archive_description('<div class="archive-description">', '</div>');
 					?>
 				</div>

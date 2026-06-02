@@ -27,7 +27,7 @@ get_header();
         <div class="container">
             <div class="row title-page py-3">
                 <div class="col-12 col-md-8 mx-auto text-center">
-                    <h1 class="title title-g text-dark my-3"><?php echo get_the_title(); ?></h1>
+                    <h1 class="title title-g text-dark my-3 unl-heading"><?php echo get_the_title(); ?></h1>
                 </div>
             </div>
         </div>
@@ -35,7 +35,7 @@ get_header();
         <div class="container">
             <div class="row title-page py-3">
                 <div class="col-12 col-md-8 mx-auto text-center">
-                    <h1 class="title title-g text-dark my-3"><?php echo get_field('title'); ?></h1>
+                    <h1 class="title title-g text-dark my-3 unl-heading"><?php echo get_field('title'); ?></h1>
                 </div>
             </div>
         </div>
@@ -43,10 +43,12 @@ get_header();
 
     <div class="container-fluid">
         <div class="container">
-            <div id="resultados_ajax" class="row"><div class="loading py-5 text-center"><img class="py-5" style="width: 80px;" src="<?php echo home_url() . '/wp-content/uploads/2024/01/loading.gif'; ?>" alt="Loading"></div></div>
+            <div id="resultados_ajax" class="row">
+                <div class="loading py-5 text-center"><img class="py-5" style="width: 80px;" src="<?php echo home_url() . '/wp-content/uploads/2024/01/loading.gif'; ?>" alt="Loading"></div>
+            </div>
         </div>
     </div>
- 
+
 </main><!-- #main -->
 
 <script>
@@ -70,7 +72,7 @@ get_header();
             novidades_innovation += '</a>';
             novidades_innovation += '</h2>';
             let data_orig = new Date(data_timestamp);
-            let data_formatada = data_orig.getDate() + "/" + parseInt(data_orig.getMonth()+1) + "/" + data_orig.getFullYear();
+            let data_formatada = data_orig.getDate() + "/" + parseInt(data_orig.getMonth() + 1) + "/" + data_orig.getFullYear();
             novidades_innovation += '<p class="date c-gray">' + data_formatada + '</p>';
             // element._embedded['wp:term'].forEach(tag => {
             //     if (tag.length > 0) {
@@ -88,7 +90,7 @@ get_header();
         });
         return novidades_innovation;
     }
-    const urls = [<?php echo "'" . home_url() . '/wp-json/wp/v2/posts?_embed&categories=3&lang=pt-pt'. "'"; ?>, "https://novainnovation.unl.pt/wp-json/wp/v2/posts?_embed&categories=47&lang=pt-pt", "https://novacultura.unl.pt/wp-json/wp/v2/posts?_embed&categories=3&lang=pt-pt"];
+    const urls = [<?php echo "'" . home_url() . '/wp-json/wp/v2/posts?_embed&categories=3&lang=pt-pt' . "'"; ?>, "https://novainnovation.unl.pt/wp-json/wp/v2/posts?_embed&categories=47&lang=pt-pt", "https://novacultura.unl.pt/wp-json/wp/v2/posts?_embed&categories=3&lang=pt-pt"];
 
     const getData = async () => {
         console.log(urls);

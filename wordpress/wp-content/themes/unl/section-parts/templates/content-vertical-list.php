@@ -9,7 +9,7 @@
 
 <?php if ($sectionTitle) : ?>
     <div class="section-title mb-5 d-flex flex-wrap align-items-center">
-        <h2 class="text-uppercase fs-4" style="font-weight: 900;"><?php echo $sectionTitle; ?></h2>
+        <h2 class="text-uppercase fs-4 unl-heading"><?php echo $sectionTitle; ?></h2>
         <!-- <a href=""><?php //print_r($type); 
                         ?></a> -->
         <?php if (!empty($link)) { ?>
@@ -57,7 +57,7 @@ if (!empty($tags)) {
 $queryList = new WP_Query($list); ?>
 <?php if ($queryList->have_posts()) { ?>
     <!-- <div class="row pb-5 list-posts"> -->
-    <div class="row <?php echo $class; ?> <?php echo $template ? 'list-template-' . $template : ''; ?>"> 
+    <div class="row <?php echo $class; ?> <?php echo $template ? 'list-template-' . $template : ''; ?>">
         <div class="col-12 mx-auto">
             <div class="row list-posts-col">
                 <?php while ($queryList->have_posts()) {
@@ -106,7 +106,7 @@ $queryList = new WP_Query($list); ?>
                                 </div>
                             </div>
                         </div>
-                    <?php elseif ($template == 'nimsbinars10') : ?> 
+                    <?php elseif ($template == 'nimsbinars10') : ?>
 
                         <div class="col-12 col-md-6 col-lg-2 mb-4">
                             <div class="inner-post post-list vertical-list" style="height: 100%;">
@@ -166,12 +166,12 @@ $queryList = new WP_Query($list); ?>
                                                     <span class="year"><?php echo $date_parts[2]; ?></span>
                                                 </p>
 
-                                                <h2><a class="c-black post-list-title fw-bold fs-4 text-decoration-none" href="<?php if ($link) : echo $link;
-                                                                                                                                else : echo get_the_permalink();
-                                                                                                                                endif; ?>" <?php echo $target; ?>>
+                                                <h2 class="unl-card-heading"><a class="c-black post-list-title fw-bold fs-4 text-decoration-none unl-card-heading" href="<?php if ($link) : echo $link;
+                                                                                                                                                                            else : echo get_the_permalink();
+                                                                                                                                                                            endif; ?>" <?php echo $target; ?>>
                                                         <?php echo get_the_title(); ?></a></h2>
                                                 <?php if (get_field('fonte', get_the_id())) : ?>
-                                                    <p class="mb-2" style="color: rgba(153, 153, 153, 1);"><?php echo get_field('fonte', get_the_id()); ?></p>
+                                                    <p class="mb-2 unl-card-subheading" style="color: rgba(153, 153, 153, 1);"><?php echo get_field('fonte', get_the_id()); ?></p>
                                                 <?php endif; ?>
 
                                             </div>
