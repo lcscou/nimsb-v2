@@ -389,6 +389,55 @@
     document.querySelectorAll(".n__submenu-toggle"),
   );
   const mobileMediaQuery = window.matchMedia("(max-width: 1024px)");
+  const desktopCloseDelay = 220;
+  const desktopCloseTimers = new WeakMap();
+
+  function clearDesktopCloseTimer(menuItem) {
+    const timer = desktopCloseTimers.get(menuItem);
+    if (typeof timer === "number") {
+      window.clearTimeout(timer);
+      desktopCloseTimers.delete(menuItem);
+    }
+  }
+
+  function closeDesktopSubmenu(menuItem) {
+    clearDesktopCloseTimer(menuItem);
+    menuItem.classList.remove("is-open");
+  }
+
+  function closeAllDesktopSubmenus(exceptMenuItem) {
+    menuItems.forEach((item) => {
+      if (item === exceptMenuItem) {
+        return;
+      }
+      closeDesktopSubmenu(item);
+    });
+  }
+
+  function openDesktopSubmenu(menuItem) {
+    if (mobileMediaQuery.matches) {
+      return;
+    }
+
+    closeAllDesktopSubmenus(menuItem);
+    clearDesktopCloseTimer(menuItem);
+    menuItem.classList.add("is-open");
+  }
+
+  function scheduleDesktopSubmenuClose(menuItem) {
+    if (mobileMediaQuery.matches) {
+      return;
+    }
+
+    clearDesktopCloseTimer(menuItem);
+    const timer = window.setTimeout(() => {
+      menuItem.classList.remove("is-open");
+      desktopCloseTimers.delete(menuItem);
+    }, desktopCloseDelay);
+
+    desktopCloseTimers.set(menuItem, timer);
+  }
+
   function setMenuOpenState(isOpen) {
     if (!header || !menuToggle) {
       return;
@@ -411,18 +460,7 @@
   function resetDesktopMenuState() {
     setMenuOpenState(false);
     closeAllMobileSubmenus();
-    updateAllSubmenuOffsets();
-  }
-  function updateSubmenuOffset(menuItem) {
-    const submenu = menuItem.querySelector(":scope > .n__sub-menu");
-    if (!submenu) {
-      return;
-    }
-    const { left } = submenu.getBoundingClientRect();
-    submenu.style.setProperty("--submenu-offset-left", `${left}px`);
-  }
-  function updateAllSubmenuOffsets() {
-    menuItems.forEach(updateSubmenuOffset);
+    closeAllDesktopSubmenus();
   }
   menuToggle === null || menuToggle === void 0
     ? void 0
@@ -434,8 +472,6 @@
       });
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      console.log("link clicked");
-      console.log(link);
       if (!mobileMediaQuery.matches) {
         return;
       }
@@ -444,7 +480,10 @@
         return;
       }
       const isOpen = parentItem.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
+      const toggle = parentItem.querySelector(":scope > .n__submenu-toggle");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      }
       // resetDesktopMenuState();
     });
   });
@@ -462,17 +501,34 @@
     });
   });
   menuItems.forEach((menuItem) => {
-    menuItem.addEventListener("mouseenter", () =>
-      updateSubmenuOffset(menuItem),
-    );
-    menuItem.addEventListener("focusin", () => updateSubmenuOffset(menuItem));
+    const submenu = menuItem.querySelector(":scope > .n__sub-menu");
+
+    if (!submenu) {
+      return;
+    }
+
+    menuItem.addEventListener("mouseenter", () => openDesktopSubmenu(menuItem));
+    menuItem.addEventListener("mouseleave", () => scheduleDesktopSubmenuClose(menuItem));
+
+    submenu.addEventListener("mouseenter", () => openDesktopSubmenu(menuItem));
+    submenu.addEventListener("mouseleave", () => scheduleDesktopSubmenuClose(menuItem));
+
+    menuItem.addEventListener("focusin", () => openDesktopSubmenu(menuItem));
+    menuItem.addEventListener("focusout", (event) => {
+      const nextTarget = event.relatedTarget;
+      if (nextTarget instanceof Node && menuItem.contains(nextTarget)) {
+        return;
+      }
+
+      scheduleDesktopSubmenuClose(menuItem);
+    });
   });
   window.addEventListener("resize", () => {
     if (!mobileMediaQuery.matches) {
       resetDesktopMenuState();
       return;
     }
-    updateAllSubmenuOffsets();
+    closeAllDesktopSubmenus();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
@@ -504,8 +560,6 @@
     }
     resetDesktopMenuState();
   });
-  window.addEventListener("load", updateAllSubmenuOffsets);
-  updateAllSubmenuOffsets();
 })(jQuery);
 
 // document.addEventListener("DOMContentLoaded", function () {

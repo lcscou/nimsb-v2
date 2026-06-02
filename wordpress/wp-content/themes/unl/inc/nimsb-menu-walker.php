@@ -36,54 +36,9 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 			$top_level_items[] = $element;
 		}
 
-		$grouped_children_map = array();
-
-		foreach ($children_map as $parent_id => $items) {
-			$grouped_children_map[$parent_id] = $this->group_submenu_items($items);
-		}
-
 		$menu_args = isset($args[0]) ? $args[0] : null;
 
-		return $this->render_menu_items($top_level_items, $children_map, $grouped_children_map, 0, $menu_args);
-	}
-
-	/**
-	 * Group submenu items using the ACF quick-link title marker.
-	 *
-	 * @param array $items Submenu items.
-	 * @return array
-	 */
-	protected function group_submenu_items($items)
-	{
-		$entries = array();
-		$current_group_index = null;
-
-		foreach ($items as $item) {
-			$group_title = $this->get_link_group_title($item);
-
-			if ('' !== $group_title) {
-				$entries[] = array(
-					'type'  => 'group',
-					'title' => $group_title,
-					'items' => array(),
-				);
-
-				$current_group_index = array_key_last($entries);
-				continue;
-			}
-
-			if (null !== $current_group_index) {
-				$entries[$current_group_index]['items'][] = $item;
-				continue;
-			}
-
-			$entries[] = array(
-				'type' => 'item',
-				'item' => $item,
-			);
-		}
-
-		return $entries;
+		return $this->render_menu_items($top_level_items, $children_map, 0, $menu_args);
 	}
 
 	/**
@@ -91,52 +46,46 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 	 *
 	 * @param array    $items Menu items.
 	 * @param array    $children_map Child items keyed by parent id.
-	 * @param array    $grouped_children_map Grouped submenu items.
 	 * @param int      $depth Depth level.
 	 * @param stdClass $args Menu args.
 	 * @return string
 	 */
-	protected function render_menu_items($items, $children_map, $grouped_children_map, $depth, $args)
+	protected function render_menu_items($items, $children_map, $depth, $args)
 	{
 		$output = '';
 
 		foreach ($items as $item) {
-			$output .= $this->render_standard_item($item, $children_map, $grouped_children_map, $depth, $args);
+			$output .= $this->render_standard_item($item, $children_map, $depth, $args);
 		}
 
 		return $output;
 	}
 
 	/**
-	 * Render grouped submenu entries.
+	 * Render second-level items as columns.
 	 *
-	 * @param array    $entries Grouped submenu entries.
+	 * @param array    $items Second-level menu items.
 	 * @param array    $children_map Child items keyed by parent id.
-	 * @param array    $grouped_children_map Grouped submenu items.
 	 * @param int      $depth Depth level.
 	 * @param stdClass $args Menu args.
 	 * @return string
 	 */
-	protected function render_grouped_entries($entries, $children_map, $grouped_children_map, $depth, $args)
+	protected function render_second_level_columns($items, $children_map, $depth, $args)
 	{
 		$output = '';
 
-		foreach ($entries as $entry) {
-			if ('group' === $entry['type']) {
-				$output .= '<li class="n__menu-group-title">';
-				$output .= esc_html($entry['title']);
+		foreach ($items as $item) {
+			$column_classes = $this->build_item_class_names($item, 'n__menu-group-title', $args, $depth);
+			$output .= '<li class="' . esc_attr($column_classes) . '">';
+			$output .= '<span class="n__menu-group-heading">' . esc_html($this->get_menu_item_title($item, $args, $depth)) . '</span>';
 
-				if (! empty($entry['items'])) {
-					$output .= '<ul class="n__menu-quick-links">';
-					$output .= $this->render_quick_link_items($entry['items'], $args, $depth + 1);
-					$output .= '</ul>';
-				}
-
-				$output .= '</li>';
-				continue;
+			if (! empty($children_map[$item->ID])) {
+				$output .= '<ul class="n__menu-quick-links">';
+				$output .= $this->render_quick_link_items($children_map[$item->ID], $children_map, $args, $depth + 1);
+				$output .= '</ul>';
 			}
 
-			$output .= $this->render_standard_item($entry['item'], $children_map, $grouped_children_map, $depth, $args);
+			$output .= '</li>';
 		}
 
 		return $output;
@@ -147,12 +96,11 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 	 *
 	 * @param WP_Post  $menu_item Menu item.
 	 * @param array    $children_map Child items keyed by parent id.
-	 * @param array    $grouped_children_map Grouped submenu items.
 	 * @param int      $depth Depth level.
 	 * @param stdClass $args Menu args.
 	 * @return string
 	 */
-	protected function render_standard_item($menu_item, $children_map, $grouped_children_map, $depth, $args)
+	protected function render_standard_item($menu_item, $children_map, $depth, $args)
 	{
 		$has_children = ! empty($children_map[$menu_item->ID]);
 		$output = '<li class="' . esc_attr($this->build_item_class_names($menu_item, 'n__menu-item', $args, $depth)) . '">';
@@ -160,8 +108,15 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 
 		if ($has_children) {
 			$output .= $this->build_submenu_toggle($menu_item, $args, $depth);
-			$output .= '<ul class="n__sub-menu">';
-			$output .= $this->render_grouped_entries($grouped_children_map[$menu_item->ID], $children_map, $grouped_children_map, $depth + 1, $args);
+			$submenu_class = 0 === $depth ? 'n__sub-menu n__sub-menu--container' : 'n__sub-menu';
+			$output .= '<ul class="' . esc_attr($submenu_class) . '">';
+
+			if (0 === $depth) {
+				$output .= $this->render_second_level_columns($children_map[$menu_item->ID], $children_map, $depth + 1, $args);
+			} else {
+				$output .= $this->render_menu_items($children_map[$menu_item->ID], $children_map, $depth + 1, $args);
+			}
+
 			$output .= '</ul>';
 		}
 
@@ -174,21 +129,45 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 	 * Render quick link items.
 	 *
 	 * @param array    $items Quick link items.
+	 * @param array    $children_map Child items keyed by parent id.
 	 * @param stdClass $args Menu args.
 	 * @param int      $depth Depth level.
 	 * @return string
 	 */
-	protected function render_quick_link_items($items, $args, $depth)
+	protected function render_quick_link_items($items, $children_map, $args, $depth)
 	{
 		$output = '';
 
 		foreach ($items as $item) {
+			$has_children = ! empty($children_map[$item->ID]);
 			$output .= '<li class="' . esc_attr($this->build_item_class_names($item, 'n__quick-links-item', $args, $depth)) . '">';
-			$output .= $this->build_menu_link($item, $args, $depth, '', false);
+			$output .= $this->build_menu_link($item, $args, $depth, '', $has_children);
+
+			if ($has_children) {
+				$output .= '<ul class="n__sub-menu">';
+				$output .= $this->render_menu_items($children_map[$item->ID], $children_map, $depth + 1, $args);
+				$output .= '</ul>';
+			}
+
 			$output .= '</li>';
 		}
 
 		return $output;
+	}
+
+	/**
+	 * Get a menu item title with the same filters as links.
+	 *
+	 * @param WP_Post  $menu_item Menu item.
+	 * @param stdClass $args Menu args.
+	 * @param int      $depth Depth level.
+	 * @return string
+	 */
+	protected function get_menu_item_title($menu_item, $args, $depth)
+	{
+		$title = apply_filters('the_title', $menu_item->title, $menu_item->ID);
+
+		return apply_filters('nav_menu_item_title', $title, $menu_item, $args, $depth);
 	}
 
 	/**
@@ -203,8 +182,7 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 	 */
 	protected function build_menu_link($menu_item, $args, $depth, $link_class, $has_children)
 	{
-		$title = apply_filters('the_title', $menu_item->title, $menu_item->ID);
-		$title = apply_filters('nav_menu_item_title', $title, $menu_item, $args, $depth);
+		$title = $this->get_menu_item_title($menu_item, $args, $depth);
 
 		$attributes = array(
 			'title'        => ! empty($menu_item->attr_title) ? $menu_item->attr_title : '',
@@ -243,8 +221,7 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 	 */
 	protected function build_submenu_toggle($menu_item, $args, $depth)
 	{
-		$title = apply_filters('the_title', $menu_item->title, $menu_item->ID);
-		$title = apply_filters('nav_menu_item_title', $title, $menu_item, $args, $depth);
+		$title = $this->get_menu_item_title($menu_item, $args, $depth);
 
 		return sprintf(
 			'<button class="n__submenu-toggle" type="button" aria-expanded="false" aria-label="%s"><i class="bi bi-plus-lg"></i></button>',
@@ -296,26 +273,5 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 		}
 
 		return $serialized;
-	}
-
-	/**
-	 * Get the quick-link group title for a menu item.
-	 *
-	 * @param WP_Post $menu_item Menu item.
-	 * @return string
-	 */
-	protected function get_link_group_title($menu_item)
-	{
-		if (! function_exists('get_field')) {
-			return '';
-		}
-
-		$group_title = get_field('link_group_title', $menu_item);
-
-		if (! is_string($group_title)) {
-			$group_title = get_field('link_group_title', 'nav_menu_item_' . $menu_item->ID);
-		}
-
-		return is_string($group_title) ? trim($group_title) : '';
 	}
 }
