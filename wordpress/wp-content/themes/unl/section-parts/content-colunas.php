@@ -4,6 +4,23 @@ $section_background = get_sub_field('section_background');
 $class_css = get_sub_field('class_css');
 $col_repeater = get_sub_field('col_repeater');
 
+if (!function_exists('unl_normalize_embed_content')) {
+    /**
+     * Normalize common YouTube embed URL issues from WYSIWYG content.
+     */
+    function unl_normalize_embed_content($html)
+    {
+        if (!is_string($html) || $html === '') {
+            return $html;
+        }
+
+        $html = str_replace('youtube.com/embed/', 'youtube-nocookie.com/embed/', $html);
+        $html = str_replace(';rel=', '&rel=', $html);
+
+        return $html;
+    }
+}
+
 $backgroundColor = '';
 
 if ($section_background) {
@@ -46,10 +63,11 @@ if ($section_background) {
                     // $tipo = $col['tipo'];
                     $col_css = $col['col_css'];
                     $title = $col['title'];
-                    $content = $col['content'];
+                    $content = unl_normalize_embed_content($col['content']);
                     $external_link = $col['external_link'];
                     $botoes = $col['botoes'];
                     $artigos = $col['artigos'];
+                    $image = $col['image'] ?? null;
                     // $numbers = $col['numbers'];
                     // $relation_article = $col['relation_article'];
                     // $image = $col['image'];
@@ -67,7 +85,7 @@ if ($section_background) {
                     $background = $estilos['background'];
                     $textColor = $estilos['text_color'];
 
-                    if ($background == 'image') {
+                    if ($background == 'image' && !empty($image['url'])) {
                         $bg_image = ' style="background-image: url(' . $image['url'] . '); background-repeat: no-repeat; background-position: center;"';
                     }
 
@@ -108,6 +126,15 @@ if ($section_background) {
                         <?php endif; ?>
                         <div class="content w-100 <?php echo ($background == "outline") ? "col__border" : "" ?>">
                             <?php echo $content; ?>
+                            <div class="cookie-consent-video-notice d-none" data-cookie-consent-video-notice>
+                                <p class="mb-2"><?php echo esc_html__('Este video requer cookies de marketing para ser apresentado.', 'unl'); ?></p>
+                                <button type="button" class="btn btn__hollow cookie-consent-video-notice__btn" data-load-blocked-video>
+                                    <?php echo esc_html__('Carregar video', 'unl'); ?>
+                                </button>
+                                <button type="button" class="btn btn__hollow cookie-consent-video-notice__btn" data-open-cookie-settings>
+                                    <?php echo esc_html__('Atualizar preferencias de cookies', 'unl'); ?>
+                                </button>
+                            </div>
                             <?php if ($botoes) : $number = count($botoes) > 2 ? 'auto' : '6'; ?>
                                 <div class="lista-botoes row">
                                     <?php foreach ($botoes as $botao) : ?>
@@ -202,6 +229,19 @@ if ($section_background) {
         object-fit: cover;
         object-position: top;
     }
+
+    .cookie-consent-video-notice {
+        margin-top: 1rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--blue);
+        border-radius: 1rem;
+        background: var(--soft-blue);
+        color: var(--blue);
+    }
+
+    .cookie-consent-video-notice__btn {
+        margin-top: 0.5rem;
+    }
 </style>
 
 <script>
@@ -219,6 +259,73 @@ if ($section_background) {
                 closeBtn.addEventListener('click', function() {
                     popup.classList.remove('show-popup');
                 });
+            });
+        });
+
+        // If Cookiebot blocks the iframe, show a helpful notice with settings access.
+        const videoContents = document.querySelectorAll('.col__column .content');
+        const isBlockedIframe = (iframe) => {
+            if (!iframe) return false;
+            const classBlocked = iframe.classList.contains('cookieconsent-optin-marketing');
+            const styleAttr = (iframe.getAttribute('style') || '').toLowerCase();
+            const styleBlocked = styleAttr.includes('display: none');
+            const hasBlockedSrc = iframe.hasAttribute('data-cookieblock-src');
+            return hasBlockedSrc || (classBlocked && styleBlocked);
+        };
+
+        const loadBlockedIframe = (iframe) => {
+            if (!iframe || !iframe.dataset.cookieblockSrc) return false;
+
+            iframe.setAttribute('src', iframe.dataset.cookieblockSrc);
+            iframe.removeAttribute('data-cookieblock-src');
+            iframe.removeAttribute('data-cookieconsent');
+            iframe.classList.remove('cookieconsent-optin-marketing');
+
+            const currentStyle = iframe.getAttribute('style') || '';
+            const cleanStyle = currentStyle.replace(/display\s*:\s*none\s*;?/gi, '').trim();
+            iframe.setAttribute('style', cleanStyle ? cleanStyle + '; display: block;' : 'display: block;');
+
+            return true;
+        };
+
+        const updateBlockedNotices = () => {
+            videoContents.forEach((contentEl) => {
+                const notice = contentEl.querySelector('[data-cookie-consent-video-notice]');
+                const iframe = contentEl.querySelector('iframe');
+                if (!notice || !iframe) return;
+
+                if (isBlockedIframe(iframe) && loadBlockedIframe(iframe)) {
+                    notice.classList.add('d-none');
+                    return;
+                }
+
+                notice.classList.toggle('d-none', !isBlockedIframe(iframe));
+            });
+        };
+
+        updateBlockedNotices();
+        window.setTimeout(updateBlockedNotices, 1200);
+
+        document.querySelectorAll('[data-open-cookie-settings]').forEach((button) => {
+            button.addEventListener('click', function() {
+                if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
+                    window.Cookiebot.renew();
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-load-blocked-video]').forEach((button) => {
+            button.addEventListener('click', function() {
+                const contentEl = button.closest('.content');
+                if (!contentEl) return;
+
+                const iframe = contentEl.querySelector('iframe[data-cookieblock-src], iframe.cookieconsent-optin-marketing');
+                if (loadBlockedIframe(iframe)) {
+                    const notice = contentEl.querySelector('[data-cookie-consent-video-notice]');
+                    if (notice) {
+                        notice.classList.add('d-none');
+                    }
+                }
             });
         });
     });
