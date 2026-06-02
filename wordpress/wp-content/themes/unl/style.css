@@ -544,8 +544,19 @@ dd {
 /* Make sure embeds and iframes fit their containers. */
 embed,
 iframe,
-object {
+object,
+video {
   max-width: 100%;
+  border-radius: 1.5rem;
+}
+
+/* Keep WordPress video wrappers clipped to rounded corners. */
+.wp-video,
+.wp-block-video,
+.wp-video-shortcode,
+.wp-block-embed iframe {
+  border-radius: 1.5rem;
+  overflow: hidden;
 }
 
 img {
