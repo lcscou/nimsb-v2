@@ -54,10 +54,7 @@ $ctas_video = get_sub_field('video_for_ctas_section');
                                     class="btn btn__purple text-plus-ctas__btn<?php echo esc_attr($button['style']); ?>"
                                     target="<?php echo esc_attr($button['link']['target']); ?>">
                                     <?php echo esc_html($button['link']['title']); ?>
-                                    <svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="19" viewBox="0 0 17 32" fill="none">
-                                        <path d="M1 31L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        <path d="M16 16L1.00001 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    </svg>
+                                    <?php echo unl_get_chevron_right_icon(array('class' => 'btn__arrow', 'width' => '13', 'height' => '19')); ?>
                                 </a>
 
                             <?php endforeach; ?>

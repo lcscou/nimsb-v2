@@ -61,21 +61,13 @@ $closed_positions = get_sub_field('closed_positions');
                         <div class="botoes-career d-flex">
                             <?php if ($open_positions) {
                                 echo '<p id="open-positions" class="btn me-3 btn-positions  btn-latest">';
-                                echo __('Open positions', 'unl') . '<svg xmlns="http://www.w3.org/2000/svg" style="width: 10px; transition: all .5s; position: relative; right: -20px;" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <g data-name="Layer 3" fill="var(--blue)">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>';
+                                echo __('Open positions', 'unl') . unl_get_chevron_right_icon(array('width' => '10', 'height' => '18', 'style' => 'transition: all .5s; position: relative; right: -20px; fill: var(--blue);'));
                                 echo '</p>';
                             } ?>
                             <?php if ($closed_positions) {
 
                                 echo '<p id="closed-positions" class="btn btn-positions  btn-latest">';
-                                echo __('Closed positions', 'unl') . '<svg xmlns="http://www.w3.org/2000/svg" style="width: 10px; transition: all .5s; position: relative; right: -20px;" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <g data-name="Layer 3" fill="var(--blue)">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>';
+                                echo __('Closed positions', 'unl') . unl_get_chevron_right_icon(array('width' => '10', 'height' => '18', 'style' => 'transition: all .5s; position: relative; right: -20px; fill: var(--blue);'));
                                 echo '</p>';
                             } ?>
                         </div>
@@ -83,20 +75,7 @@ $closed_positions = get_sub_field('closed_positions');
                         <div class="panel-open panel-positions d-none" option="open-positions">
                             <?php if ($open_positions['for_phd_students']) : ?>
                                 <button class="accordion py-3 px-4 mb-2" style="font-weight: 900; font-size: 1.2rem; border-color: var(--light-purple); border: 1px solid;"><?php echo __('For PhD Students', 'unl'); ?>
-
-                                    <svg xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <defs>
-                                            <style>
-                                                .cls-1 {
-                                                    fill: #fff;
-                                                    stroke-width: 0px;
-                                                }
-                                            </style>
-                                        </defs>
-                                        <g id="Layer_3" data-name="Layer 3">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>
+                                    <?php echo unl_get_chevron_right_icon(array('width' => '10', 'height' => '18')); ?>
                                 </button>
                                 <!-- <h3 class="mt-4" style="font-weight: 600;"><?php //echo __('For PhD Students', 'unl'); 
                                                                                 ?></h3> -->
@@ -107,20 +86,7 @@ $closed_positions = get_sub_field('closed_positions');
                             <?php endif; ?>
                             <?php if ($open_positions['for_researchers']) : ?>
                                 <button class="accordion py-3 px-4 mb-2" style="font-weight: 900; font-size: 1.2rem; border-color: var(--light-purple); border: 1px solid;"><?php echo __('For Researchers', 'unl'); ?>
-
-                                    <svg xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <defs>
-                                            <style>
-                                                .cls-1 {
-                                                    fill: #fff;
-                                                    stroke-width: 0px;
-                                                }
-                                            </style>
-                                        </defs>
-                                        <g id="Layer_3" data-name="Layer 3">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>
+                                    <?php echo unl_get_chevron_right_icon(array('width' => '10', 'height' => '18')); ?>
                                 </button>
                                 <!-- <h3 class="mt-4" style="font-weight: 600;"><?php //echo __('For Researchers', 'unl'); 
                                                                                 ?></h3> -->
@@ -131,20 +97,7 @@ $closed_positions = get_sub_field('closed_positions');
                             <?php endif; ?>
                             <?php if ($open_positions['for_technology_platforms']) : ?>
                                 <button class="accordion py-3 px-4 mb-2" style="font-weight: 900; font-size: 1.2rem; border-color: var(--light-purple); border: 1px solid;"><?php echo __('For Technology Platforms', 'unl'); ?>
-
-                                    <svg xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <defs>
-                                            <style>
-                                                .cls-1 {
-                                                    fill: #fff;
-                                                    stroke-width: 0px;
-                                                }
-                                            </style>
-                                        </defs>
-                                        <g id="Layer_3" data-name="Layer 3">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>
+                                    <?php echo unl_get_chevron_right_icon(array('width' => '10', 'height' => '18')); ?>
                                 </button>
                                 <!-- <h3 class="mt-4" style="font-weight: 600;"><?php //echo __('For Staff', 'unl'); 
                                                                                 ?></h3> -->
@@ -155,20 +108,7 @@ $closed_positions = get_sub_field('closed_positions');
                             <?php endif; ?>
                             <?php if ($open_positions['for_staff']) : ?>
                                 <button class="accordion py-3 px-4 mb-2" style="font-weight: 900; font-size: 1.2rem; border-color: var(--light-purple); border: 1px solid;"><?php echo __('For Staff', 'unl'); ?>
-
-                                    <svg xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <defs>
-                                            <style>
-                                                .cls-1 {
-                                                    fill: #fff;
-                                                    stroke-width: 0px;
-                                                }
-                                            </style>
-                                        </defs>
-                                        <g id="Layer_3" data-name="Layer 3">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>
+                                    <?php echo unl_get_chevron_right_icon(array('width' => '10', 'height' => '18')); ?>
                                 </button>
                                 <!-- <h3 class="mt-4" style="font-weight: 600;"><?php //echo __('For Staff', 'unl'); 
                                                                                 ?></h3> -->

@@ -21,10 +21,7 @@ $research_groups = get_sub_field('research_group');
                                 <p class="research-groups__card--title text-uppercase fw-bold fs-5">
                                     <?php echo esc_html($group["lab_title"]); ?>
                                     <span class="text-end mt-auto">
-                                        <svg class="research-groups__card-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="14" viewBox="0 0 17 32" fill="none">
-                                            <path d="M1 31L16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                                            <path d="M16 16L1.00001 1" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                                        </svg>
+                                        <?php echo unl_get_chevron_right_icon(array('class' => 'research-groups__card-icon', 'width' => '18', 'height' => '14')); ?>
                                         <svg class="research-groups__card-icon--active" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 32 25" fill="none">
                                             <path d="M1.5 3.43359L13 14.9336" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                                             <path d="M13 14.9336L24.5 3.43359" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -181,7 +178,8 @@ $research_groups = get_sub_field('research_group');
                                                 <div class="popup__text c-white">
                                                     <h4 class="popup__title"><?php echo esc_html("Awards", "lpm") ?></h4>
                                                     <?php echo $group['lab_about']['awards_popup_text']; ?>
-                                                    <?php //echo wp_kses($group['lab_about']['awards_popup_text'], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'a' => array())); ?>
+                                                    <?php //echo wp_kses($group['lab_about']['awards_popup_text'], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'a' => array())); 
+                                                    ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -192,7 +190,8 @@ $research_groups = get_sub_field('research_group');
                                                 <div class="popup__text c-white">
                                                     <h4 class="popup__title"><?php echo esc_html("Links", "lpm") ?></h4>
                                                     <?php echo $group['lab_about']['links_popup_text']; ?>
-                                                    <?php //echo wp_kses($group['lab_about']['links_popup_text'], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'a' => array())); ?>
+                                                    <?php //echo wp_kses($group['lab_about']['links_popup_text'], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'a' => array())); 
+                                                    ?>
                                                 </div>
                                             </div>
                                         </div>

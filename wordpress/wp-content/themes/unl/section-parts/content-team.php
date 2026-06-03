@@ -23,19 +23,7 @@ $team_group = get_sub_field('team_group');
                                         <path d="M1.5 3.43359L13 14.9336" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                         <path d="M13 14.9336L24.5 3.43359" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg> -->
-                                    <svg style="width: 10px;" xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                        <defs>
-                                            <style>
-                                                .cls-1 {
-                                                    fill: #fff;
-                                                    stroke-width: 0px;
-                                                }
-                                            </style>
-                                        </defs>
-                                        <g id="Layer_3" data-name="Layer 3">
-                                            <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>
+                                    <?php echo unl_get_chevron_right_icon(array('width' => '10', 'height' => '18')); ?>
                                 </div>
                             </button>
                         <?php endforeach; ?>
@@ -104,19 +92,7 @@ $team_group = get_sub_field('team_group');
                                             <path d="M1.5 3.43359L13 14.9336" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                             <path d="M13 14.9336L24.5 3.43359" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                             </svg> -->
-                                                        <svg xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                                            <defs>
-                                                                <style>
-                                                                    .cls-1 {
-                                                                        fill: #fff;
-                                                                        stroke-width: 0px;
-                                                                    }
-                                                                </style>
-                                                            </defs>
-                                                            <g id="Layer_3" data-name="Layer 3">
-                                                                <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                                            </g>
-                                                        </svg>
+                                                        <?php echo unl_get_chevron_right_icon(array('width' => '10', 'height' => '18')); ?>
                                                     </h2>
                                                 </summary>
                                                 <div class="team__area--items bg-blue my-3 p-3">
@@ -135,7 +111,7 @@ $team_group = get_sub_field('team_group');
                                                                     <?php if ($person["persons_small_bio"]) : ?>
                                                                         <div class="js-team-member-popup js-profile team-member__small-bio team-member__role p-3 d-flex justify-content-between">
 
-                                                                        
+
                                                                             <div>
                                                                                 <?php echo wp_kses($person["persons_small_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
                                                                             </div>
@@ -201,12 +177,12 @@ $team_group = get_sub_field('team_group');
             // Remove active classes from all elements
             teamPages.forEach(page => page.classList.remove('page-active'));
             teamCards.forEach(card => card.classList.remove('card-active'));
-            
+
             // On mobile, move all pages back to their original container
             if (window.innerWidth <= 768) {
                 const teamSection = document.querySelector('.team .container');
                 const teamCardsContainer = document.querySelector('.team-cards');
-                
+
                 if (teamSection && teamCardsContainer) {
                     teamPages.forEach(page => {
                         if (page.parentElement === teamCardsContainer) {
@@ -224,7 +200,7 @@ $team_group = get_sub_field('team_group');
                 console.error('Invalid index provided to showPage function');
                 return;
             }
-            
+
             // Convert NodeList to Array for easier debugging
             const pagesArray = Array.from(teamPages);
             const cardsArray = Array.from(teamCards);
@@ -248,17 +224,17 @@ $team_group = get_sub_field('team_group');
                 pageToShow.classList.add('page-active');
                 cardToActivate.classList.add('card-active');
                 setupPageButtons(pageToShow);
-                
+
                 // On mobile, move the active page right after the active card
                 if (window.innerWidth <= 768) {
                     // Store original parent for desktop restoration
                     if (!pageToShow.dataset.originalParent) {
                         pageToShow.dataset.originalParent = pageToShow.parentElement ? pageToShow.parentElement.className : '';
                     }
-                    
+
                     // Get the team cards container
                     const teamCardsContainer = cardToActivate.parentElement;
-                    
+
                     // First, remove any pages that are already in the teamCardsContainer
                     // (from previous card clicks)
                     teamPages.forEach(page => {
@@ -270,13 +246,13 @@ $team_group = get_sub_field('team_group');
                             }
                         }
                     });
-                    
+
                     // Remove the active page from its current position
                     pageToShow.remove();
-                    
+
                     // Find the next card sibling (after removing pages, this should be valid)
                     const nextCard = cardToActivate.nextElementSibling;
-                    
+
                     // Insert page after the active card
                     if (nextCard && nextCard.parentElement === teamCardsContainer) {
                         teamCardsContainer.insertBefore(pageToShow, nextCard);
@@ -297,7 +273,7 @@ $team_group = get_sub_field('team_group');
                 console.error(`Could not find matching elements for index: ${index}`);
             }
         }
-        
+
         // Handle window resize to restore desktop layout
         let resizeTimeout;
         window.addEventListener('resize', function() {
@@ -305,7 +281,7 @@ $team_group = get_sub_field('team_group');
             resizeTimeout = setTimeout(function() {
                 const teamSection = document.querySelector('.team .container');
                 const teamCardsContainer = document.querySelector('.team-cards');
-                
+
                 if (window.innerWidth > 768) {
                     // Desktop: Restore all pages to their original position in the container
                     if (teamSection && teamCardsContainer) {
@@ -351,7 +327,7 @@ $team_group = get_sub_field('team_group');
         if (teamPages.length > 0) {
             const firstPage = Array.from(teamPages).find(page => parseInt(page.getAttribute('data-index')) === 0);
             if (firstPage && window.innerWidth > 768) {
-                setupPageButtons(firstPage); 
+                setupPageButtons(firstPage);
             }
         }
 
@@ -387,17 +363,17 @@ $team_group = get_sub_field('team_group');
         // Bio popup functionality with iOS Safari scroll lock
         const smallBios = document.querySelectorAll('.js-team-member-popup');
         let scrollPosition = 0;
-        
+
         function openPopup(popup) {
             // Store scroll position before locking
             scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-            
+
             // Add popup-open class to body (enables scroll lock CSS)
             document.body.classList.add('popup-open');
             document.body.style.top = `-${scrollPosition}px`;
-            
+
             popup.classList.add('show-popup');
-            
+
             // Update OverlayScrollbars now that popup is visible
             // (recalculates dimensions for proper scrolling on iOS)
             requestAnimationFrame(function() {
@@ -406,7 +382,7 @@ $team_group = get_sub_field('team_group');
                     window.updateOverlayScrollbars(scrollableContent);
                 }
             });
-            
+
             // iOS Safari: Prevent touch events on overlay from scrolling body
             popup.addEventListener('touchmove', function(e) {
                 const scrollableContent = popup.querySelector('.team-member__content');
@@ -422,38 +398,40 @@ $team_group = get_sub_field('team_group');
                 }
                 // Prevent scrolling on the overlay backdrop
                 e.preventDefault();
-            }, { passive: false });
+            }, {
+                passive: false
+            });
         }
-        
+
         function closePopup(popup) {
             popup.classList.remove('show-popup');
-            
+
             // Remove scroll lock from body
             document.body.classList.remove('popup-open');
             document.body.style.top = '';
-            
+
             // Restore scroll position
             window.scrollTo(0, scrollPosition);
         }
-        
+
         smallBios.forEach(bio => {
             bio.addEventListener('click', function(event) {
                 const profile = bio.closest('.profile');
                 const popup = profile.querySelector('.popup--team');
                 if (popup) {
                     openPopup(popup);
-                    
+
                     const closeBtn = popup.querySelector('.close__profile');
                     if (closeBtn) {
                         // Remove any existing listeners to prevent duplicates
                         const newCloseBtn = closeBtn.cloneNode(true);
                         closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
-                        
+
                         newCloseBtn.addEventListener('click', function() {
                             closePopup(popup);
                         });
                     }
-                    
+
                     // Close on backdrop click
                     popup.addEventListener('click', function(e) {
                         if (e.target === popup) {

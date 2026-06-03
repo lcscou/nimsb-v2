@@ -219,6 +219,61 @@ function cc_mime_types($mimes)
 	return $mimes;
 }
 
+/**
+ * Render the shared chevron-right SVG inline so templates can recolor it.
+ *
+ * @param array<string, string> $attributes Optional SVG attributes.
+ * @return string
+ */
+function unl_get_chevron_right_icon($attributes = array())
+{
+	static $icon_markup = null;
+
+	if (null === $icon_markup) {
+		$icon_path = get_template_directory() . '/assets/icon-chevron-right.svg';
+		$icon_markup = is_readable($icon_path) ? file_get_contents($icon_path) : '';
+
+		if ($icon_markup) {
+			$icon_markup = preg_replace('/\s(?:fill|width|height)="[^"]*"/i', '', $icon_markup);
+		}
+	}
+
+	if (empty($icon_markup)) {
+		return '';
+	}
+
+	$attributes = wp_parse_args(
+		$attributes,
+		array(
+			'class' => '',
+			'style' => '',
+			'width' => '',
+			'height' => '',
+			'aria-hidden' => 'true',
+			'focusable' => 'false',
+		)
+	);
+
+	$attributes['class'] = trim('unl-icon-chevron-right ' . $attributes['class']);
+
+	$style = 'fill: currentColor;';
+	if (!empty($attributes['style'])) {
+		$style .= ' ' . trim($attributes['style']);
+	}
+
+	$svg_attributes = ' style="' . esc_attr(trim($style)) . '"';
+
+	foreach (array('class', 'width', 'height', 'aria-hidden', 'focusable') as $attribute_name) {
+		if (!empty($attributes[$attribute_name])) {
+			$svg_attributes .= sprintf(' %s="%s"', esc_attr($attribute_name), esc_attr($attributes[$attribute_name]));
+		}
+	}
+
+	$svg_markup = preg_replace('/<svg\b/i', '<svg' . $svg_attributes, $icon_markup, 1);
+
+	return is_string($svg_markup) ? $svg_markup : '';
+}
+
 add_filter('upload_mimes', 'cc_mime_types');
 add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mimes) {
 	$filetype = wp_check_filetype($filename, $mimes);
@@ -764,3 +819,302 @@ function custom_wp_breadcrumbs()
 //         }
 //     }
 // }
+
+/**
+ * Show development-only page links helper.
+ */
+function unl_is_development_environment()
+{
+	$environment_type = function_exists('wp_get_environment_type') ? wp_get_environment_type() : '';
+
+	if (in_array($environment_type, array('development', 'local'), true)) {
+		return true;
+	}
+
+	if (defined('WP_ENV') && in_array(WP_ENV, array('dev', 'development', 'local'), true)) {
+		return true;
+	}
+
+	$wp_env = getenv('WP_ENV');
+	if (in_array($wp_env, array('dev', 'development', 'local'), true)) {
+		return true;
+	}
+
+	return false;
+}
+
+function unl_render_dev_pages_popup()
+{
+	if (!unl_is_development_environment()) {
+		return;
+	}
+
+	$pages = get_pages(
+		array(
+			'post_status' => 'publish',
+			'sort_column' => 'menu_order,post_title',
+			'sort_order'  => 'ASC',
+		)
+	);
+
+	if (empty($pages)) {
+		return;
+	}
+?>
+	<div class="unl-dev-pages" aria-live="polite">
+		<button class="unl-dev-pages__button" type="button" aria-expanded="false" aria-controls="unl-dev-pages-popup">
+			<span class="unl-dev-pages__button-icon" aria-hidden="true">☰</span>
+			<span class="unl-dev-pages__button-text"><?php esc_html_e('Páginas', 'unl'); ?></span>
+		</button>
+
+		<div class="unl-dev-pages__popup" id="unl-dev-pages-popup" role="dialog" aria-label="<?php esc_attr_e('Páginas publicadas', 'unl'); ?>" hidden>
+			<div class="unl-dev-pages__header">
+				<strong><?php esc_html_e('Páginas publicadas', 'unl'); ?></strong>
+				<button class="unl-dev-pages__close" type="button" aria-label="<?php esc_attr_e('Fechar', 'unl'); ?>">×</button>
+			</div>
+			<div class="unl-dev-pages__search">
+				<label class="screen-reader-text" for="unl-dev-pages-search"><?php esc_html_e('Pesquisar páginas', 'unl'); ?></label>
+				<input id="unl-dev-pages-search" class="unl-dev-pages__search-input" type="search" placeholder="<?php esc_attr_e('Pesquisar página...', 'unl'); ?>" autocomplete="off">
+			</div>
+			<ul class="unl-dev-pages__list">
+				<?php foreach ($pages as $page) : ?>
+					<li data-page-title="<?php echo esc_attr(get_the_title($page)); ?>">
+						<a href="<?php echo esc_url(get_permalink($page)); ?>">
+							<?php echo esc_html(get_the_title($page)); ?>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="unl-dev-pages__empty" hidden><?php esc_html_e('Nenhuma página encontrada.', 'unl'); ?></p>
+		</div>
+	</div>
+
+	<style>
+		.unl-dev-pages {
+			bottom: 18px;
+			font-family: Arial, sans-serif;
+			left: 18px;
+			position: fixed;
+			z-index: 99999;
+		}
+
+		.unl-dev-pages__button {
+			align-items: center;
+			background: #101820;
+			border: 1px solid rgba(255, 255, 255, .18);
+			border-radius: 999px;
+			box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+			color: #fff;
+			cursor: pointer;
+			display: inline-flex;
+			font-size: 13px;
+			font-weight: 700;
+			gap: 8px;
+			line-height: 1;
+			min-height: 44px;
+			padding: 0 16px;
+		}
+
+		.unl-dev-pages__button:hover,
+		.unl-dev-pages__button:focus-visible {
+			background: #0039b4;
+			outline: none;
+		}
+
+		.unl-dev-pages__button-icon {
+			font-size: 16px;
+			line-height: 1;
+		}
+
+		.unl-dev-pages__popup {
+			background: #fff;
+			border: 1px solid rgba(0, 0, 0, .12);
+			border-radius: 8px;
+			bottom: 56px;
+			box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+			color: #101820;
+			left: 0;
+			max-height: min(420px, calc(100vh - 96px));
+			overflow: hidden;
+			position: absolute;
+			width: min(360px, calc(100vw - 36px));
+		}
+
+		.unl-dev-pages__header {
+			align-items: center;
+			border-bottom: 1px solid rgba(0, 0, 0, .1);
+			display: flex;
+			font-size: 14px;
+			justify-content: space-between;
+			line-height: 1.2;
+			padding: 12px 14px;
+		}
+
+		.unl-dev-pages__close {
+			align-items: center;
+			background: transparent;
+			border: 0;
+			color: #101820;
+			cursor: pointer;
+			display: inline-flex;
+			font-size: 24px;
+			height: 32px;
+			justify-content: center;
+			line-height: 1;
+			padding: 0;
+			width: 32px;
+		}
+
+		.unl-dev-pages__close:hover,
+		.unl-dev-pages__close:focus-visible {
+			color: #0039b4;
+			outline: none;
+		}
+
+		.unl-dev-pages__search {
+			border-bottom: 1px solid rgba(0, 0, 0, .08);
+			padding: 10px 12px;
+		}
+
+		.unl-dev-pages__search-input {
+			background: #f7f9fc;
+			border: 1px solid rgba(0, 0, 0, .18);
+			border-radius: 6px;
+			color: #101820;
+			display: block;
+			font-size: 13px;
+			line-height: 1.2;
+			min-height: 38px;
+			padding: 8px 10px;
+			width: 100%;
+		}
+
+		.unl-dev-pages__search-input:focus {
+			background: #fff;
+			border-color: #0039b4;
+			box-shadow: 0 0 0 3px rgba(0, 57, 180, .14);
+			outline: none;
+		}
+
+		.unl-dev-pages__list {
+			list-style: none;
+			margin: 0;
+			max-height: calc(min(420px, calc(100vh - 96px)) - 106px);
+			overflow: auto;
+			padding: 6px;
+		}
+
+		.unl-dev-pages__list li {
+			margin: 0;
+		}
+
+		.unl-dev-pages__list a {
+			border-radius: 6px;
+			color: #101820;
+			display: block;
+			font-size: 13px;
+			line-height: 1.3;
+			padding: 9px 10px;
+			text-decoration: none;
+		}
+
+		.unl-dev-pages__list a:hover,
+		.unl-dev-pages__list a:focus-visible {
+			background: #edf3ff;
+			color: #0039b4;
+			outline: none;
+		}
+
+		.unl-dev-pages__empty {
+			color: #6a7280;
+			font-size: 13px;
+			line-height: 1.3;
+			margin: 0;
+			padding: 14px;
+		}
+
+		@media (max-width: 575px) {
+			.unl-dev-pages {
+				bottom: 14px;
+				left: 14px;
+			}
+		}
+	</style>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			var root = document.querySelector('.unl-dev-pages');
+
+			if (!root) {
+				return;
+			}
+
+			var button = root.querySelector('.unl-dev-pages__button');
+			var popup = root.querySelector('.unl-dev-pages__popup');
+			var closeButton = root.querySelector('.unl-dev-pages__close');
+			var searchInput = root.querySelector('.unl-dev-pages__search-input');
+			var pageItems = Array.prototype.slice.call(root.querySelectorAll('.unl-dev-pages__list li'));
+			var emptyMessage = root.querySelector('.unl-dev-pages__empty');
+
+			function setPopupOpen(isOpen) {
+				popup.hidden = !isOpen;
+				button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+				if (isOpen) {
+					searchInput.focus();
+				}
+			}
+
+			function normalizeText(text) {
+				return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+			}
+
+			function filterPages() {
+				var searchTerm = normalizeText(searchInput.value.trim());
+				var visibleCount = 0;
+
+				pageItems.forEach(function(item) {
+					var pageTitle = normalizeText(item.getAttribute('data-page-title') || '');
+					var isVisible = !searchTerm || pageTitle.indexOf(searchTerm) !== -1;
+
+					item.hidden = !isVisible;
+					visibleCount += isVisible ? 1 : 0;
+				});
+
+				emptyMessage.hidden = visibleCount > 0;
+			}
+
+			button.addEventListener('click', function() {
+				setPopupOpen(popup.hidden);
+			});
+
+			closeButton.addEventListener('click', function() {
+				setPopupOpen(false);
+				button.focus();
+			});
+
+			searchInput.addEventListener('input', filterPages);
+
+			document.addEventListener('click', function(event) {
+				if (!popup.hidden && !root.contains(event.target)) {
+					setPopupOpen(false);
+				}
+			});
+
+			document.addEventListener('keydown', function(event) {
+				if (event.key === 'Escape' && !popup.hidden) {
+					setPopupOpen(false);
+					button.focus();
+				}
+			});
+		});
+	</script>
+<?php
+}
+add_action('wp_footer', 'unl_render_dev_pages_popup');
+
+
+function get_asset($file)
+{
+	return get_template_directory_uri() . '/assets/' . $file;
+}

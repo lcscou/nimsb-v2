@@ -101,11 +101,7 @@
                 <div class="back-to-blog">
                     <?php $categories = get_the_category(); ?>
                     <a href="<?php echo $categories[0]->name == 'NIMSBinars' ? '/impact-on-society/nimsbinars/' : esc_url('/media-centre/news/'); ?>" class="btn btn-primary">
-
-                        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform:rotate(180deg)">
-                            <path d="M9 5L17.027 12.7" stroke="white" stroke-width="2.5" stroke-linecap="round" />
-                            <path d="M17.0273 12.7002L9.00032 21.5002" stroke="white" stroke-width="2.5" stroke-linecap="round" />
-                        </svg>
+                        <?php echo unl_get_chevron_right_icon(array('width' => '26', 'height' => '26', 'style' => 'transform: rotate(180deg);')); ?>
                         <?php
                         if ($categories[0]->name == 'NIMSBinars') { ?>
                             <span class="me-3"><?php echo __('Back to ', 'unl') . $categories[0]->name; ?></span>

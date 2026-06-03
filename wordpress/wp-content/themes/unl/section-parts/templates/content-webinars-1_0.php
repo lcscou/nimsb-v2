@@ -37,10 +37,7 @@ $categoryQuery = new WP_Query($specific_category);
             <h2 class="webinars1__title text-uppercase fs-4 unl-heading">
                 <?php echo $sectionTitle; ?>
             </h2>
-            <svg class="webinars1__icon" xmlns="http://www.w3.org/2000/svg" width="17" height="23" viewBox="0 0 17 32" fill="none">
-                <path d="M1 31L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M16 16L1.00001 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
+            <?php echo unl_get_chevron_right_icon(array('class' => 'webinars1__icon', 'width' => '17', 'height' => '23')); ?>
             <?php if (!empty($link)) : ?>
                 <a style="position: relative; z-index: 2; color: #fff !important;"
                     class="d-table bg-gradient-green c-white py-2 px-4 radius-25 text-decoration-none"

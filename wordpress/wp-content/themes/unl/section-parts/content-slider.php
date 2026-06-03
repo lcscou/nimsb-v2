@@ -200,21 +200,9 @@ if ($size != "full" && $sectionTitle) {
                                     <div class="slide__wrap--content col-12 col-md-6 p-5" style="background: rgb(0 71 212 / 60%);">
                                         <?php echo $coluna['content']; ?>
                                         <?php if ($coluna['link']) { ?>
-                                            <a class="btn btn__slider bg-gradient-green mt-4 py-3 px-5 radius-25 text-decoration-none" href="<?php echo $coluna['link']; ?>" target="_blank">
+                                            <a class="btn btn__slider bg-gradient-green mt-4 " href="<?php echo $coluna['link']; ?>" target="_blank">
                                                 <span class="me-3 text-white"><strong><?php echo __('Read more', 'unl'); ?></strong></span>
-                                                <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                                    <defs>
-                                                        <style>
-                                                            .cls-1 {
-                                                                fill: #fff;
-                                                                stroke-width: 0px;
-                                                            }
-                                                        </style>
-                                                    </defs>
-                                                    <g id="Layer_3" data-name="Layer 3">
-                                                        <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                                    </g>
-                                                </svg>
+                                                <?php echo unl_get_chevron_right_icon(array('width' => '20', 'height' => '20')); ?>
                                             </a>
                                         <?php } ?>
                                     </div>
@@ -223,21 +211,9 @@ if ($size != "full" && $sectionTitle) {
                                     <div class="slide__wrap--image col-12 col-md-6">
                                         <img id="slide-image" class="slide__image" src="<?php echo $slide['imagem']['link']; ?>" alt="<?php echo $slide['imagem']['title']; ?>">
                                         <?php if ($link_slide) : ?>
-                                            <a class="btn btn__slider bg-gradient-green mt-4 py-3 px-5 radius-25 text-decoration-none" href="<?php echo $link_slide; ?>" target="_blank">
+                                            <a class="btn btn__slider bg-gradient-green mt-4 " href="<?php echo $link_slide; ?>" target="_blank">
                                                 <span class="me-3 text-white"><strong><?php echo __('Read more', 'unl'); ?></strong></span>
-                                                <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" id="Camada_2" data-name="Camada 2" viewBox="0 0 35.2 58.16">
-                                                    <defs>
-                                                        <style>
-                                                            .cls-1 {
-                                                                fill: #fff;
-                                                                stroke-width: 0px;
-                                                            }
-                                                        </style>
-                                                    </defs>
-                                                    <g id="Layer_3" data-name="Layer 3">
-                                                        <path class="cls-1" d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                                    </g>
-                                                </svg>
+                                                <?php echo unl_get_chevron_right_icon(array('width' => '20', 'height' => '20')); ?>
                                             </a>
                                         <?php endif; ?>
                                     </div>

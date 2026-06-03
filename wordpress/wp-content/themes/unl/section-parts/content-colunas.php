@@ -3,7 +3,6 @@ $section_class = get_sub_field('section_css_class');
 $section_background = get_sub_field('section_background');
 $class_css = get_sub_field('class_css');
 $col_repeater = get_sub_field('col_repeater');
-
 if (!function_exists('unl_normalize_embed_content')) {
     /**
      * Normalize common YouTube embed URL issues from WYSIWYG content.
@@ -13,18 +12,13 @@ if (!function_exists('unl_normalize_embed_content')) {
         if (!is_string($html) || $html === '') {
             return $html;
         }
-
         $html = str_replace('youtube.com/embed/', 'youtube-nocookie.com/embed/', $html);
         $html = str_replace(';rel=', '&rel=', $html);
-
         return $html;
     }
 }
-
 $backgroundColor = '';
-
 if ($section_background) {
-
     switch ($section_background) {
         case 'white':
             $backgroundColor = 'bg-white';
@@ -45,10 +39,7 @@ if ($section_background) {
             $backgroundColor = 'bg-light-blue';
     }
 }
-
-
 ?>
-
 <div class="container-fluid container-fluid-col container-fluid-col <?php echo $backgroundColor; ?> <?php echo $section_class ? $section_class : ''; ?>">
     <div class="container container-col col-container">
         <!--Call to Actions Repeater-->
@@ -73,9 +64,7 @@ if ($section_background) {
                     // $image = $col['image'];
                     // $links = $col['links'];
                     $bg_image = "";
-
                     $css_col = $col['col_css'] ?? '';
-
                     /**
                      * Estilos
                      */
@@ -84,13 +73,10 @@ if ($section_background) {
                     $articles_style = $col['articles_style'];
                     $background = $estilos['background'];
                     $textColor = $estilos['text_color'];
-
                     if ($background == 'image' && !empty($image['url'])) {
                         $bg_image = ' style="background-image: url(' . $image['url'] . '); background-repeat: no-repeat; background-position: center;"';
                     }
-
                     $max = $size == 12 ? 'max-size' : '';
-
                     //Text Color
                     $color = '';
                     if ($textColor == 'light') {
@@ -98,19 +84,15 @@ if ($section_background) {
                     } elseif ($textColor == 'light') {
                         $color = ' text-dark';
                     }
-
-
                     //Columns ID
                     $col_id = '';
                     if ($title && $background != 'image') {
                         $col_id = 'id="' . sanitize_title($title) . '" ';
                     }
-
                     $class_anchor = "";
                     if (get_field('enable_anchors', get_the_id()) == 1) :
                         $class_anchor = 'anchor';
                     endif;
-
                     ?>
                     <!-- <div class="col-12 col-sm-6 col-xl-auto py-4 px-5" <?php //echo $style; 
                                                                             ?>> -->
@@ -139,14 +121,13 @@ if ($section_background) {
                                 <div class="lista-botoes row">
                                     <?php foreach ($botoes as $botao) : ?>
                                         <div class="col-12 col-md-<?php echo $number; ?> mx-auto">
-                                            <a class="d-flex justify-content-between align-items-center btn mt-4 py-3 px-4 radius-25 text-decoration-none" href="<?php echo $botao['link']; ?>"><span class="me-4 text-white"><strong><?php echo $botao['label']; ?></strong></span><svg xmlns="http://www.w3.org/2000/svg" width="26" height="22" viewBox="0 0 26 22" fill="none">
-                                                    <path d="M15 1L25 11M25 11L15 21M25 11H5.96046e-07" stroke="white"></path>
-                                                </svg></a>
+                                            <a class="d-flex justify-content-between align-items-center btn mt-4 " href="<?php echo $botao['link']; ?>">
+                                                <span class="me-4 text-white"><strong><?php echo $botao['label']; ?></strong>
+                                                </span><?php echo unl_get_chevron_right_icon(array('width' => '26', 'height' => '22')); ?></a>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
                             <?php endif; ?>
-
                             <?php if ($artigos) : ?>
                                 <div class="relationship-articles row">
                                     <?php $count = 1;
@@ -162,7 +143,6 @@ if ($section_background) {
                                         <div class="article-col-relation js-team-member-popup col-6 col-sm-12 col-md-12 <?php echo $col_xl; ?> mb-3 <?php echo ($not_click); ?>">
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <?php echo get_the_post_thumbnail($artigo, 'pessoas'); ?>
-
                                                 <?php
                                                 // Check $artigo post type and its metadata
                                                 if (get_post_type($artigo) == 'personas') {
@@ -192,7 +172,6 @@ if ($section_background) {
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </div>
                                         </div>
                                         <?php if ($articles_style && $count == 2) : echo '</div><div class="relationship-articles row last-row">';
@@ -202,14 +181,10 @@ if ($section_background) {
                                 </div>
                             <?php endif; ?>
                         </div>
-
                         <?php if ($external_link) : ?>
                             <a class="btn" href="<?php echo $external_link; ?>" target="_blank">
                                 <span class="me-3"><strong><?php echo __('Read more', 'unl'); ?></strong></span>
-                                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M9 5L17.027 12.7" stroke="white" stroke-width="2.5" stroke-linecap="round" />
-                                    <path d="M17.0273 12.7002L9.00032 21.5002" stroke="white" stroke-width="2.5" stroke-linecap="round" />
-                                </svg>
+                                <?php echo unl_get_chevron_right_icon(array('width' => '26', 'height' => '26')); ?>
                             </a>
                         <?php endif; ?>
                     </div>
@@ -217,14 +192,10 @@ if ($section_background) {
                 } ?>
             </div>
         <?php } ?>
-
-
     </div>
 </div>
-
 <style>
     .relationship-articles .inner-article-col>img {
-
         max-height: 250px;
         object-fit: cover;
         object-position: top;
@@ -243,11 +214,8 @@ if ($section_background) {
         margin-top: 0.5rem;
     }
 </style>
-
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-
-
         // Bio popup functionality
         const smallBios = document.querySelectorAll('.plus');
         smallBios.forEach(bio => {
@@ -261,7 +229,6 @@ if ($section_background) {
                 });
             });
         });
-
         // If Cookiebot blocks the iframe, show a helpful notice with settings access.
         const videoContents = document.querySelectorAll('.col__column .content');
         const isBlockedIframe = (iframe) => {
@@ -272,40 +239,31 @@ if ($section_background) {
             const hasBlockedSrc = iframe.hasAttribute('data-cookieblock-src');
             return hasBlockedSrc || (classBlocked && styleBlocked);
         };
-
         const loadBlockedIframe = (iframe) => {
             if (!iframe || !iframe.dataset.cookieblockSrc) return false;
-
             iframe.setAttribute('src', iframe.dataset.cookieblockSrc);
             iframe.removeAttribute('data-cookieblock-src');
             iframe.removeAttribute('data-cookieconsent');
             iframe.classList.remove('cookieconsent-optin-marketing');
-
             const currentStyle = iframe.getAttribute('style') || '';
             const cleanStyle = currentStyle.replace(/display\s*:\s*none\s*;?/gi, '').trim();
             iframe.setAttribute('style', cleanStyle ? cleanStyle + '; display: block;' : 'display: block;');
-
             return true;
         };
-
         const updateBlockedNotices = () => {
             videoContents.forEach((contentEl) => {
                 const notice = contentEl.querySelector('[data-cookie-consent-video-notice]');
                 const iframe = contentEl.querySelector('iframe');
                 if (!notice || !iframe) return;
-
                 if (isBlockedIframe(iframe) && loadBlockedIframe(iframe)) {
                     notice.classList.add('d-none');
                     return;
                 }
-
                 notice.classList.toggle('d-none', !isBlockedIframe(iframe));
             });
         };
-
         updateBlockedNotices();
         window.setTimeout(updateBlockedNotices, 1200);
-
         document.querySelectorAll('[data-open-cookie-settings]').forEach((button) => {
             button.addEventListener('click', function() {
                 if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
@@ -313,12 +271,10 @@ if ($section_background) {
                 }
             });
         });
-
         document.querySelectorAll('[data-load-blocked-video]').forEach((button) => {
             button.addEventListener('click', function() {
                 const contentEl = button.closest('.content');
                 if (!contentEl) return;
-
                 const iframe = contentEl.querySelector('iframe[data-cookieblock-src], iframe.cookieconsent-optin-marketing');
                 if (loadBlockedIframe(iframe)) {
                     const notice = contentEl.querySelector('[data-cookie-consent-video-notice]');

@@ -165,17 +165,12 @@ $technology_platforms_intro_text = get_field('technology_platforms_intro_text', 
                                         <div class="content w-100 ">
                                             <div class="lista-botoes row">
                                                 <div class="col-12 col-md-6 mx-auto">
-                                                    <a class="d-flex justify-content-between align-items-center btn mt-4 py-3 px-4 radius-25 text-decoration-none"
+                                                    <a class="d-flex justify-content-between align-items-center btn mt-4 "
                                                         href="https://mediumorchid-capybara-348184.hostingersite.com/"><span
                                                             class="me-4 text-white"><strong>ADDITIONAL NOVA FACILITIES
                                                                 (<span
                                                                     style="font-weight: 200; font-size: .8rem;">Coming
-                                                                    soon...</span>)</strong></span><svg
-                                                            xmlns="http://www.w3.org/2000/svg" width="26" height="22"
-                                                            viewBox="0 0 26 22" fill="none">
-                                                            <path d="M15 1L25 11M25 11L15 21M25 11H5.96046e-07"
-                                                                stroke="white"></path>
-                                                        </svg></a>
+                                                                    soon...</span>)</strong></span><?php echo unl_get_chevron_right_icon(array('width' => '26', 'height' => '22')); ?></a>
                                                 </div>
                                             </div>
                                         </div>

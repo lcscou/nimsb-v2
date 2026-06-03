@@ -79,5 +79,5 @@
   ],
   "php.validate.executablePath": "/usr/bin/php8.3",
   "php.validate.run": "onSave",
-  "svg.preview.background": "white"
+  "svg.preview.background": "dark-transparent"
 }

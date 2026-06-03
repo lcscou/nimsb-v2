@@ -8,12 +8,6 @@ Version: 1.0.0
 Tested up to: 5.4
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
-License URI: LICENSE
-Text Domain: unl
-Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
-
-This theme, like WordPress, is licensed under the GPL.
-Use it to make something cool, have fun, and share what you've learned.
 
 UNL is based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc.
 Underscores is distributed under the terms of the GNU GPL v2 or later.
@@ -26,28 +20,20 @@ Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
 >>> TABLE OF CONTENTS:
 ----------------------------------------------------------------
 # Generic
-	- Normalize
 	- Box sizing
 # Base
 	- Typography
-	- Elements
-	- Links
 	- Forms
 ## Layouts
 # Components
-	- Navigation
 	- Posts and pages
 	- Comments
-	- Widgets
-	- Media
-	- Captions
 	- Galleries
 # plugins
 	- Jetpack infinite scroll
 # Utilities
 	- Accessibility
 	- Alignments
-
 --------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
@@ -81,63 +67,25 @@ body {
   margin: 0;
 }
 
-/**
- * Render the `main` element consistently in IE.
- */
-main {
-  display: block;
+:root {
+  --button-radius: 50px;
+  --button-padding-block: 1rem;
+  --button-padding-inline: 2rem;
+  --button-gap: 0.175rem;
+  --button-icon-size: 1rem;
+  --button-font-family: "Video Light", sans-serif;
+  --button-font-weight: 200;
+  --button-letter-spacing: 3px;
+  --button-transition-duration: 0.22s;
 }
 
-/**
- * Correct the font size and margin on `h1` elements within `section` and
- * `article` contexts in Chrome, Firefox, and Safari.
- */
-h1 {
-  font-size: 2em;
-  margin: 0.67em 0;
+.btn strong{
+  font-weight: var(--button-font-weight) !important;
 }
 
-/* Grouping content
-	 ========================================================================== */
 
-/**
- * 1. Add the correct box sizing in Firefox.
- * 2. Show the overflow in Edge and IE.
- */
-hr {
-  box-sizing: content-box;
-  height: 0;
-  overflow: visible;
-}
 
-/**
- * 1. Correct the inheritance and scaling of font size in all browsers.
- * 2. Correct the odd `em` font sizing in all browsers.
- */
-pre {
-  font-family: monospace, monospace;
-  font-size: 1em;
-}
-
-/* Text-level semantics
-	 ========================================================================== */
-
-/**
- * Remove the gray background on active links in IE 10.
- */
-a {
-  background-color: transparent;
-  color: var(--blue);
-  text-decoration: none;
-}
-
-/**
- * 1. Remove the bottom border in Chrome 57-
- * 2. Add the correct text decoration in Chrome, Edge, IE, Opera, and Safari.
- */
 abbr[title] {
-  border-bottom: none;
-  text-decoration: underline;
   text-decoration: underline dotted;
 }
 
@@ -171,6 +119,44 @@ small {
  * Prevent `sub` and `sup` elements from affecting the line height in
  * all browsers.
  */
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+/**
+   * Add the correct font weight in Chrome, Edge, and Safari.
+   */
+b,
+strong {
+  font-weight: 600;
+}
+
+/**
+   * 1. Correct the inheritance and scaling of font size in all browsers.
+   * 2. Correct the odd `em` font sizing in all browsers.
+   */
+code,
+kbd,
+samp {
+  font-family: monospace, monospace;
+  font-size: 1em;
+}
+
+/**
+   * Add the correct font size in all browsers.
+   */
+small {
+  font-size: 80%;
+}
+
+/**
+   * Prevent `sub` and `sup` elements from affecting the line height in
+   * all browsers.
+   */
 sub,
 sup {
   font-size: 75%;
@@ -556,6 +542,11 @@ video {
 .wp-video-shortcode,
 .wp-block-embed iframe {
   border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.slider__section--bg-clip{
+  border-radius: 0 !important;
   overflow: hidden;
 }
 
@@ -2255,36 +2246,57 @@ li.menu-item a:hover {
 }
 
 .btn {
-  font-family: "Video Light", sans-serif;
-  font-weight: 100;
-  letter-spacing: 3px;
+  align-items: center;
+  column-gap: var(--btn-gap, var(--button-gap));
   color: #fff;
   display: inline-flex;
-  align-items: center;
-  /* border: 1px solid var(--blue) !important; */
+  font-family: var(--btn-font-family, var(--button-font-family));
+  font-weight: var(--btn-font-weight, var(--button-font-weight));
+  letter-spacing: var(--btn-letter-spacing, var(--button-letter-spacing));
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color var(--button-transition-duration) ease,
+    border-color var(--button-transition-duration) ease,
+    color var(--button-transition-duration) ease;
+}
+
+.btn .unl-icon-chevron-right {
+  color: var(--btn-icon-color, currentColor);
+  flex: 0 0 auto;
+  height: var(--btn-icon-size, var(--button-icon-size));
+  margin-left: var(--btn-icon-margin-start, 0);
+  transition:
+    transform 0.5s ease,
+    color var(--button-transition-duration) ease;
+  width: var(--btn-icon-size, var(--button-icon-size));
 }
 
 .btn:not(.btn-latest) {
-  border: 1px solid var(--white) !important;
+  border: var(--btn-border-width, 1px) solid
+    var(--btn-border-color, var(--white)) !important;
 }
 
 .js-close-btn.btn,
 .js-open-btn.btn {
-  border: 1px solid var(--blue) !important;
+  --btn-border-color: var(--blue);
 }
 
 .btn:hover {
-  color: var(--blue) !important;
-  background-color: var(--white) !important;
+  color: var(--btn-hover-color, var(--blue)) !important;
+  background-color: var(--btn-hover-bg, var(--white)) !important;
+  border-color: var(
+    --btn-hover-border-color,
+    var(--btn-border-color, var(--white))
+  ) !important;
 }
 
 .btn:hover * {
-  color: var(--blue) !important;
+  color: inherit !important;
 }
 
-.btn:hover > svg path {
-  stroke: var(--blue);
-  fill: var(--blue);
+.btn:hover > .unl-icon-chevron-right {
+  color: var(--btn-hover-icon-color, var(--btn-hover-color, var(--blue)));
 }
 
 /* .btn svg {
@@ -2338,6 +2350,9 @@ li.menu-item a:hover {
 }
 
 .btn__slider {
+  --btn-gap: 1rem;
+  --btn-icon-color: var(--light-green);
+  --btn-icon-size: 1.05rem;
   border: 1px solid var(--white);
   display: flex;
   position: relative;
@@ -2351,8 +2366,8 @@ li.menu-item a:hover {
     }
   }
 
-  svg > path {
-    stroke: var(--light-green);
+  .unl-icon-chevron-right {
+    color: var(--light-green);
   }
 }
 
@@ -2641,18 +2656,25 @@ li.menu-item a:hover {
 }
 
 .layout-form .wpforms-submit-container .wpforms-submit {
+  --btn-gap: var(--button-gap);
+  --btn-icon-size: var(--button-icon-size);
+  --btn-icon-offset: 1rem;
   background: var(--gradient-blue);
   overflow: hidden;
   color: var(--white) !important;
   font-weight: 700;
   font-size: 0.8rem;
-  padding: 1rem 1rem;
+  padding: var(--button-padding-block) var(--button-padding-inline);
   height: auto;
-  padding-right: 8.5rem;
-  border-radius: 50px;
+  padding-right: calc(
+    var(--button-padding-inline) + var(--btn-icon-size) + var(--btn-gap) +
+      var(--btn-icon-offset)
+  );
+  border-radius: var(--button-radius);
   border: 0;
   margin-left: auto;
-  display: table;
+  display: inline-flex;
+  align-items: center;
   position: relative;
 }
 
@@ -2663,11 +2685,22 @@ li.menu-item a:hover {
 }
 
 .layout-form .wpforms-submit-container .wpforms-submit::after {
-  content: url("https://localhost/projetos/unl/wp-content/uploads/2023/11/white_arrow_btn.svg");
+  content: "";
   position: absolute;
-  right: 1rem;
+  right: var(--btn-icon-offset);
   top: 50%;
   transform: translate(0, -50%);
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  background-color: currentColor;
+  mask-image: url("/wp-content/themes/unl/assets/icon-chevron-right.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-image: url("/wp-content/themes/unl/assets/icon-chevron-right.svg");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
 }
 
 .wpforms-field input {
@@ -2693,15 +2726,25 @@ li.menu-item a:hover {
 }
 
 .wpforms-submit-container button {
+  --btn-gap: var(--button-gap);
+  --btn-icon-size: var(--button-icon-size);
+  --btn-icon-offset: 1rem;
   min-height: 52px !important;
   border: 0 !important;
-  border-radius: 50px !important;
+  border-radius: var(--button-radius) !important;
   background: #fff !important;
   min-width: 200px !important;
   text-align: left !important;
   font-weight: 700 !important;
   color: var(--primary-teal) !important;
   backdrop-filter: blur(3.5px) !important;
+  display: inline-flex;
+  align-items: center;
+  padding-left: var(--button-padding-inline) !important;
+  padding-right: calc(
+    var(--button-padding-inline) + var(--btn-icon-size) + var(--btn-gap) +
+      var(--btn-icon-offset)
+  ) !important;
 }
 
 .wpforms-submit-container button {
@@ -2709,11 +2752,22 @@ li.menu-item a:hover {
 }
 
 .wpforms-submit-container button:after {
-  content: url("/wp-content/uploads/2024/03/forms_arrow.svg");
+  content: "";
   position: absolute;
   top: 50%;
-  right: 1rem;
+  right: var(--btn-icon-offset);
   transform: translate(0, -50%);
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  background-color: currentColor;
+  mask-image: url("/wp-content/themes/unl/assets/icon-chevron-right.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-image: url("/wp-content/themes/unl/assets/icon-chevron-right.svg");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
 }
 
 /*Template Temas e Destaque*/
@@ -3372,11 +3426,29 @@ footer a:active {
 /* Button */
 
 .btn {
-  background-color: var(--blue);
-  color: #fff;
-  border-radius: 50px;
+  --btn-bg: var(--blue);
+  --btn-color: #fff;
+  --btn-border-color: var(--white);
+  --btn-hover-bg: var(--white);
+  --btn-hover-color: var(--blue);
+  --btn-hover-border-color: var(--white);
+  --btn-padding-block: var(--button-padding-block);
+  --btn-padding-inline: var(--button-padding-inline);
+  --btn-gap: var(--button-gap);
+  --btn-icon-size: var(--button-icon-size);
+  background-color: var(--btn-bg);
+  border-radius: var(--btn-radius, var(--button-radius));
+  color: var(--btn-color);
+  padding: var(--btn-padding-block) var(--btn-padding-inline);
+  text-transform: var(--btn-text-transform, uppercase);
+}
+
+.btn-more {
+  border-radius: var(--button-radius);
+  font-family: var(--button-font-family);
+  letter-spacing: var(--button-letter-spacing);
+  line-height: 1.1;
   text-transform: uppercase;
-  padding: 1rem 2.5rem;
 }
 
 /* .btn:hover {
@@ -3385,12 +3457,17 @@ footer a:active {
 } */
 
 .btn__hollow {
-  background-color: var(--white);
-  border: 1px solid var(--blue);
-  color: var(--blue);
-  font-size: 0.8rem;
+  --btn-bg: var(--white);
+  --btn-color: var(--blue);
+  --btn-border-color: var(--blue);
+  --btn-font-size: 0.8rem;
+  --btn-hover-bg: var(--blue);
+  --btn-hover-color: var(--white);
+  --btn-hover-border-color: var(--blue);
+  font-size: var(--btn-font-size);
   margin: 0.2rem;
-  padding: 0.8rem 1rem;
+  --btn-padding-block: 0.8rem;
+  --btn-padding-inline: 1rem;
 }
 
 .btn__hollow.btn:hover,
@@ -3402,12 +3479,16 @@ footer a:active {
 }
 
 .btn__transparent {
-  background-color: transparent;
-  border: 1px solid var(--white);
-  color: var(--white);
-  font-size: 0.8rem;
+  --btn-bg: transparent;
+  --btn-color: var(--white);
+  --btn-border-color: var(--white);
+  --btn-font-size: 0.8rem;
+  --btn-hover-bg: var(--white);
+  --btn-hover-color: var(--blue);
+  --btn-hover-border-color: var(--white);
+  font-size: var(--btn-font-size);
   margin: 0.2rem;
-  text-transform: none;
+  --btn-text-transform: none;
 }
 
 .btn__transparent:hover,
@@ -3417,14 +3498,18 @@ footer a:active {
 }
 
 .btn__purple {
-  background-color: var(--light-purple);
-  border-color: var(--light-purple) !important;
-  border: none;
-  color: var(--blue);
-  font-family: "video", sans-serif;
-  font-size: 1.25rem;
+  --btn-bg: var(--light-purple);
+  --btn-color: var(--blue);
+  --btn-border-width: 0;
+  --btn-border-color: var(--light-purple);
+  --btn-font-family: "video", sans-serif;
+  --btn-font-size: 1.25rem;
+  --btn-hover-bg: var(--dark-blue);
+  --btn-hover-color: var(--white);
+  --btn-hover-border-color: var(--dark-blue);
+  font-size: var(--btn-font-size);
   margin: 0.2rem;
-  text-transform: none;
+  --btn-text-transform: none;
   width: 12em;
 }
 
@@ -3435,10 +3520,9 @@ footer a:active {
   color: var(--white) !important;
 }
 
-.btn__purple:hover svg path,
-.btn__purple:active svg path {
-  stroke: white !important;
-  fill: white !important;
+.btn__purple:hover .unl-icon-chevron-right,
+.btn__purple:active .unl-icon-chevron-right {
+  color: var(--white) !important;
 }
 
 /*Template Quote*/
@@ -4884,8 +4968,10 @@ body:has(.nimsbinars-page) {
   }
 }
 
-.btn-positions svg g path {
+.btn-positions svg {
   fill: var(--dark-blue) !important;
+  height: 0.875rem;
+  width: 0.875rem;
 }
 
 .btn-positions.active svg {
@@ -5116,14 +5202,14 @@ body:has(.nimsbinars-page) {
   }
 }
 
-.accordion:not(.active) svg .cls-1 {
+.accordion:not(.active) .unl-icon-chevron-right {
   fill: var(--blue);
 }
 
 .accordion.active {
   background-color: var(--primary-blue);
 
-  & svg {
+  & .unl-icon-chevron-right {
     fill: var(--white);
     transform: rotate3d(0, 0, 10, 90deg);
   }
@@ -5135,24 +5221,22 @@ body:has(.nimsbinars-page) {
   letter-spacing: 0.3rem;
 }
 
-.js-team-card svg {
-  /* width: 10px; */
+.js-team-card .unl-icon-chevron-right {
   transition: all 0.5s;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
-.js-team-card svg * {
+.js-team-card .unl-icon-chevron-right {
   fill: var(--dark-blue);
 }
 
 .js-team-card.card-active {
   background-color: var(--dark-blue);
 
-  & svg {
+  & .unl-icon-chevron-right {
     transform: rotate3d(0, 0, 10, 90deg);
-
-    & * {
-      fill: var(--white);
-    }
+    fill: var(--white);
   }
 }
 
@@ -5485,11 +5569,11 @@ main:has(.team) {
     margin-top: auto !important;
   }
 
-  .team__details .team__area--title-sum > svg {
+  .team__details .team__area--title-sum > .unl-icon-chevron-right {
     transition: all 0.5s;
   }
 
-  .team__details .team__area--title-sum > svg * {
+  .team__details .team__area--title-sum > .unl-icon-chevron-right {
     fill: var(--blue);
   }
 
@@ -5513,12 +5597,9 @@ main:has(.team) {
       display: none;
     }
 
-    & .team__area--title-sum > svg {
+    & .team__area--title-sum > .unl-icon-chevron-right {
       transform: rotate3d(0, 0, 10, 90deg);
-
-      & * {
-        fill: white;
-      }
+      fill: white;
     }
   }
 
@@ -5541,9 +5622,10 @@ main:has(.team) {
     display: flex;
     font-family: "video", serif;
 
-    & svg {
+    & .unl-icon-chevron-right {
       margin-left: auto;
-      width: 10px;
+      width: 0.875rem;
+      height: 0.875rem;
     }
   }
 
@@ -7304,7 +7386,8 @@ body:has(.implementation-plans-container) {
   }
 
   .btn__slider {
-    display: table;
+    display: flex;
+    width: fit-content;
     /* position: absolute !important;
 		bottom: -1rem;
 		right: -80px; */
@@ -7607,15 +7690,13 @@ body.popup-open {
 }
 .n__header ul li {
   padding-bottom: initial !important;
-
 }
 
 body.n__menu-open {
   overflow: hidden;
 }
 
-
-#page{
+#page {
   margin-top: 100px;
 }
 
@@ -7725,7 +7806,11 @@ body.page-template-archive-news .breadcrumbs {
 }
 
 .archive-news-card__placeholder {
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.08)
+  );
 }
 
 .archive-news-card__content {
@@ -7885,7 +7970,9 @@ body.page-template-archive-news .breadcrumbs {
   }
 }
 
-.archive-news-cards__pagination ul:not(.breadcrumbs):not(.school-list) li:not(.inner__menu--item)::before{
+.archive-news-cards__pagination
+  ul:not(.breadcrumbs):not(.school-list)
+  li:not(.inner__menu--item)::before {
   display: none !important;
 }
 
@@ -8032,7 +8119,11 @@ body.search-results .search-form .search-submit:hover svg {
 }
 
 .search-results-card__placeholder {
-  background: linear-gradient(140deg, rgba(0, 71, 212, 0.08), rgba(0, 71, 212, 0.04));
+  background: linear-gradient(
+    140deg,
+    rgba(0, 71, 212, 0.08),
+    rgba(0, 71, 212, 0.04)
+  );
 }
 
 .search-results-card__image--fallback {
