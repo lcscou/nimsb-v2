@@ -34,47 +34,6 @@ $social_youtube = $footer_info['youtube'] ?? '';
 $social_bluesky = $footer_info['bluesky'] ?? '';
 
 ?>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js" integrity="sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js" integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@5.6.1/dist/simpleParallax.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/browser/overlayscrollbars.browser.es6.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const { OverlayScrollbars } = OverlayScrollbarsGlobal;
-    
-    // Shared options for vertical-only scrollbars
-    var verticalOnlyOptions = {
-        overflow: {
-            x: 'hidden',
-            y: 'scroll'
-        },
-        scrollbars: {
-            theme: 'os-theme-light',
-            autoHide: 'never',
-            visibility: 'auto'
-        }
-    };
-    
-    // Expose globally for popup - to update scrollbars when popup opens
-    window.updateOverlayScrollbars = function(el) {
-        if (!el) return null;
-        var instance = OverlayScrollbars(el);
-        if (instance) {
-            // Force update to recalculate dimensions
-            instance.update(true);
-        }
-        return instance;
-    };
-    
-    // Initialize on scrollbar, container-scroll, popup, team, and positions lists with vertical scrollbar only
-    document.querySelectorAll('.scrollbar, .container-scroll, .popup__content .popup__text, .team-member__content, .panel-positions').forEach(function(el) {
-        OverlayScrollbars(el, verticalOnlyOptions);
-    });
-});
-</script>
-
-
-
 <footer id="colophon" class="site-footer container-fluid text-light" <?php echo $background_hf_color; ?>>
     <div class="row logos px-2 px-md-5 pt-5 pb-2 align-items-center justify-content-between">
         <?php if ($footer_1) : $col_number = []; ?>
