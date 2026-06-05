@@ -178,6 +178,11 @@ if (get_field('background_banner_image')) {
 	<div class="sections-div <?php echo $background_page == 'bg-page-blue' ? 'bottom-malha' : ''; ?>">
 
 		<?php
+		if (get_field("hero")) {
+			get_template_part('section-parts/content', 'hero');
+		}
+
+
 		if (have_rows('sections')):
 
 			// Loop through rows.

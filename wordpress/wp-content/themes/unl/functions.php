@@ -173,6 +173,10 @@ function unl_scripts()
 	wp_enqueue_style('flickity', $theme_uri . '/css/flickity.css', array(), _S_VERSION);
 	wp_enqueue_style('header', $theme_uri . '/css/header.css', array(), _S_VERSION);
 
+	if (is_front_page()) {
+		wp_enqueue_style('unl-content-hero', $theme_uri . '/css/content-hero.css', array('unl-style'), _S_VERSION);
+	}
+
 	wp_enqueue_script('unl-cookiebot', 'https://consent.cookiebot.com/uc.js', array(), null, false);
 	wp_script_add_data('unl-cookiebot', 'id', 'Cookiebot');
 	wp_script_add_data('unl-cookiebot', 'data-cbid', '69960a41-9ef2-4947-bed7-e156228cbb2d');
