@@ -1276,3 +1276,71 @@ function get_asset($file)
 {
 	return get_template_directory_uri() . '/assets/' . $file;
 }
+
+
+
+
+add_action('wp', function () {
+	$GLOBALS['wp_loaded_template_parts'] = [];
+});
+
+add_action('get_template_part', function ($slug, $name, $templates) {
+	$GLOBALS['wp_loaded_template_parts'][] = [
+		'slug'      => $slug,
+		'name'      => $name,
+		'templates' => $templates,
+	];
+}, 10, 3);
+
+add_action('wp_footer', function () {
+	if (!current_user_can('manage_options')) {
+		return;
+	}
+
+	global $template;
+
+	$template_parts = [];
+
+	foreach ($GLOBALS['wp_loaded_template_parts'] ?? [] as $part) {
+		foreach ($part['templates'] as $file) {
+			$template_parts[] = $file;
+		}
+	}
+
+	$template_parts = array_values(array_unique($template_parts));
+
+?>
+	<script>
+		console.group('%cWordPress Templates', 'color:#2271b1;font-weight:bold');
+
+		console.log('Main Template:', <?php echo wp_json_encode(basename($template)); ?>);
+
+		console.table(
+			<?php echo wp_json_encode([
+				[
+					'type' => 'main',
+					'file' => basename($template),
+				]
+			]); ?>
+		);
+
+		console.group('Template Parts');
+
+		<?php if (!empty($template_parts)) : ?>
+			console.table(
+				<?php echo wp_json_encode(
+					array_map(
+						fn($file) => ['file' => $file],
+						$template_parts
+					)
+				); ?>
+			);
+		<?php else : ?>
+			console.log('Nenhum template-part encontrado');
+		<?php endif; ?>
+
+		console.groupEnd();
+		console.groupEnd();
+	</script>
+<?php
+});
