@@ -9,7 +9,6 @@
  *
  * @package UNL
  */
-
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -20,7 +19,6 @@
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<?php wp_head(); ?>
 </head>
-
 <?php $general = get_field('general', 'option'); ?>
 <?php $bg_hf = $general['hf_background_color'];
 if ($bg_hf) {
@@ -28,51 +26,40 @@ if ($bg_hf) {
 } else {
 	$background_hf_color = "";
 } ?>
-
-<?php $bg_page = get_field('background_page') ?  get_field('background_page') : ''; ?>
+<?php $bg_page = get_field('background_page') ? get_field('background_page') : ''; ?>
 
 <body <?php body_class($bg_page); ?>>
 	<?php wp_body_open(); ?>
 	<div id="page" class="site">
 		<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e('Skip to content', 'unl'); ?></a>
-
 		<header class=" n__header container-fluid top-0" <?php echo $background_hf_color; ?>>
 			<div class="n__header__logo">
 				<?php the_custom_logo(); ?>
 			</div>
-
-
-
 			<nav class=" n__nav-panel" aria-label="<?php esc_attr_e('Primary', 'unl'); ?>">
 				<?php
 				wp_nav_menu(
 					array(
 						'theme_location' => 'menu-pages',
-						'container'      => false,
-						'menu_class'     => 'n__menu',
-						'menu_id'        => 'primary-menu',
-						'fallback_cb'    => false,
-						'walker'         => new Nimsb_Menu_Walker(),
+						'container' => false,
+						'menu_class' => 'n__menu',
+						'menu_id' => 'primary-menu',
+						'fallback_cb' => false,
+						'walker' => new Nimsb_Menu_Walker(),
 					)
 				);
 				?>
 			</nav>
-
 			<div class="nimsb-search ">
 				<?php get_search_form(); ?>
 			</div>
-			<button
-				class="n__menu-toggle"
-				type="button"
-				aria-expanded="false"
-				aria-controls="primary-navigation"
+			<button class="n__menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"
 				aria-label="<?php esc_attr_e('Open menu', 'unl'); ?>">
 				<span></span>
 				<span></span>
 				<span></span>
 			</button>
 		</header><!-- #masthead -->
-
 		<div class="popup d-none">
 			<div class="inner-popup">
 				<p class="close-popup"><span></span><span></span></p>
