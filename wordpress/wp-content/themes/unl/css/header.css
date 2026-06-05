@@ -113,6 +113,49 @@
   font-size: 13px;
 }
 
+.n__header
+  .n__nav-panel
+  > .n__menu
+  > .current-menu-item
+  > .n__menu-link,
+.n__header
+  .n__nav-panel
+  > .n__menu
+  > .current-menu-parent
+  > .n__menu-link,
+.n__header
+  .n__nav-panel
+  > .n__menu
+  > .current-menu-ancestor
+  > .n__menu-link,
+.n__header
+  .n__nav-panel
+  > .n__menu
+  > .current_page_item
+  > .n__menu-link,
+.n__header
+  .n__nav-panel
+  > .n__menu
+  > .current_page_parent
+  > .n__menu-link,
+.n__header
+  .n__nav-panel
+  > .n__menu
+  > .current_page_ancestor
+  > .n__menu-link,
+.n__header .n__sub-menu .current-menu-item > .n__menu-link,
+.n__header .n__sub-menu .current_page_item > .n__menu-link,
+.n__header .n__quick-links-item.current-menu-item > a,
+.n__header .n__quick-links-item.current_page_item > a,
+.n__header .n__menu-group-title.current-menu-item > .n__menu-group-heading,
+.n__header .n__menu-group-title.current-menu-parent > .n__menu-group-heading,
+.n__header .n__menu-group-title.current-menu-ancestor > .n__menu-group-heading,
+.n__header .n__menu-group-title.current_page_item > .n__menu-group-heading,
+.n__header .n__menu-group-title.current_page_parent > .n__menu-group-heading,
+.n__header .n__menu-group-title.current_page_ancestor > .n__menu-group-heading {
+  color: #7cffe2;
+}
+
 .n__header .n__menu-link .n__icon-chevron-right {
   display: inline-flex;
   transition: transform 0.22s ease;
