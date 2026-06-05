@@ -8242,3 +8242,9 @@ body.search-results .search-form .search-submit:hover svg {
     padding-right: 0.8rem;
   }
 }
+
+
+.unl-heading-call-to-action{
+  color: var(--highlight-teal) !important;
+  letter-spacing: 0.3em;
+}

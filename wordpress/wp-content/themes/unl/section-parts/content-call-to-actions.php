@@ -50,7 +50,7 @@ if ($background) {
             <div class="row">
                 <div class="col-12">
                     <div class="section-title mb-3">
-                        <h2 class="text-uppercase title-g px-5 py-3 text-white unl-heading <?php echo $bg_color === 'white' ? '' : 'call__title text-blue mx-auto'; ?> <?php echo $centered_text ? 'd-block text-center' : ''; ?>" style="background-color: var(--blue); border-radius: 60px;"><?php echo $sectionTitle; ?></h2>
+                        <h2 class="text-uppercase title-g px-5 py-3 text-white unl-heading unl-heading-call-to-action <?php echo $bg_color === 'white' ? '' : 'call__title text-blue mx-auto'; ?> <?php echo $centered_text ? 'd-block text-center' : ''; ?>" style="background-color: var(--blue); border-radius: 60px;"><?php echo $sectionTitle; ?></h2>
                     </div>
                 </div>
             </div>
