@@ -1,0 +1,100 @@
+<?php
+/**
+ * Template for displaying single technology platform posts.
+ *
+ * @package UNL
+ */
+
+get_header();
+?>
+
+<main id="primary" class="site-main">
+    <style>
+        .technology-platform-single__banner {
+            background: var(--blue);
+            line-height: 0;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .technology-platform-single__banner img {
+            display: block;
+            height: auto;
+            max-height: 360px;
+            object-fit: cover;
+            object-position: center;
+            width: 100%;
+        }
+
+        .technology-platform-single__title {
+            color: var(--blue);
+            font-family: "video light", sans-serif;
+            font-size: clamp(1.7rem, 3vw, 2.45rem);
+            font-weight: 500;
+            line-height: 1.25;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .technology-platform-single__content {
+            color: var(--blue);
+        }
+
+        .technology-platform-single__content img {
+            height: auto;
+            max-width: 100%;
+        }
+
+        @media (max-width: 767.98px) {
+            .technology-platform-single__banner img {
+                min-height: 180px;
+            }
+        }
+    </style>
+
+    <?php
+    while (have_posts()) :
+        the_post();
+        $banner = get_field('banner');
+        ?>
+
+        <article id="post-<?php the_ID(); ?>" <?php post_class('technology-platform-single'); ?>>
+            <?php if ($banner): ?>
+                <div class="technology-platform-single__banner">
+                    <img src="<?php echo esc_url($banner['url']); ?>" alt="<?php echo esc_attr($banner['alt'] ? $banner['alt'] : get_the_title()); ?>">
+                </div>
+            <?php endif; ?>
+
+            <div class="container">
+                <div class="row title-page py-5">
+                    <div class="title__wrapper col-12 mx-auto">
+                        <?php the_title('<h1 class="technology-platform-single__title">', '</h1>'); ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row pb-5">
+                    <div class="col-12 mx-auto">
+                        <div class="technology-platform-single__content entry-content">
+                            <?php
+                            the_content();
+
+                            wp_link_pages(
+                                array(
+                                    'before' => '<div class="page-links">' . esc_html__('Pages:', 'unl'),
+                                    'after' => '</div>',
+                                )
+                            );
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    <?php endwhile; ?>
+</main>
+
+<?php
+get_footer();
