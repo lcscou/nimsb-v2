@@ -1057,7 +1057,7 @@ article#post-9676,
   --secondary-blue: rgba(84, 98, 230, 1);
   --primary-teal: rgba(0, 209, 212, 1);
   --highlight-teal: rgba(0, 255, 232, 1);
-  --secondary-pink: rgba(221, 181, 250, 1);
+  --secondary-pink: #ddb5fa;
   /* --light-green: #00ffe8; */
   --light-green: var(--highlight-teal);
   --aqua: var(--primary-teal);

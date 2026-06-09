@@ -18,7 +18,6 @@ if (!function_exists('unl_render_technology_platform_items')) {
             ),
             'no_found_rows' => true,
         );
-
         if ($category) {
             $query_args['meta_query'] = array(
                 array(
@@ -28,24 +27,22 @@ if (!function_exists('unl_render_technology_platform_items')) {
                 ),
             );
         }
-
         $query = new WP_Query($query_args);
         if (!$query->have_posts()) {
             return;
         }
-
         echo '<div class="technology-platform-card-list">';
         while ($query->have_posts()) {
             $query->the_post();
             $thumbnail_id = get_post_thumbnail_id();
-            ?>
+?>
             <a class="technology-platform-card" href="<?php echo esc_url(get_permalink()); ?>">
                 <?php if ($thumbnail_id): ?>
                     <?php echo wp_get_attachment_image($thumbnail_id, 'large', false, array('class' => 'technology-platform-card__image')); ?>
                 <?php endif; ?>
                 <span class="technology-platform-card__title"><?php echo esc_html(get_the_title()); ?></span>
             </a>
-            <?php
+<?php
         }
         echo '</div>';
         wp_reset_postdata();
@@ -54,6 +51,7 @@ if (!function_exists('unl_render_technology_platform_items')) {
 $technology_platforms_intro_text = get_field('technology_platforms_intro_text', 'option') ? get_field('technology_platforms_intro_text', 'option') : '';
 $technology_platforms_bottom_text = get_field('technology_platforms_bottom_text', 'option') ? get_field('technology_platforms_bottom_text', 'option') : '';
 $technology_platforms_banner = get_field('technology_platforms_banner', 'option') ? get_field('technology_platforms_banner', 'option') : '';
+$technology_platforms_page_title = get_field('technology_platforms_page_title', 'option') ? get_field('technology_platforms_page_title', 'option') : '';
 ?>
 <main id="primary" class="site-main">
     <style>
@@ -94,7 +92,6 @@ $technology_platforms_banner = get_field('technology_platforms_banner', 'option'
 
         .technology-platform-card__image {
             height: 100%;
-           
             inset: 0;
             mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 26%, #000 62%);
             -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 26%, #000 62%);
@@ -154,40 +151,38 @@ $technology_platforms_banner = get_field('technology_platforms_banner', 'option'
                 padding: 1rem 1.25rem;
             }
         }
+
+        .n__page-title-banner {
+            height: 300px;
+            display: flex;
+            align-items: center;
+        }
+
+        .n__page-title-banner * {
+            text-transform: unset;
+        }
     </style>
-    <?php if ($technology_platforms_banner): ?>
-        <img src="<?php echo esc_url($technology_platforms_banner['url']); ?>" alt="Technology Platforms Banner"
-            style="width: 100%; height: auto; object-fit: cover; object-position: center;">
-    <?php endif; ?>
+    <div style="background-image: url('<?php echo esc_url($technology_platforms_banner['url']); ?>');" class="n__page-title-banner">
+        <div class="container">
+            <?php echo $technology_platforms_page_title; ?>
+        </div>
+    </div>
     <!-- <div class="inner-effects " > -->
     <article id="post-1353" class="container-fluid technology-platform-archive post-1353 page type-page status-publish has-post-thumbnail hentry">
-
-
-        <!--Page Title-->
         <div class="container">
-            <div class="row title-page py-4">
-                <div class="title__wrapper col-12 mx-auto">
-                    <h1 class="title title-g text-blue my-3"><?php the_archive_title(); ?></h1>
-                    <div class="technology-platform-archive__intro">
-                        <?php echo $technology_platforms_intro_text; ?>
-                    </div>
-                </div>
+            <div class="my-5">
+                <?php echo $technology_platforms_intro_text; ?>
             </div>
-        </div>
-        <div class="container">
             <div class="row">
-                <div class="col-12 mx-auto">
+                <div class="col-12 ">
                     <?php unl_render_technology_platform_items(); ?>
                 </div>
             </div>
-
             <?php if ($technology_platforms_bottom_text): ?>
                 <div class="technology-platform-archive__bottom">
                     <?php echo $technology_platforms_bottom_text; ?>
                 </div>
             <?php endif; ?>
-
-        
         </div>
     </article>
 </main>
