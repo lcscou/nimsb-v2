@@ -72,9 +72,9 @@
 .n__hero-title {
   color: #02ffe5;
   font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: var(--letter-space);
+  line-height: 1.4;
   margin: 0 0 18px;
 }
 
