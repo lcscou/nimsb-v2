@@ -79,11 +79,9 @@ body {
   --button-transition-duration: 0.22s;
 }
 
-.btn strong{
+.btn strong {
   font-weight: var(--button-font-weight) !important;
 }
-
-
 
 abbr[title] {
   text-decoration: underline dotted;
@@ -545,7 +543,7 @@ video {
   overflow: hidden;
 }
 
-.slider__section--bg-clip{
+.slider__section--bg-clip {
   border-radius: 0 !important;
   overflow: hidden;
 }
@@ -8243,8 +8241,87 @@ body.search-results .search-form .search-submit:hover svg {
   }
 }
 
-
-.unl-heading-call-to-action{
+.unl-heading-call-to-action {
   color: var(--highlight-teal) !important;
   letter-spacing: 0.3em;
+}
+
+body:has(.news__archive) {
+  .news {
+    background-position: top center;
+    background-repeat: repeat;
+    background-image: url(/wp-content/themes/unl/assets/bg_news-white.svg);
+
+    background-color: white !important;
+  }
+}
+
+.archive-news-template {
+  padding-bottom: 0% !important;
+}
+
+.archive-news-cards__header.row > div > h2 {
+  color: var(--blue) !important;
+  letter-spacing: 0.22em;
+  font-size: 2rem;
+}
+
+#post-284 > section > div > div.archive-news-cards__header.row {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.n__post-meta {
+  padding: 3rem 0;
+}
+.n__title {
+  color: var(--blue) !important;
+  letter-spacing: 0.22em;
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+.n__mansory {
+  column-width: 350px;
+  column-gap: 2.5rem; /* Space between columns */
+  width: 100%;
+
+  box-sizing: border-box;
+}
+
+.n__clipping-date {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+.n__clipping-title {
+  color: #000000 !important;
+  font-family: "video", serif;
+  margin: 0.8rem 0;
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.n__clipping-font {
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+.n__mansory a {
+  text-decoration: unset !important;
+}
+.n__clipping-card {
+  background-color: #ebebeb;
+  padding: 2rem;
+  border-radius: 30px;
+  font-family: "video", serif;
+  color: #000000;
+  break-inside: avoid;
+  display: inline-block;
+  margin-bottom: 2.5rem;
+}
+
+.n__archive-content {
+  padding-bottom: 70px;
 }

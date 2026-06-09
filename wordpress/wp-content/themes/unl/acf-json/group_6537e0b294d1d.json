@@ -26,7 +26,9 @@
             "allow_null": 0,
             "ui": 0,
             "ajax": 0,
-            "placeholder": ""
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
         },
         {
             "key": "field_6544db948b315",
@@ -57,6 +59,20 @@
                 "operator": "==",
                 "value": "post"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "clipping"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "news"
+            }
         ]
     ],
     "menu_order": 0,
@@ -68,5 +84,6 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1738147487
+    "display_title": "",
+    "modified": 1780962903
 }

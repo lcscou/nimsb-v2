@@ -231,6 +231,20 @@
                 "operator": "==",
                 "value": "page"
             }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "clipping"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "news"
+            }
         ]
     ],
     "menu_order": 0,
@@ -242,5 +256,6 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1752593913
+    "display_title": "",
+    "modified": 1780962892
 }
