@@ -301,6 +301,53 @@
             "selected": 0
         },
         {
+            "key": "field_6a281a91062eb",
+            "label": "Banner",
+            "name": "research_groups_banner",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_6a281a96062ec",
+            "label": "Page Title",
+            "name": "research_groups_page_title",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        },
+        {
             "key": "field_6a1987c659ef3",
             "label": "Intro Text",
             "name": "intro_text",
@@ -448,5 +495,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1781010338
+    "modified": 1781013296
 }

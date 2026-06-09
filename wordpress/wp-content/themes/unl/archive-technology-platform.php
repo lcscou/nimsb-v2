@@ -50,8 +50,23 @@ if (!function_exists('unl_render_technology_platform_items')) {
 }
 $technology_platforms_intro_text = get_field('technology_platforms_intro_text', 'option') ? get_field('technology_platforms_intro_text', 'option') : '';
 $technology_platforms_bottom_text = get_field('technology_platforms_bottom_text', 'option') ? get_field('technology_platforms_bottom_text', 'option') : '';
-$technology_platforms_banner = get_field('technology_platforms_banner', 'option') ? get_field('technology_platforms_banner', 'option') : '';
-$technology_platforms_page_title = get_field('technology_platforms_page_title', 'option') ? get_field('technology_platforms_page_title', 'option') : '';
+$technology_platforms_banner_field = get_field('technology_platforms_banner', 'option');
+$technology_platforms_banner_url   = '';
+
+if (is_array($technology_platforms_banner_field) && !empty($technology_platforms_banner_field['url'])) {
+    $technology_platforms_banner_url = (string) $technology_platforms_banner_field['url'];
+} elseif (is_numeric($technology_platforms_banner_field)) {
+    $banner_image_url = wp_get_attachment_image_url((int) $technology_platforms_banner_field, 'full');
+    if ($banner_image_url) {
+        $technology_platforms_banner_url = $banner_image_url;
+    }
+} elseif (is_string($technology_platforms_banner_field) && !empty($technology_platforms_banner_field)) {
+    $technology_platforms_banner_url = $technology_platforms_banner_field;
+}
+
+$technology_platforms_page_title_field = get_field('technology_platforms_page_title', 'option');
+$technology_platforms_page_title       = is_string($technology_platforms_page_title_field) ? trim($technology_platforms_page_title_field) : '';
+$banner_style                          = $technology_platforms_banner_url ? sprintf(" style=\"background-image: url('%s');\"", esc_url($technology_platforms_banner_url)) : '';
 ?>
 <main id="primary" class="site-main">
     <style>
@@ -164,9 +179,11 @@ $technology_platforms_page_title = get_field('technology_platforms_page_title', 
             text-transform: unset;
         }
     </style>
-    <div style="background-image: url('<?php echo esc_url($technology_platforms_banner['url']); ?>');" class="n__page-title-banner">
+    <div<?php echo $banner_style; ?> class="n__page-title-banner">
         <div class="container">
-            <?php echo $technology_platforms_page_title; ?>
+            <?php if ($technology_platforms_page_title): ?>
+                <?php echo wp_kses_post($technology_platforms_page_title); ?>
+            <?php endif; ?>
         </div>
     </div>
     <!-- <div class="inner-effects " > -->
