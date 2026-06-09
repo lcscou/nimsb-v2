@@ -87,7 +87,8 @@ if ($background) {
                         $content = wp_kses_post(wpautop(wp_trim_words($raw_excerpt, 20, '...')));
                     }
                     $link = get_field('link', $call);
-                    $link_url = is_array($link) ? ($link['url'] ?? get_the_permalink($call)) : (is_string($link) ? $link : get_the_permalink($call));
+                    // $link_url = is_array($link) ? ($link['url'] ?? get_the_permalink($call)) : (is_string($link) ? $link : get_the_permalink($call));
+                    $link_url =  get_the_permalink($call);
                     $link_target = is_array($link) ? ($link['target'] ?? '_self') : '_self';
 
                     $size_arr = end($count_arr);
