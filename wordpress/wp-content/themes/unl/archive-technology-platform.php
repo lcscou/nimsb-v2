@@ -151,6 +151,18 @@ $technology_platforms_page_title = get_field('technology_platforms_page_title', 
                 padding: 1rem 1.25rem;
             }
         }
+
+        .n__page-title-banner {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .n__page-title-banner * {
+            text-transform: unset;
+        }
     </style>
     <div style="background-image: url('<?php echo esc_url($technology_platforms_banner['url']); ?>');" class="n__page-title-banner">
         <div class="container">
