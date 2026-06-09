@@ -343,6 +343,36 @@
             "bidirectional_target": [
                 "field_6a1971a38b55e"
             ]
+        },
+        {
+            "key": "field_6a27ea6b345a9",
+            "label": "Location",
+            "name": "location",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "lisbon": "Lisbon",
+                "oeiras": "Oeiras",
+                "other": "Other"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
         }
     ],
     "location": [
@@ -366,5 +396,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1780056564
+    "modified": 1781000866
 }

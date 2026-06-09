@@ -1079,6 +1079,9 @@ article#post-9676,
   --soft-blue: var(--secondary-blue);
   --font-text: "Roboto", sans-serif;
   --font-title: "video", serif;
+  --font-size-page-title: 2.5rem;
+  --letter-space: 10%;
+
 }
 
 @font-face {

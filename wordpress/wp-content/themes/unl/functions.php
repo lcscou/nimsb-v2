@@ -361,6 +361,7 @@ require get_template_directory() . '/inc/customizer.php';
  * Custom menu walker.
  */
 require get_template_directory() . '/inc/nimsb-menu-walker.php';
+require get_template_directory() . '/inc/research-groups-archive.php';
 
 /**
  * Load Jetpack compatibility file.
