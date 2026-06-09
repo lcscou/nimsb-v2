@@ -8325,3 +8325,8 @@ body:has(.news__archive) {
 .n__archive-content {
   padding-bottom: 70px;
 }
+
+li.menu-item a.n__menu-link  .cursor-pointer{
+  cursor: pointer !important;
+  pointer-events: stroke !important;
+}

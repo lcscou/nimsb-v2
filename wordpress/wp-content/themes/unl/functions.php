@@ -10,7 +10,7 @@
 
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.1.0');
+	define('_S_VERSION', '1.1.1');
 }
 
 /**
@@ -254,7 +254,7 @@ _paq.push(['enableLinkTracking']);
 	});
 });"
 	);
-	wp_enqueue_script('js', $theme_uri . '/js/js.js', array('jquery', 'jquery-ui-sortable', 'flickity', 'flickity-fade', 'unl-bootstrap', 'unl-simple-parallax', 'unl-masonry', 'unl-gsap', 'unl-overlayscrollbars'), 2.6, true);
+	wp_enqueue_script('js', $theme_uri . '/js/js.js', array('jquery', 'jquery-ui-sortable', 'flickity', 'flickity-fade', 'unl-bootstrap', 'unl-simple-parallax', 'unl-masonry', 'unl-gsap', 'unl-overlayscrollbars'), 2.7, true);
 
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');

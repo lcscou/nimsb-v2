@@ -503,9 +503,22 @@
   });
   menuItems.forEach((menuItem) => {
     const submenu = menuItem.querySelector(":scope > .n__sub-menu");
+    const topLevelLink = menuItem.querySelector(":scope > .n__menu-link");
 
     if (!submenu) {
       return;
+    }
+
+    if (topLevelLink) {
+      topLevelLink.addEventListener("click", () => {
+        if (mobileMediaQuery.matches) {
+          return;
+        }
+
+        closeDesktopSubmenu(menuItem);
+        closeAllDesktopSubmenus();
+        topLevelLink.blur();
+      });
     }
 
     menuItem.addEventListener("mouseenter", () => openDesktopSubmenu(menuItem));

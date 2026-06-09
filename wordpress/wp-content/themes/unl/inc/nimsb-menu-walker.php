@@ -183,14 +183,15 @@ class Nimsb_Menu_Walker extends Walker_Nav_Menu
 	protected function build_menu_link($menu_item, $args, $depth, $link_class, $has_children)
 	{
 		$title = $this->get_menu_item_title($menu_item, $args, $depth);
-
+		$href = ! empty($menu_item->url) ? $menu_item->url : '';
 		$attributes = array(
 			'title'        => ! empty($menu_item->attr_title) ? $menu_item->attr_title : '',
 			'target'       => ! empty($menu_item->target) ? $menu_item->target : '',
 			'rel'          => ! empty($menu_item->xfn) ? $menu_item->xfn : '',
-			'href'         => ! empty($menu_item->url) ? $menu_item->url : '',
+			'href'         => $depth === 0 ? '' : $href,
 			'class'        => $link_class,
 			'aria-current' => ! empty($menu_item->current) ? 'page' : '',
+			'style'         => $depth === 0 ? 'cursor: pointer;' : '',
 		);
 
 		$attributes = apply_filters('nav_menu_link_attributes', $attributes, $menu_item, $args, $depth);
