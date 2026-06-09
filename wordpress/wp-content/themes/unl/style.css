@@ -1081,7 +1081,6 @@ article#post-9676,
   --font-title: "video", serif;
   --font-size-page-title: 2.5rem;
   --letter-space: 10%;
-
 }
 
 @font-face {
@@ -8329,7 +8328,19 @@ body:has(.news__archive) {
   padding-bottom: 70px;
 }
 
-li.menu-item a.n__menu-link  .cursor-pointer{
+li.menu-item a.n__menu-link .cursor-pointer {
   cursor: pointer !important;
   pointer-events: stroke !important;
+}
+
+.n__page-title-banner {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.n__page-title-banner * {
+  text-transform: unset;
 }
