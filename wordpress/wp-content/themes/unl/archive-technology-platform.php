@@ -185,24 +185,24 @@ $banner_style                          = $technology_platforms_banner_url ? spri
                 <?php echo wp_kses_post($technology_platforms_page_title); ?>
             <?php endif; ?>
         </div>
-    </div>
-    <!-- <div class="inner-effects " > -->
-    <article id="post-1353" class="container-fluid technology-platform-archive post-1353 page type-page status-publish has-post-thumbnail hentry">
-        <div class="container">
-            <div class="my-5">
-                <?php echo $technology_platforms_intro_text; ?>
-            </div>
-            <div class="row">
-                <div class="col-12 ">
-                    <?php unl_render_technology_platform_items(); ?>
-                </div>
-            </div>
-            <?php if ($technology_platforms_bottom_text): ?>
-                <div class="technology-platform-archive__bottom">
-                    <?php echo $technology_platforms_bottom_text; ?>
-                </div>
-            <?php endif; ?>
         </div>
-    </article>
+        <!-- <div class="inner-effects " > -->
+        <article id="post-1353" class="container-fluid technology-platform-archive post-1353 page type-page status-publish has-post-thumbnail hentry">
+            <div class="container">
+                <div class="my-5">
+                    <?php echo $technology_platforms_intro_text; ?>
+                </div>
+                <div class="row">
+                    <div class="col-12 ">
+                        <?php unl_render_technology_platform_items(); ?>
+                    </div>
+                </div>
+                <?php if ($technology_platforms_bottom_text): ?>
+                    <div class="technology-platform-archive__bottom">
+                        <?php echo $technology_platforms_bottom_text; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </article>
 </main>
 <?php get_footer(); ?>
