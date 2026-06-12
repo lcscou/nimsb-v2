@@ -111,18 +111,14 @@ $banner_style                     = $research_groups_banner_url ? sprintf(" styl
 
 						<form
 							class="research-groups-archive__filters js-research-groups-filter<?php echo unl_research_groups_has_active_filters($filters) ? ' is-filter-active' : ''; ?>"
-							method="get"
-							action="<?php echo esc_url(get_post_type_archive_link('research-groups')); ?>">
+							method="get" action="<?php echo esc_url(get_post_type_archive_link('research-groups')); ?>">
 							<label class="research-groups-archive__field research-groups-archive__field--search">
-								<span class="screen-reader-text"><?php esc_html_e('Search by lab name', 'unl'); ?></span>
+								<span
+									class="screen-reader-text"><?php esc_html_e('Search by lab name', 'unl'); ?></span>
 								<i class="bi bi-search research-groups-archive__search-icon" aria-hidden="true"></i>
-								<input
-									type="search"
-									name="name"
-									class="research-groups-archive__input"
+								<input type="search" name="name" class="research-groups-archive__input"
 									value="<?php echo esc_attr($filters['name']); ?>"
-									placeholder="<?php esc_attr_e('Search by lab name', 'unl'); ?>"
-									autocomplete="off">
+									placeholder="<?php esc_attr_e('Search by lab name', 'unl'); ?>" autocomplete="off">
 							</label>
 
 							<label class="research-groups-archive__field">
@@ -130,7 +126,8 @@ $banner_style                     = $research_groups_banner_url ? sprintf(" styl
 								<select name="research_area" class="research-groups-archive__select">
 									<option value=""><?php esc_html_e('All research areas', 'unl'); ?></option>
 									<?php foreach ($research_areas as $research_area) : ?>
-										<option value="<?php echo esc_attr($research_area->slug); ?>" <?php selected($filters['research_area'], $research_area->slug); ?>>
+										<option value="<?php echo esc_attr($research_area->slug); ?>"
+											<?php selected($filters['research_area'], $research_area->slug); ?>>
 											<?php echo esc_html($research_area->name); ?>
 										</option>
 									<?php endforeach; ?>
@@ -142,7 +139,8 @@ $banner_style                     = $research_groups_banner_url ? sprintf(" styl
 								<select name="location" class="research-groups-archive__select">
 									<option value=""><?php esc_html_e('All locations', 'unl'); ?></option>
 									<?php foreach (unl_get_research_groups_location_choices() as $location_value => $location_label) : ?>
-										<option value="<?php echo esc_attr($location_value); ?>" <?php selected($filters['location'], $location_value); ?>>
+										<option value="<?php echo esc_attr($location_value); ?>"
+											<?php selected($filters['location'], $location_value); ?>>
 											<?php echo esc_html($location_label); ?>
 										</option>
 									<?php endforeach; ?>
@@ -150,9 +148,7 @@ $banner_style                     = $research_groups_banner_url ? sprintf(" styl
 							</label>
 
 							<div class="research-groups-archive__actions">
-								<button
-									type="button"
-									class="research-groups-archive__clear js-research-groups-clear"
+								<button type="button" class="research-groups-archive__clear js-research-groups-clear"
 									<?php echo unl_research_groups_has_active_filters($filters) ? '' : ' hidden'; ?>>
 									<i class="bi bi-arrow-counterclockwise" style="font-size: 1.2rem;"></i>
 								</button>

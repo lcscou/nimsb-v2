@@ -10,7 +10,7 @@
 
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.1.4');
+	define('_S_VERSION', '1.1.5');
 }
 
 /**
@@ -177,28 +177,28 @@ function unl_scripts()
 		wp_enqueue_style('unl-content-hero', $theme_uri . '/css/content-hero.css', array('unl-style'), _S_VERSION);
 	}
 
-	wp_enqueue_script('unl-cookiebot', 'https://consent.cookiebot.com/uc.js', array(), null, false);
-	wp_script_add_data('unl-cookiebot', 'id', 'Cookiebot');
-	wp_script_add_data('unl-cookiebot', 'data-cbid', '69960a41-9ef2-4947-bed7-e156228cbb2d');
-	wp_script_add_data('unl-cookiebot', 'data-blockingmode', 'auto');
-	wp_add_inline_script(
-		'unl-cookiebot',
-		"var _paq = window._paq = window._paq || [];
-_paq.push(['trackPageView']);
-_paq.push(['enableLinkTracking']);
-(function() {
-	var u = 'https://stats.webview.pt/';
-	_paq.push(['setTrackerUrl', u + 'matomo.php']);
-	_paq.push(['setSiteId', '113']);
-	var d = document,
-		g = d.createElement('script'),
-		s = d.getElementsByTagName('script')[0];
-	g.async = true;
-	g.src = u + 'matomo.js';
-	s.parentNode.insertBefore(g, s);
-})();",
-		'after'
-	);
+	// 	wp_enqueue_script('unl-cookiebot', 'https://consent.cookiebot.com/uc.js', array(), null, false);
+	// 	wp_script_add_data('unl-cookiebot', 'id', 'Cookiebot');
+	// 	wp_script_add_data('unl-cookiebot', 'data-cbid', '69960a41-9ef2-4947-bed7-e156228cbb2d');
+	// 	wp_script_add_data('unl-cookiebot', 'data-blockingmode', 'auto');
+	// 	wp_add_inline_script(
+	// 		'unl-cookiebot',
+	// 		"var _paq = window._paq = window._paq || [];
+	// _paq.push(['trackPageView']);
+	// _paq.push(['enableLinkTracking']);
+	// (function() {
+	// 	var u = 'https://stats.webview.pt/';
+	// 	_paq.push(['setTrackerUrl', u + 'matomo.php']);
+	// 	_paq.push(['setSiteId', '113']);
+	// 	var d = document,
+	// 		g = d.createElement('script'),
+	// 		s = d.getElementsByTagName('script')[0];
+	// 	g.async = true;
+	// 	g.src = u + 'matomo.js';
+	// 	s.parentNode.insertBefore(g, s);
+	// })();",
+	// 		'after'
+	// 	);
 
 	wp_enqueue_script('unl-navigation', $theme_uri . '/js/navigation.js', array(), _S_VERSION, true);
 	wp_enqueue_script('flickity', $theme_uri . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true);
@@ -1024,254 +1024,258 @@ function unl_render_dev_pages_popup()
 		return;
 	}
 ?>
-	<div class="unl-dev-pages" aria-live="polite">
-		<button class="unl-dev-pages__button" type="button" aria-expanded="false" aria-controls="unl-dev-pages-popup">
-			<span class="unl-dev-pages__button-icon" aria-hidden="true">☰</span>
-			<span class="unl-dev-pages__button-text"><?php esc_html_e('Páginas', 'unl'); ?></span>
-		</button>
+<div class="unl-dev-pages" aria-live="polite">
+    <button class="unl-dev-pages__button" type="button" aria-expanded="false" aria-controls="unl-dev-pages-popup">
+        <span class="unl-dev-pages__button-icon" aria-hidden="true">☰</span>
+        <span class="unl-dev-pages__button-text"><?php esc_html_e('Páginas', 'unl'); ?></span>
+    </button>
 
-		<div class="unl-dev-pages__popup" id="unl-dev-pages-popup" role="dialog" aria-label="<?php esc_attr_e('Páginas publicadas', 'unl'); ?>" hidden>
-			<div class="unl-dev-pages__header">
-				<strong><?php esc_html_e('Páginas publicadas', 'unl'); ?></strong>
-				<button class="unl-dev-pages__close" type="button" aria-label="<?php esc_attr_e('Fechar', 'unl'); ?>">×</button>
-			</div>
-			<div class="unl-dev-pages__search">
-				<label class="screen-reader-text" for="unl-dev-pages-search"><?php esc_html_e('Pesquisar páginas', 'unl'); ?></label>
-				<input id="unl-dev-pages-search" class="unl-dev-pages__search-input" type="search" placeholder="<?php esc_attr_e('Pesquisar página...', 'unl'); ?>" autocomplete="off">
-			</div>
-			<ul class="unl-dev-pages__list">
-				<?php foreach ($pages as $page) : ?>
-					<li data-page-title="<?php echo esc_attr(get_the_title($page)); ?>">
-						<a href="<?php echo esc_url(get_permalink($page)); ?>">
-							<?php echo esc_html(get_the_title($page)); ?>
-						</a>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-			<p class="unl-dev-pages__empty" hidden><?php esc_html_e('Nenhuma página encontrada.', 'unl'); ?></p>
-		</div>
-	</div>
+    <div class="unl-dev-pages__popup" id="unl-dev-pages-popup" role="dialog"
+        aria-label="<?php esc_attr_e('Páginas publicadas', 'unl'); ?>" hidden>
+        <div class="unl-dev-pages__header">
+            <strong><?php esc_html_e('Páginas publicadas', 'unl'); ?></strong>
+            <button class="unl-dev-pages__close" type="button"
+                aria-label="<?php esc_attr_e('Fechar', 'unl'); ?>">×</button>
+        </div>
+        <div class="unl-dev-pages__search">
+            <label class="screen-reader-text"
+                for="unl-dev-pages-search"><?php esc_html_e('Pesquisar páginas', 'unl'); ?></label>
+            <input id="unl-dev-pages-search" class="unl-dev-pages__search-input" type="search"
+                placeholder="<?php esc_attr_e('Pesquisar página...', 'unl'); ?>" autocomplete="off">
+        </div>
+        <ul class="unl-dev-pages__list">
+            <?php foreach ($pages as $page) : ?>
+            <li data-page-title="<?php echo esc_attr(get_the_title($page)); ?>">
+                <a href="<?php echo esc_url(get_permalink($page)); ?>">
+                    <?php echo esc_html(get_the_title($page)); ?>
+                </a>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <p class="unl-dev-pages__empty" hidden><?php esc_html_e('Nenhuma página encontrada.', 'unl'); ?></p>
+    </div>
+</div>
 
-	<style>
-		.unl-dev-pages {
-			bottom: 18px;
-			font-family: Arial, sans-serif;
-			left: 18px;
-			position: fixed;
-			z-index: 99999;
-		}
+<style>
+.unl-dev-pages {
+    bottom: 18px;
+    font-family: Arial, sans-serif;
+    left: 18px;
+    position: fixed;
+    z-index: 99999;
+}
 
-		.unl-dev-pages__button {
-			align-items: center;
-			background: #101820;
-			border: 1px solid rgba(255, 255, 255, .18);
-			border-radius: 999px;
-			box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
-			color: #fff;
-			cursor: pointer;
-			display: inline-flex;
-			font-size: 13px;
-			font-weight: 700;
-			gap: 8px;
-			line-height: 1;
-			min-height: 44px;
-			padding: 0 16px;
-		}
+.unl-dev-pages__button {
+    align-items: center;
+    background: #101820;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 700;
+    gap: 8px;
+    line-height: 1;
+    min-height: 44px;
+    padding: 0 16px;
+}
 
-		.unl-dev-pages__button:hover,
-		.unl-dev-pages__button:focus-visible {
-			background: #0039b4;
-			outline: none;
-		}
+.unl-dev-pages__button:hover,
+.unl-dev-pages__button:focus-visible {
+    background: #0039b4;
+    outline: none;
+}
 
-		.unl-dev-pages__button-icon {
-			font-size: 16px;
-			line-height: 1;
-		}
+.unl-dev-pages__button-icon {
+    font-size: 16px;
+    line-height: 1;
+}
 
-		.unl-dev-pages__popup {
-			background: #fff;
-			border: 1px solid rgba(0, 0, 0, .12);
-			border-radius: 8px;
-			bottom: 56px;
-			box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
-			color: #101820;
-			left: 0;
-			max-height: min(420px, calc(100vh - 96px));
-			overflow: hidden;
-			position: absolute;
-			width: min(360px, calc(100vw - 36px));
-		}
+.unl-dev-pages__popup {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 8px;
+    bottom: 56px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+    color: #101820;
+    left: 0;
+    max-height: min(420px, calc(100vh - 96px));
+    overflow: hidden;
+    position: absolute;
+    width: min(360px, calc(100vw - 36px));
+}
 
-		.unl-dev-pages__header {
-			align-items: center;
-			border-bottom: 1px solid rgba(0, 0, 0, .1);
-			display: flex;
-			font-size: 14px;
-			justify-content: space-between;
-			line-height: 1.2;
-			padding: 12px 14px;
-		}
+.unl-dev-pages__header {
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+    display: flex;
+    font-size: 14px;
+    justify-content: space-between;
+    line-height: 1.2;
+    padding: 12px 14px;
+}
 
-		.unl-dev-pages__close {
-			align-items: center;
-			background: transparent;
-			border: 0;
-			color: #101820;
-			cursor: pointer;
-			display: inline-flex;
-			font-size: 24px;
-			height: 32px;
-			justify-content: center;
-			line-height: 1;
-			padding: 0;
-			width: 32px;
-		}
+.unl-dev-pages__close {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: #101820;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 24px;
+    height: 32px;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    width: 32px;
+}
 
-		.unl-dev-pages__close:hover,
-		.unl-dev-pages__close:focus-visible {
-			color: #0039b4;
-			outline: none;
-		}
+.unl-dev-pages__close:hover,
+.unl-dev-pages__close:focus-visible {
+    color: #0039b4;
+    outline: none;
+}
 
-		.unl-dev-pages__search {
-			border-bottom: 1px solid rgba(0, 0, 0, .08);
-			padding: 10px 12px;
-		}
+.unl-dev-pages__search {
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+    padding: 10px 12px;
+}
 
-		.unl-dev-pages__search-input {
-			background: #f7f9fc;
-			border: 1px solid rgba(0, 0, 0, .18);
-			border-radius: 6px;
-			color: #101820;
-			display: block;
-			font-size: 13px;
-			line-height: 1.2;
-			min-height: 38px;
-			padding: 8px 10px;
-			width: 100%;
-		}
+.unl-dev-pages__search-input {
+    background: #f7f9fc;
+    border: 1px solid rgba(0, 0, 0, .18);
+    border-radius: 6px;
+    color: #101820;
+    display: block;
+    font-size: 13px;
+    line-height: 1.2;
+    min-height: 38px;
+    padding: 8px 10px;
+    width: 100%;
+}
 
-		.unl-dev-pages__search-input:focus {
-			background: #fff;
-			border-color: #0039b4;
-			box-shadow: 0 0 0 3px rgba(0, 57, 180, .14);
-			outline: none;
-		}
+.unl-dev-pages__search-input:focus {
+    background: #fff;
+    border-color: #0039b4;
+    box-shadow: 0 0 0 3px rgba(0, 57, 180, .14);
+    outline: none;
+}
 
-		.unl-dev-pages__list {
-			list-style: none;
-			margin: 0;
-			max-height: calc(min(420px, calc(100vh - 96px)) - 106px);
-			overflow: auto;
-			padding: 6px;
-		}
+.unl-dev-pages__list {
+    list-style: none;
+    margin: 0;
+    max-height: calc(min(420px, calc(100vh - 96px)) - 106px);
+    overflow: auto;
+    padding: 6px;
+}
 
-		.unl-dev-pages__list li {
-			margin: 0;
-		}
+.unl-dev-pages__list li {
+    margin: 0;
+}
 
-		.unl-dev-pages__list a {
-			border-radius: 6px;
-			color: #101820;
-			display: block;
-			font-size: 13px;
-			line-height: 1.3;
-			padding: 9px 10px;
-			text-decoration: none;
-		}
+.unl-dev-pages__list a {
+    border-radius: 6px;
+    color: #101820;
+    display: block;
+    font-size: 13px;
+    line-height: 1.3;
+    padding: 9px 10px;
+    text-decoration: none;
+}
 
-		.unl-dev-pages__list a:hover,
-		.unl-dev-pages__list a:focus-visible {
-			background: #edf3ff;
-			color: #0039b4;
-			outline: none;
-		}
+.unl-dev-pages__list a:hover,
+.unl-dev-pages__list a:focus-visible {
+    background: #edf3ff;
+    color: #0039b4;
+    outline: none;
+}
 
-		.unl-dev-pages__empty {
-			color: #6a7280;
-			font-size: 13px;
-			line-height: 1.3;
-			margin: 0;
-			padding: 14px;
-		}
+.unl-dev-pages__empty {
+    color: #6a7280;
+    font-size: 13px;
+    line-height: 1.3;
+    margin: 0;
+    padding: 14px;
+}
 
-		@media (max-width: 575px) {
-			.unl-dev-pages {
-				bottom: 14px;
-				left: 14px;
-			}
-		}
-	</style>
+@media (max-width: 575px) {
+    .unl-dev-pages {
+        bottom: 14px;
+        left: 14px;
+    }
+}
+</style>
 
-	<script>
-		document.addEventListener('DOMContentLoaded', function() {
-			var root = document.querySelector('.unl-dev-pages');
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var root = document.querySelector('.unl-dev-pages');
 
-			if (!root) {
-				return;
-			}
+    if (!root) {
+        return;
+    }
 
-			var button = root.querySelector('.unl-dev-pages__button');
-			var popup = root.querySelector('.unl-dev-pages__popup');
-			var closeButton = root.querySelector('.unl-dev-pages__close');
-			var searchInput = root.querySelector('.unl-dev-pages__search-input');
-			var pageItems = Array.prototype.slice.call(root.querySelectorAll('.unl-dev-pages__list li'));
-			var emptyMessage = root.querySelector('.unl-dev-pages__empty');
+    var button = root.querySelector('.unl-dev-pages__button');
+    var popup = root.querySelector('.unl-dev-pages__popup');
+    var closeButton = root.querySelector('.unl-dev-pages__close');
+    var searchInput = root.querySelector('.unl-dev-pages__search-input');
+    var pageItems = Array.prototype.slice.call(root.querySelectorAll('.unl-dev-pages__list li'));
+    var emptyMessage = root.querySelector('.unl-dev-pages__empty');
 
-			function setPopupOpen(isOpen) {
-				popup.hidden = !isOpen;
-				button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    function setPopupOpen(isOpen) {
+        popup.hidden = !isOpen;
+        button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 
-				if (isOpen) {
-					searchInput.focus();
-				}
-			}
+        if (isOpen) {
+            searchInput.focus();
+        }
+    }
 
-			function normalizeText(text) {
-				return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-			}
+    function normalizeText(text) {
+        return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
-			function filterPages() {
-				var searchTerm = normalizeText(searchInput.value.trim());
-				var visibleCount = 0;
+    function filterPages() {
+        var searchTerm = normalizeText(searchInput.value.trim());
+        var visibleCount = 0;
 
-				pageItems.forEach(function(item) {
-					var pageTitle = normalizeText(item.getAttribute('data-page-title') || '');
-					var isVisible = !searchTerm || pageTitle.indexOf(searchTerm) !== -1;
+        pageItems.forEach(function(item) {
+            var pageTitle = normalizeText(item.getAttribute('data-page-title') || '');
+            var isVisible = !searchTerm || pageTitle.indexOf(searchTerm) !== -1;
 
-					item.hidden = !isVisible;
-					visibleCount += isVisible ? 1 : 0;
-				});
+            item.hidden = !isVisible;
+            visibleCount += isVisible ? 1 : 0;
+        });
 
-				emptyMessage.hidden = visibleCount > 0;
-			}
+        emptyMessage.hidden = visibleCount > 0;
+    }
 
-			button.addEventListener('click', function() {
-				setPopupOpen(popup.hidden);
-			});
+    button.addEventListener('click', function() {
+        setPopupOpen(popup.hidden);
+    });
 
-			closeButton.addEventListener('click', function() {
-				setPopupOpen(false);
-				button.focus();
-			});
+    closeButton.addEventListener('click', function() {
+        setPopupOpen(false);
+        button.focus();
+    });
 
-			searchInput.addEventListener('input', filterPages);
+    searchInput.addEventListener('input', filterPages);
 
-			document.addEventListener('click', function(event) {
-				if (!popup.hidden && !root.contains(event.target)) {
-					setPopupOpen(false);
-				}
-			});
+    document.addEventListener('click', function(event) {
+        if (!popup.hidden && !root.contains(event.target)) {
+            setPopupOpen(false);
+        }
+    });
 
-			document.addEventListener('keydown', function(event) {
-				if (event.key === 'Escape' && !popup.hidden) {
-					setPopupOpen(false);
-					button.focus();
-				}
-			});
-		});
-	</script>
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && !popup.hidden) {
+            setPopupOpen(false);
+            button.focus();
+        }
+    });
+});
+</script>
 <?php
 }
 add_action('wp_footer', 'unl_render_dev_pages_popup');
@@ -1315,37 +1319,80 @@ add_action('wp_footer', function () {
 	$template_parts = array_values(array_unique($template_parts));
 
 ?>
-	<script>
-		console.group('%cWordPress Templates', 'color:#2271b1;font-weight:bold');
+<script>
+console.group('%cWordPress Templates', 'color:#2271b1;font-weight:bold');
 
-		console.log('Main Template:', <?php echo wp_json_encode(basename($template)); ?>);
+console.log('Main Template:', <?php echo wp_json_encode(basename($template)); ?>);
 
-		console.table(
-			<?php echo wp_json_encode([
+console.table(
+    <?php echo wp_json_encode([
 				[
 					'type' => 'main',
 					'file' => basename($template),
 				]
 			]); ?>
-		);
+);
 
-		console.group('Template Parts');
+console.group('Template Parts');
 
-		<?php if (!empty($template_parts)) : ?>
-			console.table(
-				<?php echo wp_json_encode(
+<?php if (!empty($template_parts)) : ?>
+console.table(
+    <?php echo wp_json_encode(
 					array_map(
 						fn($file) => ['file' => $file],
 						$template_parts
 					)
 				); ?>
-			);
-		<?php else : ?>
-			console.log('Nenhum template-part encontrado');
-		<?php endif; ?>
+);
+<?php else : ?>
+console.log('Nenhum template-part encontrado');
+<?php endif; ?>
 
-		console.groupEnd();
-		console.groupEnd();
-	</script>
+console.groupEnd();
+console.groupEnd();
+</script>
 <?php
 });
+
+
+
+/**
+ * Adiciona rota /research-group/{slug}/know-better-our-research
+ */
+function rg_add_know_better_our_research_endpoint()
+{
+	add_rewrite_rule(
+		'^research-groups/([^/]+)/know-better-our-research/?$',
+		'index.php?post_type=research-groups&name=$matches[1]&rg_know_better_our_research=1',
+		'top'
+	);
+}
+add_action('init', 'rg_add_know_better_our_research_endpoint');
+
+/**
+ * Registra a query var personalizada
+ */
+function rg_register_know_better_our_research_qv($vars)
+{
+	$vars[] = 'rg_know_better_our_research';
+	return $vars;
+}
+add_filter('query_vars', 'rg_register_know_better_our_research_qv');
+
+/**
+ * Carrega o template alternativo quando a rota especial é acessada
+ */
+function rg_load_know_better_our_research_template()
+{
+	if (get_query_var('rg_know_better_our_research')) {
+
+		// Tenta localizar o template filho
+		$template = locate_template('single-research-groups-know-better.php');
+
+		if ($template) {
+			include $template;
+			exit;
+		}
+	}
+}
+add_action('template_redirect', 'rg_load_know_better_our_research_template');

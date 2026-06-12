@@ -1340,7 +1340,7 @@ html {
   text-transform: uppercase;
 } */
 .unl-heading {
- color: var(--blue);
+  color: var(--blue);
   font-family: "video light", sans-serif;
   font-size: var(--font-size-page-title);
   letter-spacing: var(--letter-space);
@@ -6217,9 +6217,9 @@ body:has(.research-groups) {
   display: flex;
 }
 
-.publications__content {
+/* .publications__content {
   margin-bottom: 6rem;
-}
+} */
 
 .publication__list {
   margin: 0 0 0 22px;
@@ -8360,4 +8360,8 @@ li.menu-item a.n__menu-link .cursor-pointer {
   font-size: var(--font-size-page-title);
   letter-spacing: var(--letter-space);
   margin-bottom: 1rem;
+}
+
+.text-pink {
+  color: var(--secondary-pink);
 }
