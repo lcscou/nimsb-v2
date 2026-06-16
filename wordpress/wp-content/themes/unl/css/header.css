@@ -9,6 +9,7 @@
   height: 100px;
   background-color: #0039b4;
   z-index: 30;
+  z-index: 99999;
   gap: 30px;
 }
 
