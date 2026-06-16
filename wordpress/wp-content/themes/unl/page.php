@@ -21,6 +21,7 @@ $side_nav = get_field('side_navigation');
 
 <main id="primary" class="site-main">
 	<!-- Side Navigation -->
+
 	<?php if ($side_nav && $side_nav['navigation_items']) { ?>
 		<nav class="inner__menu">
 			<ul class="inner__menu--items js-menu-items">
