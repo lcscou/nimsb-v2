@@ -278,6 +278,32 @@
     //   $(".anchors").append(html);
     // });
 
+    // Back to top button
+    const backToTopButton = document.querySelector(".js-back-to-top");
+    if (backToTopButton) {
+      const updateBackToTopVisibility = () => {
+        const shouldShow = window.scrollY > 320;
+        backToTopButton.hidden = !shouldShow;
+        backToTopButton.classList.toggle("is-visible", shouldShow);
+      };
+
+      updateBackToTopVisibility();
+      window.addEventListener("scroll", updateBackToTopVisibility, {
+        passive: true,
+      });
+
+      backToTopButton.addEventListener("click", () => {
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      });
+    }
+
     // // request JSON:
 
     // function faz_me_divs(dados_em_json) {

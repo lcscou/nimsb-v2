@@ -105,6 +105,17 @@ $social_bluesky = $footer_info['bluesky'] ?? '';
         </div>
     </div>
 </footer><!-- #colophon -->
+
+<button
+    type="button"
+    class="unl-back-to-top js-back-to-top"
+    aria-label="<?php esc_attr_e('Back to top', 'unl'); ?>"
+    title="<?php esc_attr_e('Back to top', 'unl'); ?>"
+    hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <span class="screen-reader-text"><?php esc_html_e('Back to top', 'unl'); ?></span>
+</button>
+
 </div><!-- #page -->
 
 <?php wp_footer(); ?>
