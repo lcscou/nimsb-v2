@@ -6571,7 +6571,7 @@ body.page-template-archive-news .breadcrumbs {
   justify-content: center;
   font-family: "video", sans-serif;
   margin: 0;
-  margin-top: -1px;
+  margin-top: 0px;
   min-width: 62px;
   padding: 0.75rem 0.5rem;
   text-align: center;
