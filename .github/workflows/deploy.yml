@@ -1,24 +1,28 @@
-on: push
-name: 🚀 Deploy website on push
+name: 🚀 Deploy website
+
+on:
+  push:
+    branches:
+      - main
+
 jobs:
-  web-deploy:
+  deploy:
     name: 🎉 Deploy
     runs-on: ubuntu-latest
-    steps:
-    - name: 🚚 Get latest code
-      uses: actions/checkout@v5
 
-    # - name: 🚀 Download Plugins
-    #   uses: php-actions/composer@v6
-      
-    - name: 📂 Sync files
-      uses: wlixcc/SFTP-Deploy-Action@v1.2.6
-      with:
-        username: ${{ secrets.USERNAME }}
-        server: ${{ secrets.SERVER }}
-        port: 65002
-        local_path: ./wordpress/wp-content/themes/unl/
-        remote_path: ./websites/3j3jD8aLY/public_html/wp-content/themes/
-        # sftp_only: true
-        # rsyncArgs: '--delete'   
-        password: ${{ secrets.PASSWORD }}
+    steps:
+      - name: 🚚 Checkout
+        uses: actions/checkout@v5
+
+      - name: 🔑 Setup SSH
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: 🚀 Deploy via rsync
+        run: |
+          rsync -avz \
+            --delete \
+            -e "ssh -p 65002 -o StrictHostKeyChecking=no" \
+            ./wordpress/wp-content/themes/unl/ \
+            ${{ secrets.USERNAME }}@${{ secrets.SERVER }}:./websites/3j3jD8aLY/public_html/wp-content/themes/unl/
