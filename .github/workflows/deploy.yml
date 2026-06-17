@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: 🚚 Get latest code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     # - name: 🚀 Download Plugins
     #   uses: php-actions/composer@v6
@@ -20,5 +20,5 @@ jobs:
         local_path: ./wordpress/wp-content/themes/unl/
         remote_path: ./websites/3j3jD8aLY/public_html/wp-content/themes/
         # sftp_only: true
-        rsyncArgs: '--delete'   
+        # rsyncArgs: '--delete'   
         password: ${{ secrets.PASSWORD }}
