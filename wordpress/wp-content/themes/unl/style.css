@@ -6690,7 +6690,9 @@ body.page-template-archive-news .breadcrumbs {
   .archive-news-template::after {
     display: none;
   }
+
 }
+
 .archive-news-cards__pagination
   ul:not(.breadcrumbs):not(.school-list)
   li:not(.inner__menu--item)::before {
