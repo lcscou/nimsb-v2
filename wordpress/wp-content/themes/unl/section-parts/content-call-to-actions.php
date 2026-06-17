@@ -19,11 +19,10 @@ $btn_icon = get_home_url() . '/wp-content/uploads/2024/01/btn-plus.svg';
 //     $bg_color = 'bg-blue';
 // }
 
-$bg_color = '';
-
+$bg_color      = '';
+$section_style = '';
 
 if ($background) {
-
     switch ($background) {
         case 'white':
             $bg_color = 'bg-white';
@@ -34,14 +33,27 @@ if ($background) {
         case 'bg-malha-blue':
             $bg_color = 'bg-malha-blue';
             break;
+        case 'media':
+            $bg_color = 'bg-media';
+            $section_bg_image = get_sub_field('section_background_image');
+            $bg_image_url = '';
+            if (is_array($section_bg_image) && !empty($section_bg_image['url'])) {
+                $bg_image_url = $section_bg_image['url'];
+            } elseif (is_numeric($section_bg_image)) {
+                $bg_image_url = wp_get_attachment_image_url($section_bg_image, 'full');
+            } elseif (is_string($section_bg_image)) {
+                $bg_image_url = $section_bg_image;
+            }
+            if ($bg_image_url) {
+                $section_style = ' style="background-image: url(\'' . esc_url($bg_image_url) . '\'); background-size: cover; background-position: center; background-repeat: no-repeat;"';
+            }
+            break;
         default:
             $bg_color = 'bg-blue';
     }
 }
-
-
 ?>
-<div class="<?php echo ($link || $template != 'images') ? 'call__section' : ''; ?> container-fluid <?php echo $bg_color; ?> py-5">
+<section class="<?php echo ($link || $template != 'images') ? 'call__section' : ''; ?> container-fluid <?php echo $bg_color; ?> py-5"<?php echo $section_style; ?>>
     <div class="container container-call call-container <?php echo $template; ?>">
 
 
@@ -167,4 +179,4 @@ if ($background) {
             </div>
         <?php } ?>
     </div>
-</div>
+</section>
