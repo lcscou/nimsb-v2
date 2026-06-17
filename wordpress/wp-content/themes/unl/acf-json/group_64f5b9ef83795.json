@@ -498,7 +498,10 @@
                                             },
                                             "default_value": "",
                                             "enable_opacity": 0,
-                                            "return_format": "string"
+                                            "return_format": "string",
+                                            "custom_palette_source": "",
+                                            "palette_colors": "",
+                                            "show_color_wheel": true
                                         },
                                         {
                                             "key": "field_64f5ba8a8db5c",
@@ -932,7 +935,8 @@
                                 "white": "White",
                                 "blue": "Blue",
                                 "bg-malha-white": "Malha branca",
-                                "bg-malha-blue": "Malha azul"
+                                "bg-malha-blue": "Malha azul",
+                                "media": "Media"
                             },
                             "default_value": false,
                             "return_format": "value",
@@ -944,6 +948,40 @@
                             "placeholder": "",
                             "create_options": 0,
                             "save_options": 0
+                        },
+                        {
+                            "key": "field_6a32ae4139ac5",
+                            "label": "Section Background Image",
+                            "name": "section_background_image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_66e30183432be",
+                                        "operator": "==",
+                                        "value": "media"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium"
                         },
                         {
                             "key": "field_66e300de432bd",
@@ -1059,7 +1097,8 @@
                                 "bg-gradient-green": "Gradient Blue",
                                 "bg-blue": "Blue",
                                 "bg-malha-white": "Malha branca",
-                                "bg-malha-blue": "Malha azul"
+                                "bg-malha-blue": "Malha azul",
+                                "media": "Media"
                             },
                             "default_value": false,
                             "return_format": "value",
@@ -4086,7 +4125,10 @@
                             "default_value": "",
                             "enable_opacity": 0,
                             "return_format": "string",
-                            "allow_in_bindings": 0
+                            "allow_in_bindings": 0,
+                            "custom_palette_source": "",
+                            "palette_colors": "",
+                            "show_color_wheel": true
                         },
                         {
                             "key": "field_67d41f3cf6032",
@@ -4368,5 +4410,6 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1758900121
+    "display_title": "",
+    "modified": 1781707052
 }
