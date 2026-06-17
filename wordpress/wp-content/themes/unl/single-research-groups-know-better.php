@@ -5,6 +5,7 @@ $strategy = get_field('strategy');
 $main_interests = get_field('main_interests');
 $method = get_field('method');
 $animal_model = get_field('animal_model');
+$projects = get_field('projects');
 
 ?>
 <main>
@@ -69,56 +70,82 @@ $animal_model = get_field('animal_model');
     <section id="projects" class="research-section">
         <div class="container">
             <h4 class="research-section__title">Projects</h4>
-            <article class="research-project">
-                <div class="research-project__header">
-                    <h4>LIMBo: Zooming the link between diet and brain health</h4>
-                    <h5 class="research-project__subtitle">
-                        How dietary phenolics delay neurodegenerative diseases
-                    </h5>
-                </div>
-                <div class="research-project__body">
-                    <div class="research-project__info">
-                        <div class="research-project__row">
-                            <div class="research-project__label">
-                                Principal Investigator
+            <?php if (!empty($projects)) : ?>
+                <?php foreach ($projects as $project) : ?>
+                    <?php
+                    $project_id = is_object($project) ? $project->ID : (int) $project;
+
+                    if (!$project_id) {
+                        continue;
+                    }
+
+                    $start_date = get_field('start_date', $project_id);
+                    $end_date = get_field('end_date', $project_id);
+                    $funded_under = get_field('funded_under', $project_id);
+                    $funding_scheme = get_field('funding_scheme', $project_id);
+                    $grant_agreement_id = get_field('grant_agreement_id', $project_id);
+                    $doi = get_field('doi', $project_id);
+                    $short_description = get_field('short_description', $project_id);
+                    ?>
+                    <article class="research-project">
+                        <div class="research-project__header">
+                            <h4 class="research-project__title"><?php echo esc_html(get_the_title($project_id)); ?></h4>
+                            <?php if ($short_description) : ?>
+                                <div class="research-project__short-description">
+                                    <?php echo wp_kses_post(wpautop($short_description)); ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="research-project__body">
+                            <div class="research-project__info">
+                                <?php if ($start_date) : ?>
+                                    <div class="research-project__row">
+                                        <div class="research-project__label">Start date</div>
+                                        <div class="research-project__value"><?php echo esc_html($start_date); ?></div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($end_date) : ?>
+                                    <div class="research-project__row">
+                                        <div class="research-project__label">End Date</div>
+                                        <div class="research-project__value"><?php echo esc_html($end_date); ?></div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($funded_under) : ?>
+                                    <div class="research-project__row">
+                                        <div class="research-project__label">Funded Under</div>
+                                        <div class="research-project__value"><?php echo esc_html($funded_under); ?></div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($funding_scheme) : ?>
+                                    <div class="research-project__row">
+                                        <div class="research-project__label">Funding Scheme</div>
+                                        <div class="research-project__value"><?php echo esc_html($funding_scheme); ?></div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($grant_agreement_id) : ?>
+                                    <div class="research-project__row">
+                                        <div class="research-project__label">Grant agreement ID</div>
+                                        <div class="research-project__value"><?php echo esc_html($grant_agreement_id); ?></div>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($doi) : ?>
+                                    <div class="research-project__row">
+                                        <div class="research-project__label">DOI</div>
+                                        <div class="research-project__value"><?php echo esc_html($doi); ?></div>
+                                    </div>
+                                <?php endif; ?>
                             </div>
-                            <div class="research-project__value">
-                                Cláudia Nunes dos Santos
-                            </div>
                         </div>
-                        <div class="research-project__row">
-                            <div class="research-project__label">Start date</div>
-                            <div class="research-project__value">1 April 2019</div>
-                        </div>
-                        <div class="research-project__row">
-                            <div class="research-project__label">End Date</div>
-                            <div class="research-project__value">30 September 2025</div>
-                        </div>
-                        <div class="research-project__row">
-                            <div class="research-project__label">Funded Under</div>
-                            <div class="research-project__value">
-                                European Research Council
-                            </div>
-                        </div>
-                        <div class="research-project__row">
-                            <div class="research-project__label">Funding Scheme</div>
-                            <div class="research-project__value">
-                                ERC - Starting Grant
-                            </div>
-                        </div>
-                        <div class="research-project__row">
-                            <div class="research-project__label">
-                                Grant agreement ID
-                            </div>
-                            <div class="research-project__value">804229</div>
-                        </div>
-                        <div class="research-project__row">
-                            <div class="research-project__label">DOI</div>
-                            <div class="research-project__value">10.3030/804229</div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+                    </article>
+                <?php endforeach; ?>
+            <?php else : ?>
+                <p>No projects found for this research group.</p>
+            <?php endif; ?>
         </div>
     </section>
 </main>
