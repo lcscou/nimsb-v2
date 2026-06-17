@@ -5,6 +5,13 @@
  * @package UNL
  */
 
+$is_external = get_field('is_external');
+$link        = get_field('link');
+if ($is_external && !empty($link) && is_array($link) && !empty($link['url'])) {
+    wp_redirect(esc_url_raw($link['url']), 302);
+    exit;
+}
+
 get_header();
 ?>
 

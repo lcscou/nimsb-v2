@@ -8,21 +8,33 @@ if (!function_exists('unl_render_technology_platform_items')) {
      */
     function unl_render_technology_platform_items($category = '')
     {
+        $order_by = get_field('technology_platforms_order_by', 'option') ?: 'title';
+        $order    = get_field('technology_platforms_order', 'option') ?: 'ASC';
+
         $query_args = array(
-            'post_type' => 'technology-platform',
-            'post_status' => 'publish',
+            'post_type'      => 'technology-platform',
+            'post_status'    => 'publish',
             'posts_per_page' => -1,
-            'orderby' => array(
-                'menu_order' => 'ASC',
-                'title' => 'ASC',
-            ),
-            'no_found_rows' => true,
+            'no_found_rows'  => true,
         );
+
+        if ($order_by === 'order') {
+            $query_args['meta_key'] = 'order';
+            $query_args['orderby']  = array(
+                'meta_value_num' => $order,
+                'title'          => 'ASC',
+            );
+        } else {
+            $query_args['orderby']  = array(
+                $order_by => $order,
+            );
+        }
+
         if ($category) {
             $query_args['meta_query'] = array(
                 array(
-                    'key' => 'category',
-                    'value' => $category,
+                    'key'     => 'category',
+                    'value'   => $category,
                     'compare' => '=',
                 ),
             );
@@ -35,8 +47,22 @@ if (!function_exists('unl_render_technology_platform_items')) {
         while ($query->have_posts()) {
             $query->the_post();
             $thumbnail_id = get_post_thumbnail_id();
+            $is_external  = get_field('is_external');
+            $link         = get_field('link');
+            $card_url     = get_permalink();
+            $target_attr  = '';
+
+            if ($is_external && !empty($link) && is_array($link) && !empty($link['url'])) {
+                $card_url = $link['url'];
+                if (!empty($link['target'])) {
+                    $target_attr = ' target="' . esc_attr($link['target']) . '"';
+                    if ($link['target'] === '_blank') {
+                        $target_attr .= ' rel="noopener"';
+                    }
+                }
+            }
 ?>
-            <a class="technology-platform-card" href="<?php echo esc_url(get_permalink()); ?>">
+            <a class="technology-platform-card" href="<?php echo esc_url($card_url); ?>"<?php echo $target_attr; ?>>
                 <?php if ($thumbnail_id): ?>
                     <?php echo wp_get_attachment_image($thumbnail_id, 'large', false, array('class' => 'technology-platform-card__image')); ?>
                 <?php endif; ?>
