@@ -162,12 +162,23 @@ function unl_render_research_groups_cards_html($query)
 	ob_start();
 
 	if ($query->have_posts()) {
-		echo '<div class="research-groups-archive__grid">';
+		$current_posts = array();
+		$joining_soon_posts = array();
 
 		while ($query->have_posts()) {
 			$query->the_post();
+			$post_id = get_the_ID();
+			$joining_soon = get_field('joining_soon', $post_id);
 
-			$post_id       = get_the_ID();
+			if ($joining_soon) {
+				$joining_soon_posts[] = get_post($post_id);
+			} else {
+				$current_posts[] = get_post($post_id);
+			}
+		}
+
+		$render_card = function($post) {
+			$post_id       = $post->ID;
 			$lab_about     = get_field('lab_about', $post_id);
 			$profile_image = (is_array($lab_about) && !empty($lab_about['profile_image']) && is_array($lab_about['profile_image']))
 				? $lab_about['profile_image']
@@ -178,21 +189,21 @@ function unl_render_research_groups_cards_html($query)
 			if ($research_areas && !is_wp_error($research_areas)) {
 				$research_area_label = implode(', ', wp_list_pluck($research_areas, 'name'));
 			}
-?>
-			<a class="research-groups-archive__card" href="<?php echo esc_url(get_permalink()); ?>">
+			?>
+			<a class="research-groups-archive__card" href="<?php echo esc_url(get_permalink($post_id)); ?>">
 				<div class="research-groups-archive__card-media">
 					<?php if (!empty($profile_image['url'])) : ?>
 						<img
 							class="research-groups-archive__card-image"
 							src="<?php echo esc_url($profile_image['url']); ?>"
-							alt="<?php echo esc_attr($profile_image['alt'] ?: get_the_title()); ?>"
+							alt="<?php echo esc_attr($profile_image['alt'] ?: get_the_title($post_id)); ?>"
 							loading="lazy">
 					<?php else : ?>
 						<div class="research-groups-archive__card-image research-groups-archive__card-image--placeholder" aria-hidden="true"></div>
 					<?php endif; ?>
 				</div>
 				<div class="research-groups-archive__card-body">
-					<h2 class="research-groups-archive__card-title"><?php the_title(); ?></h2>
+					<h2 class="research-groups-archive__card-title"><?php echo get_the_title($post_id); ?></h2>
 					<?php if ($research_area_label) : ?>
 						<p class="research-groups-archive__card-area"><?php echo esc_html($research_area_label); ?></p>
 					<?php endif; ?>
@@ -201,10 +212,44 @@ function unl_render_research_groups_cards_html($query)
 					</span>
 				</div>
 			</a>
-<?php
+			<?php
+		};
+
+		$show_headings = !empty($joining_soon_posts);
+
+		if ($show_headings) {
+			echo '<div class="research-groups-archive__sections">';
 		}
 
-		echo '</div>';
+		if (!empty($current_posts)) {
+			echo '<div class="research-groups-archive__section research-groups-archive__section--current">';
+			// if ($show_headings) {
+			// 	echo '<h2 class="research-groups-archive__section-title my-5 text-uppercase">' . esc_html__('Research Groups', 'unl') . '</h2>';
+			// }
+			echo '<div class="research-groups-archive__grid">';
+			foreach ($current_posts as $post) {
+				$render_card($post);
+			}
+			echo '</div>';
+			echo '</div>';
+		}
+
+		if (!empty($joining_soon_posts)) {
+			echo '<div class="research-groups-archive__section research-groups-archive__section--joining-soon">';
+			if ($show_headings) {
+				echo '<h2 class="research-groups-archive__section-title my-5 text-uppercase">' . esc_html__('Joining Soon', 'unl') . '</h2>';
+			}
+			echo '<div class="research-groups-archive__grid">';
+			foreach ($joining_soon_posts as $post) {
+				$render_card($post);
+			}
+			echo '</div>';
+			echo '</div>';
+		}
+
+		if ($show_headings) {
+			echo '</div>'; // .research-groups-archive__sections
+		}
 	} else {
 		echo '<p class="research-groups-archive__empty">' . esc_html__('No research groups found.', 'unl') . '</p>';
 	}

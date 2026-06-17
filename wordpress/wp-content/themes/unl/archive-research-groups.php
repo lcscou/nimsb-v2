@@ -75,35 +75,12 @@ $banner_style                     = $research_groups_banner_url ? sprintf(" styl
 		</div>
 		</div>
 		<section class="research-groups-archive">
-			<div class="container-fluid breadcrumbs pt-4">
-				<div class="container">
-					<!-- <div class="row">
-					<div class="col-12">
-						<ul class="breadcrumbs list-unstyled p-0 m-0 d-inline-flex flex-wrap">
-							<?php foreach ($breadcrumbs as $index => $crumb) : ?>
-								<li class="<?php echo $index > 0 ? 'ms-2' : ''; ?>">
-									<?php if (!empty($crumb['url']) && $index < count($breadcrumbs) - 1) : ?>
-										<a href="<?php echo esc_url($crumb['url']); ?>"><?php echo esc_html($crumb['label']); ?></a>
-									<?php else : ?>
-										<span><?php echo esc_html($crumb['label']); ?></span>
-									<?php endif; ?>
-								</li>
 
-								<?php if ($index < count($breadcrumbs) - 1) : ?>
-									<span class="separator d-block ms-2">&gt;</span>
-								<?php endif; ?>
-							<?php endforeach; ?>
-						</ul>
-					</div>
-				</div> -->
-				</div>
-			</div>
 
-			<div class="container">
+			<div class="container mt-4">
 				<div class="row">
 					<div class="col-12">
 						<div class="research-groups-archive__header">
-							<h1 class="research-groups-archive__title"><?php echo esc_html($archive_title); ?></h1>
 							<?php if ($intro_text) : ?>
 								<div class="research-groups-archive__intro"><?php echo wp_kses_post($intro_text); ?></div>
 							<?php endif; ?>
