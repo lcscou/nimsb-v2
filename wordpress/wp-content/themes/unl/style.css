@@ -7083,3 +7083,12 @@ li.menu-item a.n__menu-link .cursor-pointer {
     transform: none;
   }
 }
+
+
+
+
+.title__banner img, .life-in-oeiras__schools{
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}

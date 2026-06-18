@@ -31,8 +31,28 @@ if (get_field('background_banner_image')) {
 	$class_thumb_back = 'thumb-bg-image';
 }
 
+
+
+$use_new_banner_layout = get_field('use_new_banner_layout');
+$n_banner_page_title = get_field('n_banner_page_title');
+$n_banner_background_image = get_field('n_banner_background_image');
+$n_banner_background_color = get_field('n_banner_background_color');
+$n_banner_banner_height = get_field('n_banner_banner_height');
+
 ?>
 <div class="inner-effects <?php echo $white_page_effects; ?>">
+	<?php if ($use_new_banner_layout):; ?>
+		<div style="height: <?php echo $n_banner_banner_height; ?>; background-color: <?php echo $n_banner_background_color; ?>; background-image: url('<?php echo $n_banner_background_image['url']; ?>'); background-position: center;" class="n__page-title-banner">
+			<div class="container text-white">
+				<?php if ($n_banner_page_title) : ?>
+					<?php echo wp_kses_post($n_banner_page_title); ?>
+				<?php else: ?>
+					<h1><?php the_title(); ?></h1>
+				<?php endif; ?>
+			</div>
+		</div>
+	<?php endif; ?>
+
 	<article id="post-<?php the_ID(); ?>" <?php post_class('container-fluid'); ?>>
 
 		<?php if ($video): ?>
@@ -48,7 +68,7 @@ if (get_field('background_banner_image')) {
 		<?php endif; ?>
 
 		<!--Page Thumbnail-->
-		<?php if (has_post_thumbnail() && !is_front_page() && !$has_video): ?>
+		<?php if (has_post_thumbnail() && !is_front_page() && !$has_video && !$use_new_banner_layout): ?>
 			<div class="row">
 				<div class="col-12 g-0 content-thumbnail mb-3 text-center mx-auto <?php echo $class_thumb_back . ' ' . $class_thumb_color; ?>"
 					<?php echo $background_banner_color || $background_banner_image ? 'style="' . $background_banner_color . ' ' . $background_banner_image . '"' : 'style="background-color: #0047d4;"'; ?>>
@@ -109,7 +129,7 @@ if (get_field('background_banner_image')) {
 		<?php endif; ?>
 		<!--Breadcrumb-->
 		<?php if (!is_front_page()) { ?>
-			<div class="container-fluid breadcrumbs pt-4">
+			<!-- <div class="container-fluid breadcrumbs pt-4">
 				<div class="container">
 					<div class="row">
 						<div class="col-12">
@@ -120,7 +140,7 @@ if (get_field('background_banner_image')) {
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 		<?php } ?>
 		<!--Page Title-->
 		<?php if (get_field('disable_title') != 1): ?>
