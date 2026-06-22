@@ -57,6 +57,27 @@ get_header();
                 min-height: 180px;
             }
         }
+
+        .technology-platform-single__back-btn-wrapper {
+            margin-bottom: 2rem;
+        }
+
+        .technology-platform-single__back-btn {
+            align-items: center;
+            display: inline-flex;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .technology-platform-single__back-btn i {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .technology-platform-single__back-btn:hover i {
+            transform: translateX(-4px);
+        }
     </style>
 
     <?php
@@ -75,6 +96,11 @@ get_header();
             <div class="container">
                 <div class="row title-page py-5">
                     <div class="title__wrapper col-12 mx-auto">
+                        <div class="technology-platform-single__back-btn-wrapper">
+                            <a href="<?php echo esc_url(get_post_type_archive_link('technology-platform')); ?>" class="btn btn__hollow technology-platform-single__back-btn">
+                                <i class="bi bi-chevron-left" aria-hidden="true"></i><?php esc_html_e('Back to Technology Platforms List', 'unl'); ?>
+                            </a>
+                        </div>
                         <?php the_title('<h1 class="technology-platform-single__title">', '</h1>'); ?>
                     </div>
                 </div>

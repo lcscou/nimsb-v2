@@ -13,9 +13,16 @@ $projects = get_field('projects');
         <div class="container">
             <div class="research-header__content">
                 <div class="research-header__title">
+                    <div class="technology-platform-single__back-btn-wrapper mb-3">
+                        <a href="<?php echo get_the_permalink(); ?>" class="btn btn__hollow ">
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i><?php printf(esc_html__('Back to %s', 'unl'), get_the_title()); ?>
+                        </a>
+                    </div>
                     <h1>Know Better Our Research</h1>
                     <h3><?php the_title(); ?></h3>
+
                 </div>
+
                 <div class="research-project__logo">
                     <img src="<?php echo get_asset('element.svg'); ?>" alt="" />
                 </div>

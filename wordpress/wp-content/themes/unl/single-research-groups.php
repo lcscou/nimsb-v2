@@ -31,12 +31,19 @@ $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-re
     <div class="page-title-banner">
         <div class="container">
             <div class="n__meta">
-                <h1 class="text-white"><?php the_title(); ?> </h1>
-                <h2 class="text-pink">
-                    <?php if (! empty($terms) && ! is_wp_error($terms)) {
-                        echo esc_html($terms[0]->name);
-                    }; ?>
-                </h2>
+                <div>
+                    <h1 class="text-white"><?php the_title(); ?> </h1>
+                    <h2 class="text-pink">
+                        <?php if (! empty($terms) && ! is_wp_error($terms)) {
+                            echo esc_html($terms[0]->name);
+                        }; ?>
+                    </h2>
+                </div>
+                <div class="technology-platform-single__back-btn-wrapper">
+                    <a href="<?php echo esc_url(get_post_type_archive_link('research-groups')); ?>" class="btn btn__hollow ">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i><?php esc_html_e('Back to Research Groups List', 'unl'); ?>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
