@@ -9,7 +9,7 @@
  */
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.1.6');
+	define('_S_VERSION', '1.1.7');
 }
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -962,3 +962,152 @@ function rg_load_know_better_our_research_template()
 	}
 }
 add_action('template_redirect', 'rg_load_know_better_our_research_template');
+
+/**
+ * Highlight custom post type archive/list menu items when viewing a single post of that type.
+ *
+ * @param array    $menu_items The menu items, sorted by each menu item's menu order.
+ * @param stdClass $args       An object containing wp_nav_menu() arguments.
+ * @return array
+ */
+function unl_highlight_cpt_menu_items($menu_items, $args)
+{
+	// Only apply this highlighting logic when viewing a single custom post page.
+	if (!is_singular()) {
+		return $menu_items;
+	}
+
+	$post_type = get_post_type();
+
+	// Skip built-in post types (page, attachment) unless they have specific custom needs.
+	$builtin_types = array('page', 'attachment');
+	if (in_array($post_type, $builtin_types, true)) {
+		return $menu_items;
+	}
+
+	$matched_ids = array();
+
+	foreach ($menu_items as $item) {
+		$is_match = false;
+
+		// 1. Check if the menu item is a post type archive for the current post type.
+		if ($item->type === 'post_type_archive' && $item->object === $post_type) {
+			$is_match = true;
+		}
+
+		// 2. Check if the menu item is a custom link whose path matches the post type's archive URL path.
+		if (!$is_match && $item->type === 'custom') {
+			$archive_url = get_post_type_archive_link($post_type);
+			if ($archive_url) {
+				$item_path = trim(wp_parse_url($item->url, PHP_URL_PATH), '/');
+				$archive_path = trim(wp_parse_url($archive_url, PHP_URL_PATH), '/');
+
+				if ($item_path && $archive_path && $item_path === $archive_path) {
+					$is_match = true;
+				}
+			}
+		}
+
+		// 3. Fallback path checks (for pages acting as custom templates, translated slugs, etc.)
+		if (!$is_match) {
+			$item_url = isset($item->url) ? $item->url : '';
+			$item_path = trim(wp_parse_url($item_url, PHP_URL_PATH), '/');
+			if ($item_path) {
+				// Strip 2-letter language prefix (e.g. 'en/research' -> 'research') to support multilanguage structures
+				$clean_item_path = preg_replace('/^[a-z]{2}\//i', '', $item_path);
+
+				// Custom post type specific listing URL path matching
+				if ($post_type === 'research-groups') {
+					if ($clean_item_path === 'research' || $clean_item_path === 'research-groups') {
+						$is_match = true;
+					}
+				} elseif ($post_type === 'technology-platform') {
+					if (
+						$clean_item_path === 'facilities-technology-platforms/technology-platforms' ||
+						$clean_item_path === 'technology-platform' ||
+						$clean_item_path === 'technology-platforms'
+					) {
+						$is_match = true;
+					}
+				} elseif ($post_type === 'news') {
+					if ($clean_item_path === 'news' || $clean_item_path === 'noticias') {
+						$is_match = true;
+					}
+				} elseif ($post_type === 'clipping') {
+					if ($clean_item_path === 'clipping' || $clean_item_path === 'clippings') {
+						$is_match = true;
+					}
+				} elseif ($post_type === 'calls') {
+					if ($clean_item_path === 'calls' || $clean_item_path === 'editais') {
+						$is_match = true;
+					}
+				}
+			}
+		}
+
+		if ($is_match) {
+			$item->current = true;
+			if (!in_array('current-menu-item', $item->classes, true)) {
+				$item->classes[] = 'current-menu-item';
+			}
+			if (!in_array('current_page_item', $item->classes, true)) {
+				$item->classes[] = 'current_page_item';
+			}
+			$matched_ids[] = $item->ID;
+		}
+	}
+
+	// Propagate active parent classes up the menu hierarchy
+	if (!empty($matched_ids)) {
+		// Map item ID to its parent ID
+		$parents = array();
+		foreach ($menu_items as $item) {
+			if (!empty($item->menu_item_parent)) {
+				$parents[$item->ID] = (int) $item->menu_item_parent;
+			}
+		}
+
+		// Traverse ancestors for each matched item
+		$ancestor_ids = array();
+		foreach ($matched_ids as $matched_id) {
+			$curr_id = $matched_id;
+			$is_parent = true;
+			while (isset($parents[$curr_id]) && $parents[$curr_id] > 0) {
+				$parent_id = $parents[$curr_id];
+				if ($is_parent) {
+					$ancestor_ids[$parent_id]['parent'] = true;
+					$is_parent = false;
+				}
+				$ancestor_ids[$parent_id]['ancestor'] = true;
+				$curr_id = $parent_id;
+			}
+		}
+
+		// Apply ancestor/parent classes to the menu items
+		foreach ($menu_items as $item) {
+			if (isset($ancestor_ids[$item->ID])) {
+				$item->current_item_ancestor = true;
+				if (!in_array('current-menu-ancestor', $item->classes, true)) {
+					$item->classes[] = 'current-menu-ancestor';
+				}
+				if (!in_array('current_page_ancestor', $item->classes, true)) {
+					$item->classes[] = 'current_page_ancestor';
+				}
+
+				if (isset($ancestor_ids[$item->ID]['parent'])) {
+					$item->current_item_parent = true;
+					if (!in_array('current-menu-parent', $item->classes, true)) {
+						$item->classes[] = 'current-menu-parent';
+					}
+					if (!in_array('current_page_parent', $item->classes, true)) {
+						$item->classes[] = 'current_page_parent';
+					}
+				}
+			}
+		}
+	}
+
+	return $menu_items;
+}
+add_filter('wp_nav_menu_objects', 'unl_highlight_cpt_menu_items', 10, 2);
+
