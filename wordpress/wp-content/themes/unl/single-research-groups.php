@@ -31,7 +31,7 @@ $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-re
     <div class="page-title-banner">
         <div class="container">
             <div class="n__meta">
-                <div>
+                <div class="n__meta-title">
                     <h1 class="text-white"><?php the_title(); ?> </h1>
                     <h2 class="text-pink">
                         <?php if (! empty($terms) && ! is_wp_error($terms)) {
