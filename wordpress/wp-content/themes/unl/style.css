@@ -3309,8 +3309,9 @@ iframe {
 .bg-rose {
   background-color: var(--secondary-pink) !important;
 }
-.bg-page-blue .breadcrumbs *,
-.bg-page-blue * {
+
+.bg-page-blue .breadcrumbs *:not(.n__header *),
+.bg-page-blue *:not(.n__header *) {
   color: #fff !important;
 }
 .wpforms-field input,
@@ -6690,7 +6691,6 @@ body.page-template-archive-news .breadcrumbs {
   .archive-news-template::after {
     display: none;
   }
-
 }
 
 .archive-news-cards__pagination
@@ -7084,13 +7084,9 @@ li.menu-item a.n__menu-link .cursor-pointer {
   }
 }
 
-
-
-
-.title__banner img, .life-in-oeiras__schools{
+.title__banner img,
+.life-in-oeiras__schools {
   height: 100%;
   object-fit: cover;
   width: 100%;
 }
-
-
