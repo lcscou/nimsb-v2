@@ -1,0 +1,79 @@
+<?php
+
+$content = get_sub_field('content');
+$link_our_work = get_sub_field('link_our_work');
+$link_education_and_training = get_sub_field('link_education_and_training');
+$link_innovation = get_sub_field('link_innovation');
+$link_get_involved = get_sub_field('link_get_involved');
+?>
+
+<section class="bg-blue bg-malha py-5">
+    <div class="container-fluid px-5 ">
+        <div class="row p-5 gx-5">
+            <div class="col-5 text-light">
+                <?php echo $content; ?>
+            </div>
+            <div class="col-7">
+                <div class="d-flex gap-5">
+                    <a href="<?php echo $link_our_work['url']; ?>"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;     z-index: 9;"
+                        class="d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop speed="0.6"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-our-work-v2.json"
+                            loop="true"></lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
+                        </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            <?php echo $link_our_work['title']; ?></h5>
+                    </a>
+                    <a href="<?php echo $link_education_and_training['url']; ?>"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;  z-index: 9;"
+                        class=" icon-hover-animation  d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop speed="0.8" id="my-lottie"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-education.json" loop="true">
+                        </lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
+                        </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            <?php echo $link_education_and_training['title']; ?></h5>
+                    </a>
+                    <a href="<?php echo $link_innovation['url']; ?>"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;  z-index: 9;"
+                        class="d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop speed="0.6"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-innovation.json" loop="true">
+                        </lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
+                        </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            <?php echo $link_innovation['title']; ?></h5>
+                    </a>
+                    <a href="<?php echo $link_get_involved['url']; ?>"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;  z-index: 9;"
+                        class="d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop id="move"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-get-involved-v2.json">
+                        </lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
+                        </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            <?php echo $link_get_involved['title']; ?></h5>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

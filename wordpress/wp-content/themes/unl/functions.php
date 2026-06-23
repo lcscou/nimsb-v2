@@ -160,15 +160,15 @@ function unl_scripts()
 	wp_enqueue_style('single-know-better-our-research', $theme_uri . '/css/single-know-better-our-research.css', array(), _S_VERSION);
 	if (is_front_page()) {
 		wp_enqueue_style('unl-content-hero', $theme_uri . '/css/content-hero.css', array('unl-style'), _S_VERSION);
-	}
-	wp_enqueue_script('unl-navigation', $theme_uri . '/js/navigation.js', array(), _S_VERSION, true);
-	wp_enqueue_script('flickity', $theme_uri . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true);
-	wp_enqueue_script('flickity-fade', $theme_uri . '/js/flickity-fade.js', array('flickity'), _S_VERSION, true);
-	wp_enqueue_script('equalheight', $theme_uri . '/js/jquery.equalheight.min.js', array('jquery'), _S_VERSION, true);
-	wp_enqueue_script('inview', $theme_uri . '/js/jquery.inview.min.js', array('jquery'), _S_VERSION, true);
-	wp_enqueue_script('unl-popper', 'https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js', array(), '2.10.2', true);
-	wp_script_add_data('unl-popper', 'integrity', 'sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB');
-	wp_script_add_data('unl-popper', 'crossorigin', 'anonymous');
+		}
+		wp_enqueue_script('unl-navigation', $theme_uri . '/js/navigation.js', array(), _S_VERSION, true);
+		wp_enqueue_script('flickity', $theme_uri . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true);
+		wp_enqueue_script('flickity-fade', $theme_uri . '/js/flickity-fade.js', array('flickity'), _S_VERSION, true);
+		wp_enqueue_script('equalheight', $theme_uri . '/js/jquery.equalheight.min.js', array('jquery'), _S_VERSION, true);
+		wp_enqueue_script('inview', $theme_uri . '/js/jquery.inview.min.js', array('jquery'), _S_VERSION, true);
+		wp_enqueue_script('unl-popper', 'https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js', array(), '2.10.2', true);
+		wp_script_add_data('unl-popper', 'integrity', 'sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB');
+		wp_script_add_data('unl-popper', 'crossorigin', 'anonymous');
 	wp_enqueue_script('unl-bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js', array('unl-popper'), '5.1.3', true);
 	wp_script_add_data('unl-bootstrap', 'integrity', 'sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13');
 	wp_script_add_data('unl-bootstrap', 'crossorigin', 'anonymous');
@@ -1110,4 +1110,17 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 	return $menu_items;
 }
 add_filter('wp_nav_menu_objects', 'unl_highlight_cpt_menu_items', 10, 2);
+
+/**
+ * Adiciona o script dotLottie no footer
+ */
+function unl_enqueue_dotlottie_script()
+{
+	?>
+	<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+	<!-- <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script> -->
+
+	<?php
+}
+add_action('wp_footer', 'unl_enqueue_dotlottie_script');
 

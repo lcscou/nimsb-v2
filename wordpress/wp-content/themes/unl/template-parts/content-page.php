@@ -248,6 +248,9 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
 
 				// 	get_template_part('section-parts/content', 'newsletter');
 
+				elseif (get_row_layout() == 'what_we_do'):
+
+					get_template_part('section-parts/content', 'what-we-do');
 				elseif (get_row_layout() == 'calls'):
 
 					get_template_part('section-parts/content', 'calls');

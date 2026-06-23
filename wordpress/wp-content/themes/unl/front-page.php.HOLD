@@ -1,57 +1,74 @@
 <?php get_header(); ?>
+<section class="bg-blue bg-malha py-5">
+    <div class="container-fluid px-5 ">
+        <div class="row p-5  gx-5">
+            <div class="col-5 text-light">
+                <h5 style="margin-bottom: 30px; font-size: 45px; text-transform: uppercase; color: var(--highlight-teal); border: 1px solid var(--highlight-teal); padding: 10px 25px; border-radius: 30px; width: fit-content;">What we do</h5>
+                <p>NIMSB develops and integrates cutting-edge systems biology approaches to advance precision medicine, fostering research, innovation, and collaboration across academia, healthcare, and industry to improve patient outcomes and strengthen Portugal’s global competitiveness in biomedical science.</p>
 
-<div class="n__hero">
-    <div class="container">
-
-        <div id="n__hero-carousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#n__hero-carousel" data-bs-slide-to="0" class="active"
-                    aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#n__hero-carousel" data-bs-slide-to="1"
-                    aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#n__hero-carousel" data-bs-slide-to="2"
-                    aria-label="Slide 3"></button>
             </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="row">
-                        <div class="col">
-                            <div class="n__card-carousel">CARD 01</div>
+            <div class="col-7">
+                <div class="d-flex gap-5">
+                    <a href="https://mediumorchid-capybara-348184.hostingersite.com/research-innovation/research-lines-labs/"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;"
+                        class="d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop speed="0.6" id="my-lottie-our-work"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-our-work-v2.json"
+                            loop="true"></lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
                         </div>
-                        <div class="col">
-                            <div class="n__card-carousel n__card-carousel-maked">
-                                <div class="n__card-carousel-masked-wrapper">
-                                    <img src="https://mediumorchid-capybara-348184.hostingersite.com/wp-content/uploads/2026/01/IMG_5772-1-e1765647762712-1536x650-1-506x430.jpeg" alt="Card 01" class="n__card-carousel-masked-img">
-
-                                </div>
-                                <a href="#" class="btn btn-primary btn-md">READ MORE <svg style="margin-left: 13px;"
-                                        width="16" height="16" xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 35.2 58.16">
-                                        <g fill="#fff" stroke-width="0px">
-                                            <path
-                                                d="M6.34,58.16c-1.52,0-3.05-.58-4.22-1.73-2.36-2.33-2.38-6.13-.05-8.49l18.65-18.88L1.77,10.26C-.58,7.92-.59,4.12,1.74,1.77c2.33-2.35,6.13-2.37,8.49-.03l23.2,23.03c2.35,2.33,2.37,6.12.04,8.48l-22.86,23.13c-1.17,1.19-2.72,1.78-4.27,1.78Z" />
-                                        </g>
-                                    </svg>
-                                </a>
-                            </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            Our Work</h5>
+                    </a>
+                    <a href="https://mediumorchid-capybara-348184.hostingersite.com/careers-education/education-and-training/"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;"
+                        class=" icon-hover-animation  d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop speed="0.8" hover id="my-lottie"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-education.json" loop="true">
+                        </lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
                         </div>
-
-                    </div>
-
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            Education & Training</h5>
+                    </a>
+                    <a href="https://mediumorchid-capybara-348184.hostingersite.com/innovation/towards-innovation/"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;"
+                        class="d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop speed="0.6" id="my-lottie-our-work"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-innovation.json" loop="true">
+                        </lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
+                        </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            Innovation</h5>
+                    </a>
+                    <a href="https://mediumorchid-capybara-348184.hostingersite.com/nimsbinars/"
+                        style="height:fit-content; color: white; text-decoration: none; width: 200px;"
+                        class="d-flex flex-column justify-content-center align-items-center">
+                        <lottie-player autoPlay="true" loop id="move"
+                            style="border: 1px solid white; width: 120px; aspect-ratio: 1 / 1; padding: 30px; border-radius: 30px;"
+                            src="//localhost:3000/wp-content/themes/unl/assets/icon-motions/motion-get-involved-v2.json">
+                        </lottie-player>
+                        <div class="d-flex justify-content-center">
+                            <span style="width: 1px; height: 40px; display: inline-block; background-color: white;"></span>
+                        </div>
+                        <h5
+                            style="letter-spacing: 2px; border: 1px solid white; padding: 10px 15px; border-radius: 30px; max-width: 200px; text-align: center; font-size: 1rem;">
+                            Get Involved</h5>
+                    </a>
                 </div>
-
             </div>
-            <!-- <button class="carousel-control-prev" type="button" data-bs-target="#n__hero-carousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#n__hero-carousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button> -->
         </div>
-        <video preload="metadata" src="<?php echo get_asset('cell-loop.webm'); ?>" autoplay muted loop></video>
 
     </div>
-
-    <?php get_footer(); ?>
+</section>
+<?php get_footer(); ?>
