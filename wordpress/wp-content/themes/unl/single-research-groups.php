@@ -61,13 +61,13 @@ $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-re
                         <div class="n__researcher ">
                             <div class="js-open-popup" data-popup="bio" tabindex="0" style="cursor: pointer;">
                                 <img class="researcher__photo"
-                                    src="http://nimsb.local/wp-content/uploads/2025/03/jacinto-lab.jpg"
-                                    alt="Jacinto Lab">
+                                    src="<?php echo esc_url($profile_image); ?>"
+                                    alt="<?php echo esc_attr($profile_name); ?>">
                             </div>
                             <div class="researcher__role p-3 " data-popup="bio" tabindex="0" style="cursor: pointer;">
                                 <h5 class="font-video mb-2 font-lg fw-bold text-white">
-                                    <?php esc_html_e($profile_name); ?></h5>
-                                <p class="text-capitalize"><?php esc_html_e($profile_role); ?></p>
+                                    <?php echo esc_html($profile_name); ?></h5>
+                                <p class="text-capitalize"><?php echo esc_html($profile_role); ?></p>
                                 <div class="profile__icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36"
                                         fill="none">
@@ -81,14 +81,14 @@ $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-re
                             <!-- <div class="researcher__role p-3">
                                                                                                                             </div> -->
                         </div>
-                        <a href="" class="btn btn-sm w-100 n__btn-outline mt-2"><?php _e('Send Email', 'unl'); ?></a>
+                        <a href="mailto:<?php echo esc_attr($profile_email); ?>" class="btn btn-sm w-100 n__btn-outline mt-2"><?php _e('Send Email', 'unl'); ?></a>
                     </div>
                     <div class="n__right text-white">
                         <?php echo $lab_about_text; ?>
                         <div class="d-flex gap-3">
                             <a href="#publications"
                                 class="btn n__btn-pink"><?php _e("Full list of publications", "unl"); ?></a>
-                            <a href="<?php echo $know_better_url; ?>"
+                            <a href="<?php echo esc_url($know_better_url); ?>"
                                 class="btn n__btn-pink"><?php _e('Know better our research', 'unl'); ?></a>
                         </div>
                     </div>
