@@ -922,6 +922,44 @@ article#post-9676,
   --font-size-page-title: 2.5rem;
   --letter-space: 10%;
 }
+
+.unl-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-blue);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.unl-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.unl-preloader__animation {
+  width: min(26vw, 100px);
+  min-width: 110px;
+  aspect-ratio: 1 / 1;
+}
+
+.unl-preloader__animation lottie-player {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 767px) {
+  .unl-preloader__animation {
+    width: min(52vw, 170px);
+    min-width: 92px;
+  }
+}
+
 @font-face {
   font-family: "video light";
   src: url("./fonts/Video-Light.ttf");

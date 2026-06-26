@@ -1,5 +1,33 @@
 (function ($) {
   $(document).ready(function () {
+    const preloader = document.querySelector(".unl-preloader");
+
+    if (preloader) {
+      const minVisibleMs = 600;
+      const preloaderStartAt = Date.now();
+
+      const hidePreloader = () => {
+        if (preloader.classList.contains("is-hidden")) {
+          return;
+        }
+
+        const elapsed = Date.now() - preloaderStartAt;
+        const waitTime = Math.max(0, minVisibleMs - elapsed);
+
+        window.setTimeout(() => {
+          preloader.classList.add("is-hidden");
+          preloader.setAttribute("aria-hidden", "true");
+
+          window.setTimeout(() => {
+            preloader.remove();
+          }, 500);
+        }, waitTime);
+      };
+
+      window.addEventListener("load", hidePreloader, { once: true });
+      window.setTimeout(hidePreloader, 5000);
+    }
+
     // Pick random number between 1–8
     function getRandomPattern() {
       return Math.floor(Math.random() * 8) + 1;
