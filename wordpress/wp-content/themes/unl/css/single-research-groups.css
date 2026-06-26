@@ -13,6 +13,9 @@
 .n__page {
   min-height: calc(100dvh - 100px);
 }
+.n__meta-subtitle{
+  font-size: 1.5rem;
+}
 
 .n__meta {
   height: calc(300px - (250px / 2));
