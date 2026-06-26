@@ -91,7 +91,6 @@
 }
 
 .n__hero-featured {
-
   /* aspect-ratio: 36 / 15; */
   min-width: 0;
   position: relative;
@@ -158,7 +157,6 @@
 }
 
 @media (max-width: 991.98px) {
-
   .n__hero {
     min-height: 100dvh;
   }
@@ -184,24 +182,22 @@
     -webkit-mask-image: unset;
   }
 
-  .n__hero-button.btn, .n__hero-button-wrapper{
+  .n__hero-button.btn,
+  .n__hero-button-wrapper {
     width: 100% !important;
   }
 
-  .n__hero-button-wrapper{
+  .n__hero-button-wrapper {
     bottom: -65px;
-    
   }
 
   .n__hero-featured-image {
-
     /* aspect-ratio: 16 / 10; */
     max-height: none;
   }
 }
 
 @media (max-width: 575.98px) {
-
   .n__hero .n__card-carousel {
     border-radius: 18px;
     padding: 22px;

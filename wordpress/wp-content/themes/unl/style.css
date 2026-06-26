@@ -7090,3 +7090,11 @@ li.menu-item a.n__menu-link .cursor-pointer {
   object-fit: cover;
   width: 100%;
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root){
+  animation-duration: 0.6s;
+}

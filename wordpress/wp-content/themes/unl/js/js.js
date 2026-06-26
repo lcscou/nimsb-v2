@@ -356,6 +356,19 @@
     // };
 
     // // getData();
+    // Play lottie animations on hover, stop on mouseleave
+    $('.lottie-hover-trigger').on('mouseenter', function () {
+      const player = $(this).find('lottie-player')[0];
+      if (player && typeof player.play === 'function') {
+        player.play();
+      }
+    }).on('mouseleave', function () {
+      const player = $(this).find('lottie-player')[0];
+      if (player && typeof player.stop === 'function') {
+        player.stop();
+      }
+    });
+
   });
 
   // If .vision-page exists, for each h3 h4 or h5 and the paragraphs after it ( inside the class .content ), wrap them in a div
@@ -600,6 +613,10 @@
     }
     resetDesktopMenuState();
   });
+
+
+
+  
 })(jQuery);
 
 // document.addEventListener("DOMContentLoaded", function () {
