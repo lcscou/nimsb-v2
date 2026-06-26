@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template for displaying single technology platform posts.
  *
@@ -15,10 +16,21 @@ if ($is_external && !empty($link) && is_array($link) && !empty($link['url'])) {
 get_header();
 ?>
 
-<main id="primary" class="site-main">
+<main id="primary" class="site-main min-dvh-100 overflow-hidden">
     <style>
+        .min-dvh-100{
+            height: 100dvh;
+        }
+        .n__box-shadow {
+            box-shadow: 0px 12px 25px -9px rgba(87, 98, 222, 0.54);
+            padding: 30px;
+            border-radius: 30px;
+            margin-bottom: 100px;
+            z-index: 99999;
+        }
+
         .technology-platform-single__banner {
-            background: var(--blue);
+            background: var(--secondary-blue);
             line-height: 0;
             overflow: hidden;
             width: 100%;
@@ -34,7 +46,7 @@ get_header();
         }
 
         .technology-platform-single__title {
-            color: var(--blue);
+            color: var(--secondary-blue);
             font-family: "video light", sans-serif;
             font-size: clamp(1.7rem, 3vw, 2.45rem);
             font-weight: 500;
@@ -44,7 +56,11 @@ get_header();
         }
 
         .technology-platform-single__content {
-            color: var(--blue);
+            color: var(--secondary-blue);
+            border: 1px solid var(--secondary-blue);
+            border-radius: 30px;
+            padding: 30px;
+            padding-bottom: 10px;
         }
 
         .technology-platform-single__content img {
@@ -84,9 +100,9 @@ get_header();
     while (have_posts()) :
         the_post();
         $banner = get_field('banner');
-        ?>
+    ?>
 
-        <article id="post-<?php the_ID(); ?>" <?php post_class('technology-platform-single'); ?>>
+        <article  id="post-<?php the_ID(); ?>" <?php post_class('technology-platform-single single-post'); ?>>
             <?php if ($banner): ?>
                 <div class="technology-platform-single__banner">
                     <img src="<?php echo esc_url($banner['url']); ?>" alt="<?php echo esc_attr($banner['alt'] ? $banner['alt'] : get_the_title()); ?>">
@@ -107,7 +123,7 @@ get_header();
             </div>
 
             <div class="container">
-                <div class="row pb-5">
+                <div class="row pb-5 n__box-shadow">
                     <div class="col-12 mx-auto">
                         <div class="technology-platform-single__content entry-content">
                             <?php
