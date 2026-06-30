@@ -24,6 +24,27 @@
             "ui_off_text": ""
         },
         {
+            "key": "field_6a44166f87509",
+            "label": "Hide Know Better Our Research",
+            "name": "hide_know_better_our_research_button",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_6a2c2267ec2c2",
             "label": "Single",
             "name": "",
@@ -387,7 +408,15 @@
             "type": "tab",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a44166f87509",
+                        "operator": "!=",
+                        "value": "1"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -558,5 +587,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1781701701
+    "modified": 1782847403
 }

@@ -25,6 +25,7 @@ $publications = (is_array($lab_about) && !empty($lab_about['publications']) && i
     : array();
 $current_path = trim($_SERVER['REQUEST_URI'], '/');
 $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-research');
+$hide_know_better_our_research_button = get_field('hide_know_better_our_research_button');
 ?>
 
 <main class="n__page">
@@ -89,8 +90,10 @@ $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-re
                         <div class="d-flex gap-3">
                             <a href="#publications"
                                 class="btn n__btn-pink"><?php _e("Full list of publications", "unl"); ?></a>
-                            <a href="<?php echo $know_better_url; ?>"
-                                class="btn n__btn-pink"><?php _e('Know better our research', 'unl'); ?></a>
+                            <?php if (!$hide_know_better_our_research_button) : ?>
+                                <a href="<?php echo $know_better_url; ?>"
+                                    class="btn n__btn-pink"><?php _e('Know better our research', 'unl'); ?></a>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -203,7 +206,7 @@ $know_better_url = home_url(trailingslashit($current_path) . 'know-better-our-re
     </section>
     <section id="publications">
         <div class="container">
-            <h3 class="n__section-title"><?php the_title(); ?> <span><?php _e('publications', 'unl'); ?></span></h3>
+            <h3 class="n__section-title"><?php the_title(); ?> <span><?php _e('Selected Publications', 'unl'); ?></span></h3>
             <?php if (!empty($publications)) : ?>
                 <div class="w-100 profiles team__profiles ">
                     <div class="publications__content">
