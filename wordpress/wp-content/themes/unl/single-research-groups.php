@@ -12,6 +12,7 @@ $group_id = get_the_ID();
 $profile_image = isset($lab_about['profile_image']) ? $lab_about['profile_image'] : null;
 $profile_name = isset($lab_about['profile_name']) ? $lab_about['profile_name'] : '';
 $profile_role = isset($lab_about['profile_role']) ? $lab_about['profile_role'] : '';
+$orcid = isset($lab_about['orcid']) ? $lab_about['orcid'] : '';
 $bio_text = isset($lab_about['bio_text']) ? $lab_about['bio_text'] : '';
 $email = isset($lab_about['email']) ? $lab_about['email'] : '';
 $research_area_button = isset($lab_about['research_area_button']) ? $lab_about['research_area_button'] : null;
@@ -59,17 +60,17 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
             <div id="research-group-about">
                 <div class="research-group-about-wrapper">
                     <div class="n__left">
-                        <div class="n__researcher ">
-                            <div class="js-open-popup" data-popup="bio" tabindex="0" style="cursor: pointer;">
+                        <div class="n__researcher n__researcher--bio js-open-popup" data-popup="bio" tabindex="0" role="button" aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $profile_name)); ?>">
+                            <div>
                                 <img class="researcher__photo"
                                     src="<?php echo esc_url($profile_image['url']); ?>"
-                                    alt="<?php echo $profile_name; ?>">
+                                    alt="<?php echo esc_attr($profile_name); ?>">
                             </div>
-                            
-                            <div class="researcher__role p-3 " data-popup="bio" tabindex="0" style="cursor: pointer;">
+
+                            <div class="researcher__role p-3">
                                 <h5 class="font-video mb-2 font-lg fw-bold text-white">
-                                    <?php esc_html_e($profile_name); ?></h5>
-                                <p class="text-capitalize"><?php esc_html_e($profile_role); ?></p>
+                                    <?php echo esc_html($profile_name); ?></h5>
+                                <p class="text-capitalize"><?php echo esc_html($profile_role); ?></p>
                                 <div class="profile__icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36"
                                         fill="none">
@@ -98,8 +99,50 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                     </div>
                 </div>
             </div>
+            <div class=" js-popup popup popup--profile bio">
+                <div class="popup__content popup__content--bio col-11 col-md-9 col-xl-8 p-4 p-md-5">
+                    <span role="button" tabindex="0" class="js-close-popup close__popup ml-auto mb-2">&times;</span>
+                    <div class="popup__text popup__text--bio c-white">
+                        <div class="bio-popup__layout">
+                            <div class="bio-popup__aside">
+                                <img class="popup__photo--small bio-popup__photo" src="<?php echo esc_url($profile_image['url']); ?>"
+                                    alt="<?php echo esc_attr($profile_name); ?>">
+                                <div>
+
+                                    <?php if ($profile_name) : ?>
+                                        <p class="bio-popup__name mb-0"><?php echo esc_html($profile_name); ?></p>
+                                    <?php endif; ?>
+                                    <?php if ($profile_role) : ?>
+                                        <span class="bio-popup__role mb-3"><?php echo esc_html($profile_role); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                                <?php if ($email || $orcid) : ?>
+                                    <div class="d-flex  gap-2">
+
+                                        <?php if ($orcid) : ?>
+                                            <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($orcid); ?>" class="n_bio-meta-link">
+                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/orcid-svgrepo-com.svg'); ?>" alt="ORCID Logo">
+
+                                            </a>
+                                        <?php endif; ?>
+                                        <?php if ($email) : ?>
+                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email" style="padding: 6px; width: 33px; height: 33px;  border-radius: 40px;" href="mailto:<?php echo esc_attr($email); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                            <div class="bio-popup__content">
+                                <?php echo wp_kses_post($bio_text); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
+
     <section>
         <div class="container">
             <h3 class="n__section-title"><?php the_title(); ?> <span><?php _e('team', 'unl'); ?></span></h3>
@@ -171,7 +214,6 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                                 <p><?php echo esc_html($team_role); ?></p>
                                             <?php endif; ?>
                                         </div>
-                                        <?php echo $team_bio; ?>
                                         <?php if ($team_email || $team_orcid || !empty($team_cienciavitae['url'])) : ?>
                                             <div class="mt-3">
                                                 <?php if (!empty($team_cienciavitae['url'])) : ?>
@@ -195,6 +237,9 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                                 <?php endif; ?>
                                             </div>
                                         <?php endif; ?>
+
+                                        <?php echo $team_bio; ?>
+
                                     </div>
                                 </div>
                             </div>
@@ -240,5 +285,81 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
         </div>
     </section>
 </main>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const popupButtons = document.querySelectorAll('.js-open-popup');
+        const closeButtons = document.querySelectorAll('.js-close-popup');
+        const popupContents = document.querySelectorAll('.popup__content');
+        const patterns = ['pattern-1', 'pattern-2', 'pattern-3', 'pattern-4', 'pattern-5', 'pattern-6', 'pattern-7', 'pattern-8'];
+
+        function initTooltips(scope) {
+            if (typeof bootstrap === 'undefined' || typeof bootstrap.Tooltip === 'undefined') {
+                return;
+            }
+
+            const root = scope || document;
+
+            root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(trigger) {
+                const popupContainer = trigger.closest('.js-popup');
+
+                bootstrap.Tooltip.getOrCreateInstance(trigger, {
+                    container: popupContainer || document.body,
+                    boundary: popupContainer || document.body
+                });
+            });
+        }
+
+        initTooltips(document);
+
+        popupButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                const popupType = button.getAttribute('data-popup');
+                const popup = document.querySelector('.js-popup.' + popupType);
+
+                if (popup) {
+                    popup.classList.add('show-popup');
+                    initTooltips(popup);
+                }
+            });
+
+            button.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    button.click();
+                }
+            });
+        });
+
+        closeButtons.forEach(function(closeButton) {
+            closeButton.addEventListener('click', function() {
+                const popup = closeButton.closest('.js-popup');
+
+                if (popup) {
+                    popup.classList.remove('show-popup');
+                }
+            });
+
+            closeButton.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    closeButton.click();
+                }
+            });
+        });
+
+        document.querySelectorAll('.js-popup').forEach(function(popup) {
+            popup.addEventListener('click', function(event) {
+                if (event.target === popup) {
+                    popup.classList.remove('show-popup');
+                }
+            });
+        });
+
+        popupContents.forEach(function(content) {
+            const randomPattern = patterns[Math.floor(Math.random() * patterns.length)];
+            content.classList.add(randomPattern);
+        });
+    });
+</script>
 <?php
 get_footer();

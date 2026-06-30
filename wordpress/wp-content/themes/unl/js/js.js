@@ -1,5 +1,7 @@
 (function ($) {
   $(document).ready(function () {
+    const isLocal = window.location.hostname === "nimsb.local" || window.location.hostname === "localhost";
+    if(isLocal) return;
     const preloader = document.querySelector(".unl-preloader");
 
     if (preloader) {

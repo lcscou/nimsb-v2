@@ -29,12 +29,18 @@ if ($bg_hf) {
 <?php $bg_page = get_field('background_page') ? get_field('background_page') : ''; ?>
 
 <body <?php body_class($bg_page); ?>>
-	<?php wp_body_open(); ?>
-	<div class="unl-preloader" role="status" aria-live="polite" aria-label="<?php esc_attr_e('Loading page', 'unl'); ?>">
-		<div class="unl-preloader__animation">
-			<lottie-player speed="1.5" src="<?php echo esc_url(get_template_directory_uri() . '/assets/icon-motions/motion-our-work-v2.json'); ?>" background="transparent" loop autoplay></lottie-player>
+	<?php
+	wp_body_open();
+	$isLocal = $_SERVER['HTTP_HOST'] === 'nimsb.local' || $_SERVER['HTTP_HOST'] === 'localhost';
+	
+	if (!$isLocal) :
+	?>
+		<div class="unl-preloader" role="status" aria-live="polite" aria-label="<?php esc_attr_e('Loading page', 'unl'); ?>">
+			<div class="unl-preloader__animation">
+				<lottie-player speed="1.5" src="<?php echo esc_url(get_template_directory_uri() . '/assets/icon-motions/motion-our-work-v2.json'); ?>" background="transparent" loop autoplay></lottie-player>
+			</div>
 		</div>
-	</div>
+	<?php endif; ?>
 	<div id="page" class="site">
 		<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e('Skip to content', 'unl'); ?></a>
 		<header class=" n__header container-fluid top-0" <?php echo $background_hf_color; ?>>

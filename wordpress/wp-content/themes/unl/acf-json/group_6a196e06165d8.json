@@ -188,6 +188,24 @@
                     "append": ""
                 },
                 {
+                    "key": "field_6a441dd81ff67",
+                    "label": "ORCID",
+                    "name": "orcid",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": ""
+                },
+                {
                     "key": "field_6a196fe3e699d",
                     "label": "Research area button",
                     "name": "research_area_button",
@@ -587,5 +605,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1782847403
+    "modified": 1782849003
 }
