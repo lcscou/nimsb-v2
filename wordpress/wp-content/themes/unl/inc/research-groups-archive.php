@@ -71,19 +71,37 @@ function unl_get_research_groups_query_args($filters = array())
 	);
 
 	$filters = wp_parse_args($filters, $defaults);
+	$order_by = get_field('research_groups_order_by', 'option') ?: 'title';
+	$order    = get_field('research_groups_order', 'option') ?: 'ASC';
+
+	if (!in_array($order_by, array('title', 'order', 'date'), true)) {
+		$order_by = 'title';
+	}
+
+	if (!in_array($order, array('ASC', 'DESC'), true)) {
+		$order = 'ASC';
+	}
 
 	$query_args = array(
 		'post_type'              => 'research-groups',
 		'post_status'            => 'publish',
 		'posts_per_page'         => -1,
-		'orderby'                => array(
-			'menu_order' => 'ASC',
-			'title'      => 'ASC',
-		),
 		'no_found_rows'          => true,
 		'update_post_meta_cache' => true,
 		'update_post_term_cache' => true,
 	);
+
+	if ('order' === $order_by) {
+		$query_args['meta_key'] = 'order';
+		$query_args['orderby']  = array(
+			'meta_value_num' => $order,
+			'title'          => 'ASC',
+		);
+	} else {
+		$query_args['orderby'] = array(
+			$order_by => $order,
+		);
+	}
 
 	if (!empty($filters['name'])) {
 		$query_args['unl_name_search'] = $filters['name'];

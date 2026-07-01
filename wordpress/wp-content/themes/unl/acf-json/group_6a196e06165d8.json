@@ -3,6 +3,29 @@
     "title": "Research Groups",
     "fields": [
         {
+            "key": "field_6a452864503c4",
+            "label": "Order",
+            "name": "order",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "min": "",
+            "max": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "step": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6a329bfaab41f",
             "label": "Joining Soon",
             "name": "joining_soon",
@@ -605,5 +628,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1782849003
+    "modified": 1782917242
 }
