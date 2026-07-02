@@ -4,6 +4,7 @@
  * Reusable posts cards list with pagination.
  *
  * Expected args:
+ * - post_type (string)
  * - categories (array<int|string>) Category IDs or slugs.
  * - posts_per_page (int)
  * - paged (int)
@@ -17,6 +18,7 @@
 $component_args = isset($args) && is_array($args) ? $args : array();
 
 $defaults = array(
+    'post_type' => 'post',
     'categories' => array(),
     'posts_per_page' => 9,
     'paged' => max(1, get_query_var('paged'), get_query_var('page')),
@@ -26,10 +28,11 @@ $defaults = array(
 );
 
 $component_args = wp_parse_args($component_args, $defaults);
+$post_type = sanitize_key($component_args['post_type']);
 $categories = (array) $component_args['categories'];
 
 $query_args = array(
-    'post_type' => 'post',
+    'post_type' => $post_type ? $post_type : 'post',
     'post_status' => 'publish',
     'posts_per_page' => (int) $component_args['posts_per_page'],
     'paged' => max(1, (int) $component_args['paged']),

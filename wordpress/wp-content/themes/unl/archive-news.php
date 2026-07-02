@@ -8,13 +8,6 @@
 
 get_header();
 
-$news_category = get_category_by_slug('news');
-$news_categories = array('news');
-
-if ($news_category && !is_wp_error($news_category)) {
-    $news_categories = array((int) $news_category->term_id);
-}
-
 $current_page = max(1, get_query_var('paged'), get_query_var('page'));
 ?>
 
@@ -39,7 +32,7 @@ $current_page = max(1, get_query_var('paged'), get_query_var('page'));
                 'template-parts/components/posts-cards-list',
                 '',
                 array(
-                    'categories' => $news_categories,
+                    'post_type' => 'news',
                     'posts_per_page' => 9,
                     'paged' => $current_page,
                     'section_title' => get_the_title(),
