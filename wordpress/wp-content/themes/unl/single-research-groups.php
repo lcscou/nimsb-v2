@@ -90,7 +90,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                         <?php echo $lab_about_text; ?>
                         <div class="d-flex gap-3">
                             <?php if ($orcid):; ?>
-                                <a href="<?php echo esc_url($orcid); ?>"
+                                <a target="_blank" href="<?php echo esc_url($orcid); ?>"
                                     class="btn n__btn-pink"><?php _e("Full list of publications", "unl"); ?></a>
                             <?php endif; ?>
                             <?php if (!$hide_know_better_our_research_button) : ?>
