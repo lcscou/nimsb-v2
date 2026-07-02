@@ -1029,7 +1029,11 @@
                             "post_type": [
                                 "call_to_action",
                                 "page",
-                                "post"
+                                "post",
+                                "news",
+                                "project",
+                                "clipping",
+                                "research-groups"
                             ],
                             "post_status": [
                                 "publish"
@@ -1042,6 +1046,7 @@
                             "return_format": "id",
                             "min": "",
                             "max": "",
+                            "allow_in_bindings": 1,
                             "elements": "",
                             "bidirectional": 0,
                             "bidirectional_target": []
@@ -4510,5 +4515,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1782250053
+    "modified": 1783000249
 }
