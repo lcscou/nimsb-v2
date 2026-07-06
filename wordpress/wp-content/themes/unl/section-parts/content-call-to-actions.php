@@ -146,14 +146,14 @@ if ($background) {
 
                     <?php else : ?>
                         <div class="call-col col-12 col-sm-6 col-xl-<?php echo $size_col ?> mb-0 mb-md-3">
-                            <a class="call__card--link d-block text-decoration-none" href="<?php echo esc_url($link_url); ?>" style="height: 100%;" target="<?php echo esc_attr($link_target); ?>">
+                            <a class=" call__card--link d-block text-decoration-none" href="<?php echo esc_url($link_url); ?>" style="height: 100%;" target="<?php echo esc_attr($link_target); ?>">
                                 <?php if ($background_image) : ?>
                                     <div class="call-before-bg-img">
                                         <div class="inner-container call-bg-image position-relative d-block">
                                             <img class="img-bg-col" src="<?php echo $background_image[0]; ?>" alt="<?php echo $titulo; ?>">
                                         </div>
                                     </div>
-                                    <div class="content py-3 px-2">
+                                    <div class="content py-3 px-2 <?php echo $background == 'bg-malha-white' ? 'bg-blue' : '' ;?> ">
 
                                         <?php if ($titulo) : ?>
                                             <h3 class="call__card--title fs-6 unl-card-heading"><?php echo $titulo; ?></h3>
