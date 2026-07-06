@@ -53,7 +53,7 @@ if ($background) {
     }
 }
 ?>
-<section class="<?php echo ($link || $template != 'images') ? 'call__section' : ''; ?> container-fluid <?php echo $bg_color; ?> py-5"<?php echo $section_style; ?>>
+<section class="<?php echo ($link || $template != 'images') ? 'call__section' : ''; ?> container-fluid <?php echo $bg_color; ?> py-5" <?php echo $section_style; ?>>
     <div class="container container-call call-container <?php echo $template; ?>">
 
 
@@ -62,7 +62,7 @@ if ($background) {
             <div class="row">
                 <div class="col-12">
                     <div class="section-title mb-3">
-                        <h2 class="text-uppercase title-g px-5 py-3 text-white unl-heading unl-heading-call-to-action <?php echo $bg_color === 'white' ? '' : 'call__title text-blue mx-auto'; ?> <?php echo $centered_text ? 'd-block text-center' : ''; ?>" style="background-color: var(--blue); border-radius: 60px;"><?php echo $sectionTitle; ?></h2>
+                        <h2 class="text-uppercase title-g  text-white unl-heading unl-heading-call-to-action <?php echo $bg_color === 'white' ? '' : 'call__title text-blue mx-auto'; ?> <?php echo $centered_text ? 'd-block text-center' : ''; ?>"><?php echo $sectionTitle; ?></h2>
                     </div>
                 </div>
             </div>
@@ -153,10 +153,10 @@ if ($background) {
                                             <img class="img-bg-col" src="<?php echo $background_image[0]; ?>" alt="<?php echo $titulo; ?>">
                                         </div>
                                     </div>
-                                    <div class="content py-3 px-2 <?php echo $background == 'bg-malha-white' ? 'bg-blue' : '' ;?> ">
+                                    <div class="content py-3 px-2 <?php echo $background == 'bg-malha-white' ? 'bg-blue' : ''; ?> ">
 
                                         <?php if ($titulo) : ?>
-                                            <h3 class="call__card--title fs-6 unl-card-heading"><?php echo $titulo; ?></h3>
+                                            <h3 class="call__card--title fs-6 unl-card-heading h-fit "><?php echo $titulo; ?></h3>
                                         <?php endif; ?>
                                     </div>
                                 <?php else :  ?>

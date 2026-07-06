@@ -100,6 +100,7 @@ if ($section_background) {
                         <!--Type Text-->
                         <?php if ($title) : ?>
                             <div class="row row-title w-100">
+                             
                                 <div class="section-title mb-5 col-12">
                                     <!-- <h2 class="title-g-medium me-0 me-md-5" style="font-weight: 900; line-height: 1.2;"><?php echo $title; ?></h2> -->
                                     <h2 class="title-g-medium me-0 me-md-5 mb-0" style="font-weight: 900; line-height: 1.2;"><?php echo $title; ?></h2>
