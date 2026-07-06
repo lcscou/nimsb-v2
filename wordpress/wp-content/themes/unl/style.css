@@ -5346,7 +5346,7 @@ body:has(.research-groups) {
 }
 .phases__main-title,
 .programs__main-title {
-  color: var(--white);
+  color: var(--primary-blue);
   font-family: "video", sans-serif;
   margin-bottom: 1rem;
   span {
@@ -5368,26 +5368,29 @@ body:has(.research-groups) {
   flex-direction: column;
 }
 .phase {
-  border: 1px solid var(--light-green);
+  border: 1px solid var(--primary-blue);
   border-radius: 25px;
   flex-direction: column;
   padding: 1.2rem 2.5rem;
 }
 .phase__icon {
   width: 100%;
+  background-color: var(--primary-blue);
+  border-radius: 100px;
 }
+
 .phase__title {
-  color: var(--white);
+  color: var(--primary-blue);
   text-transform: uppercase;
   font-size: 1.5rem;
 }
 .phase__subtitle {
-  color: var(--light-green);
+  color: var(--primary-blue);
   font-size: 1.5rem;
   margin-bottom: 1.5em;
 }
 .phase__text {
-  color: var(--white);
+  color: var(--primary-blue);
   ul,
   ol {
     list-style: none;
@@ -5415,7 +5418,7 @@ body:has(.research-groups) {
   order: 1;
 }
 .programs {
-  background-image: url(/wp-content/themes/unl/assets/bg-towards-innovation.svg);
+  /* background-image: url(/wp-content/themes/unl/assets/bg-towards-innovation.svg); */
   background-repeat: no-repeat;
   background-size: cover;
   background-position-x: center;
@@ -5426,14 +5429,15 @@ body:has(.research-groups) {
   margin-bottom: 4rem;
 }
 .programs__main-title {
-  color: var(--white);
+  color: var(--primary-blue);
   font-size: 1.5rem;
   span {
-    color: var(--light-green);
+    color: var(--primary-blue);
   }
 }
 .programs__text {
-  color: var(--white);
+  color: var(--primary-blue);
+
   font-size: 1rem;
 }
 .schematics {
@@ -7149,9 +7153,7 @@ li.menu-item a.n__menu-link .cursor-pointer {
   animation-duration: 0.6s;
 }
 
-
-.unl-heading-call-to-action-bg-dark{
-
+.unl-heading-call-to-action-bg-dark {
   color: var(--primary-teal) !important;
   letter-spacing: 0.3em;
   border-radius: 50px;
@@ -7163,5 +7165,4 @@ li.menu-item a.n__menu-link .cursor-pointer {
   text-align: center !important;
   border: 1px solid var(--primary-teal);
   margin-bottom: 4rem !important;
-   
 }

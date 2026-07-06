@@ -21,7 +21,7 @@ $innovation_program = get_sub_field("innovation_program");
 
 
 <?php if ($cards) : ?>
-<section id="venture-as-taget-phases" class="innovation-page__phases container-fluid">
+<section id="venture-as-taget-phases" class="innovation-page__phases container-fluid bg-white">
         <div class="row">
             <div class="container">
                 <div class="innovation-page__phases--wrapper container">
