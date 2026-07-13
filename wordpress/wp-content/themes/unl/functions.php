@@ -1,5 +1,4 @@
 <?php
-
 /**
  * UNL functions and definitions
  *
@@ -9,7 +8,7 @@
  */
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.1.9');
+	define('_S_VERSION', '1.2.0');
 }
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -160,15 +159,15 @@ function unl_scripts()
 	wp_enqueue_style('single-know-better-our-research', $theme_uri . '/css/single-know-better-our-research.css', array(), _S_VERSION);
 	if (is_front_page()) {
 		wp_enqueue_style('unl-content-hero', $theme_uri . '/css/content-hero.css', array('unl-style'), _S_VERSION);
-		}
-		wp_enqueue_script('unl-navigation', $theme_uri . '/js/navigation.js', array(), _S_VERSION, true);
-		wp_enqueue_script('flickity', $theme_uri . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true);
-		wp_enqueue_script('flickity-fade', $theme_uri . '/js/flickity-fade.js', array('flickity'), _S_VERSION, true);
-		wp_enqueue_script('equalheight', $theme_uri . '/js/jquery.equalheight.min.js', array('jquery'), _S_VERSION, true);
-		wp_enqueue_script('inview', $theme_uri . '/js/jquery.inview.min.js', array('jquery'), _S_VERSION, true);
-		wp_enqueue_script('unl-popper', 'https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js', array(), '2.10.2', true);
-		wp_script_add_data('unl-popper', 'integrity', 'sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB');
-		wp_script_add_data('unl-popper', 'crossorigin', 'anonymous');
+	}
+	wp_enqueue_script('unl-navigation', $theme_uri . '/js/navigation.js', array(), _S_VERSION, true);
+	wp_enqueue_script('flickity', $theme_uri . '/js/flickity.pkgd.min.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('flickity-fade', $theme_uri . '/js/flickity-fade.js', array('flickity'), _S_VERSION, true);
+	wp_enqueue_script('equalheight', $theme_uri . '/js/jquery.equalheight.min.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('inview', $theme_uri . '/js/jquery.inview.min.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('unl-popper', 'https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js', array(), '2.10.2', true);
+	wp_script_add_data('unl-popper', 'integrity', 'sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB');
+	wp_script_add_data('unl-popper', 'crossorigin', 'anonymous');
 	wp_enqueue_script('unl-bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js', array('unl-popper'), '5.1.3', true);
 	wp_script_add_data('unl-bootstrap', 'integrity', 'sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13');
 	wp_script_add_data('unl-bootstrap', 'crossorigin', 'anonymous');
@@ -367,7 +366,6 @@ add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mime
 	];
 }, 10, 4);
 add_filter('get_the_archive_title_prefix', '__return_empty_string');
-
 $labels = array(
 	'name' => _x('Categoria', 'taxonomy general name'),
 	'singular_name' => _x('Categoria', 'taxonomy singular name'),
@@ -594,7 +592,6 @@ function custom_wp_breadcrumbs()
 	}
 	echo '</ul>';
 }
-
 /**
  * Show development-only page links helper.
  */
@@ -667,7 +664,6 @@ function unl_render_dev_pages_popup()
 			position: fixed;
 			z-index: 99999;
 		}
-
 		.unl-dev-pages__button {
 			align-items: center;
 			background: #101820;
@@ -684,18 +680,15 @@ function unl_render_dev_pages_popup()
 			min-height: 44px;
 			padding: 0 16px;
 		}
-
 		.unl-dev-pages__button:hover,
 		.unl-dev-pages__button:focus-visible {
 			background: #0039b4;
 			outline: none;
 		}
-
 		.unl-dev-pages__button-icon {
 			font-size: 16px;
 			line-height: 1;
 		}
-
 		.unl-dev-pages__popup {
 			background: #fff;
 			border: 1px solid rgba(0, 0, 0, .12);
@@ -709,7 +702,6 @@ function unl_render_dev_pages_popup()
 			position: absolute;
 			width: min(360px, calc(100vw - 36px));
 		}
-
 		.unl-dev-pages__header {
 			align-items: center;
 			border-bottom: 1px solid rgba(0, 0, 0, .1);
@@ -719,7 +711,6 @@ function unl_render_dev_pages_popup()
 			line-height: 1.2;
 			padding: 12px 14px;
 		}
-
 		.unl-dev-pages__close {
 			align-items: center;
 			background: transparent;
@@ -734,18 +725,15 @@ function unl_render_dev_pages_popup()
 			padding: 0;
 			width: 32px;
 		}
-
 		.unl-dev-pages__close:hover,
 		.unl-dev-pages__close:focus-visible {
 			color: #0039b4;
 			outline: none;
 		}
-
 		.unl-dev-pages__search {
 			border-bottom: 1px solid rgba(0, 0, 0, .08);
 			padding: 10px 12px;
 		}
-
 		.unl-dev-pages__search-input {
 			background: #f7f9fc;
 			border: 1px solid rgba(0, 0, 0, .18);
@@ -758,14 +746,12 @@ function unl_render_dev_pages_popup()
 			padding: 8px 10px;
 			width: 100%;
 		}
-
 		.unl-dev-pages__search-input:focus {
 			background: #fff;
 			border-color: #0039b4;
 			box-shadow: 0 0 0 3px rgba(0, 57, 180, .14);
 			outline: none;
 		}
-
 		.unl-dev-pages__list {
 			list-style: none;
 			margin: 0;
@@ -773,11 +759,9 @@ function unl_render_dev_pages_popup()
 			overflow: auto;
 			padding: 6px;
 		}
-
 		.unl-dev-pages__list li {
 			margin: 0;
 		}
-
 		.unl-dev-pages__list a {
 			border-radius: 6px;
 			color: #101820;
@@ -787,14 +771,12 @@ function unl_render_dev_pages_popup()
 			padding: 9px 10px;
 			text-decoration: none;
 		}
-
 		.unl-dev-pages__list a:hover,
 		.unl-dev-pages__list a:focus-visible {
 			background: #edf3ff;
 			color: #0039b4;
 			outline: none;
 		}
-
 		.unl-dev-pages__empty {
 			color: #6a7280;
 			font-size: 13px;
@@ -802,7 +784,6 @@ function unl_render_dev_pages_popup()
 			margin: 0;
 			padding: 14px;
 		}
-
 		@media (max-width: 575px) {
 			.unl-dev-pages {
 				bottom: 14px;
@@ -822,7 +803,6 @@ function unl_render_dev_pages_popup()
 			var searchInput = root.querySelector('.unl-dev-pages__search-input');
 			var pageItems = Array.prototype.slice.call(root.querySelectorAll('.unl-dev-pages__list li'));
 			var emptyMessage = root.querySelector('.unl-dev-pages__empty');
-
 			function setPopupOpen(isOpen) {
 				popup.hidden = !isOpen;
 				button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
@@ -830,11 +810,9 @@ function unl_render_dev_pages_popup()
 					searchInput.focus();
 				}
 			}
-
 			function normalizeText(text) {
 				return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 			}
-
 			function filterPages() {
 				var searchTerm = normalizeText(searchInput.value.trim());
 				var visibleCount = 0;
@@ -962,7 +940,6 @@ function rg_load_know_better_our_research_template()
 	}
 }
 add_action('template_redirect', 'rg_load_know_better_our_research_template');
-
 /**
  * Highlight custom post type archive/list menu items when viewing a single post of that type.
  *
@@ -976,38 +953,30 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 	if (!is_singular()) {
 		return $menu_items;
 	}
-
 	$post_type = get_post_type();
-
 	// Skip built-in post types (page, attachment) unless they have specific custom needs.
 	$builtin_types = array('page', 'attachment');
 	if (in_array($post_type, $builtin_types, true)) {
 		return $menu_items;
 	}
-
 	$matched_ids = array();
-
 	foreach ($menu_items as $item) {
 		$is_match = false;
-
 		// 1. Check if the menu item is a post type archive for the current post type.
 		if ($item->type === 'post_type_archive' && $item->object === $post_type) {
 			$is_match = true;
 		}
-
 		// 2. Check if the menu item is a custom link whose path matches the post type's archive URL path.
 		if (!$is_match && $item->type === 'custom') {
 			$archive_url = get_post_type_archive_link($post_type);
 			if ($archive_url) {
 				$item_path = trim(wp_parse_url($item->url, PHP_URL_PATH), '/');
 				$archive_path = trim(wp_parse_url($archive_url, PHP_URL_PATH), '/');
-
 				if ($item_path && $archive_path && $item_path === $archive_path) {
 					$is_match = true;
 				}
 			}
 		}
-
 		// 3. Fallback path checks (for pages acting as custom templates, translated slugs, etc.)
 		if (!$is_match) {
 			$item_url = isset($item->url) ? $item->url : '';
@@ -1015,7 +984,6 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 			if ($item_path) {
 				// Strip 2-letter language prefix (e.g. 'en/research' -> 'research') to support multilanguage structures
 				$clean_item_path = preg_replace('/^[a-z]{2}\//i', '', $item_path);
-
 				// Custom post type specific listing URL path matching
 				if ($post_type === 'research-groups') {
 					if ($clean_item_path === 'research' || $clean_item_path === 'research-groups') {
@@ -1044,7 +1012,6 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 				}
 			}
 		}
-
 		if ($is_match) {
 			$item->current = true;
 			if (!in_array('current-menu-item', $item->classes, true)) {
@@ -1056,7 +1023,6 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 			$matched_ids[] = $item->ID;
 		}
 	}
-
 	// Propagate active parent classes up the menu hierarchy
 	if (!empty($matched_ids)) {
 		// Map item ID to its parent ID
@@ -1066,7 +1032,6 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 				$parents[$item->ID] = (int) $item->menu_item_parent;
 			}
 		}
-
 		// Traverse ancestors for each matched item
 		$ancestor_ids = array();
 		foreach ($matched_ids as $matched_id) {
@@ -1082,7 +1047,6 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 				$curr_id = $parent_id;
 			}
 		}
-
 		// Apply ancestor/parent classes to the menu items
 		foreach ($menu_items as $item) {
 			if (isset($ancestor_ids[$item->ID])) {
@@ -1093,7 +1057,6 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 				if (!in_array('current_page_ancestor', $item->classes, true)) {
 					$item->classes[] = 'current_page_ancestor';
 				}
-
 				if (isset($ancestor_ids[$item->ID]['parent'])) {
 					$item->current_item_parent = true;
 					if (!in_array('current-menu-parent', $item->classes, true)) {
@@ -1106,21 +1069,17 @@ function unl_highlight_cpt_menu_items($menu_items, $args)
 			}
 		}
 	}
-
 	return $menu_items;
 }
 add_filter('wp_nav_menu_objects', 'unl_highlight_cpt_menu_items', 10, 2);
-
 /**
  * Adiciona o script dotLottie no footer
  */
 function unl_enqueue_dotlottie_script()
 {
-	?>
+?>
 	<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 	<!-- <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script> -->
-
-	<?php
+<?php
 }
 add_action('wp_footer', 'unl_enqueue_dotlottie_script');
-

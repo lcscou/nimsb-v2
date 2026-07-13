@@ -8,13 +8,13 @@ $link_get_involved = get_sub_field('link_get_involved');
 ?>
 
 <section class="bg-blue bg-malha py-5">
-    <div class="container-fluid px-5 ">
-        <div class="row p-5 gx-5 ">
-            <div class="col-12 text-light text-center d-flex flex-column justify-content-center align-items-center mb-5">
+    <div class="container-fluid  ">
+        <div class="row  gx-5 ">
+            <div style="max-width: 1200px; margin: 0 auto;" class="col-12  text-light text-center d-flex flex-column justify-content-center align-items-center mb-5">
                 <?php echo $content; ?>
             </div>
-            <div class="col-12">
-                <div class="d-flex justify-content-center align-items-center gap-3">
+            <div class="col-12 ">
+                <div class="d-flex flex-column flex-sm-row  justify-content-center align-items-center gap-3">
                     <a href="<?php echo $link_our_work['url']; ?>"
                         style="height:fit-content; color: white; text-decoration: none; width: 200px;     z-index: 9;"
                         class="lottie-hover-trigger d-flex flex-column justify-content-center align-items-center">
