@@ -935,7 +935,8 @@
                                 "white": "White",
                                 "blue": "Blue",
                                 "bg-malha-white": "Malha branca",
-                                "bg-malha-blue": "Malha azul"
+                                "bg-malha-blue": "Malha azul",
+                                "media": "Media"
                             },
                             "default_value": false,
                             "return_format": "value",
@@ -947,6 +948,40 @@
                             "placeholder": "",
                             "create_options": 0,
                             "save_options": 0
+                        },
+                        {
+                            "key": "field_6a32ae4139ac5",
+                            "label": "Section Background Image",
+                            "name": "section_background_image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_66e30183432be",
+                                        "operator": "==",
+                                        "value": "media"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium"
                         },
                         {
                             "key": "field_66e300de432bd",
@@ -994,7 +1029,11 @@
                             "post_type": [
                                 "call_to_action",
                                 "page",
-                                "post"
+                                "post",
+                                "news",
+                                "project",
+                                "clipping",
+                                "research-groups"
                             ],
                             "post_status": [
                                 "publish"
@@ -1007,6 +1046,7 @@
                             "return_format": "id",
                             "min": "",
                             "max": "",
+                            "allow_in_bindings": 1,
                             "elements": "",
                             "bidirectional": 0,
                             "bidirectional_target": []
@@ -1062,7 +1102,8 @@
                                 "bg-gradient-green": "Gradient Blue",
                                 "bg-blue": "Blue",
                                 "bg-malha-white": "Malha branca",
-                                "bg-malha-blue": "Malha azul"
+                                "bg-malha-blue": "Malha azul",
+                                "media": "Media"
                             },
                             "default_value": false,
                             "return_format": "value",
@@ -1477,10 +1518,7 @@
                                     },
                                     "post_type": [
                                         "post",
-                                        "page",
-                                        "teams",
-                                        "news",
-                                        "clipping"
+                                        "page"
                                     ],
                                     "post_status": [
                                         "publish"
@@ -1494,7 +1532,6 @@
                                     "return_format": "id",
                                     "min": "",
                                     "max": "",
-                                    "allow_in_bindings": 1,
                                     "elements": "",
                                     "bidirectional": 0,
                                     "bidirectional_target": [],
@@ -4353,6 +4390,105 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_6a3af9854e301": {
+                    "key": "layout_6a3af9854e301",
+                    "name": "what_we_do",
+                    "label": "What we Do",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_6a3af9944e303",
+                            "label": "Content",
+                            "name": "content",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0
+                        },
+                        {
+                            "key": "field_6a3af9ae4e304",
+                            "label": "Our Work",
+                            "name": "link_our_work",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6a3af9d84e305",
+                            "label": "Education and Training",
+                            "name": "link_education_and_training",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6a3afa104e306",
+                            "label": "Innovation",
+                            "name": "link_innovation",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6a3afa274e307",
+                            "label": "Get Involved",
+                            "name": "link_get_involved",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": "",
@@ -4379,5 +4515,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1783948014
+    "modified": 1783000249
 }
