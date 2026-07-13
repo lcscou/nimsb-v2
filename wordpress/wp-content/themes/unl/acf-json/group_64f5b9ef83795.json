@@ -1521,36 +1521,6 @@
                                     "ui_on_text": "",
                                     "ui_off_text": "",
                                     "parent_repeater": "field_654df3ec7f3d9"
-                                },
-                                {
-                                    "key": "field_6a54e6513decd",
-                                    "label": "Card Style",
-                                    "name": "card_style",
-                                    "aria-label": "",
-                                    "type": "select",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "conditional_logic": 0,
-                                    "wrapper": {
-                                        "width": "",
-                                        "class": "",
-                                        "id": ""
-                                    },
-                                    "choices": {
-                                        "old": "old",
-                                        "square": "square"
-                                    },
-                                    "default_value": false,
-                                    "return_format": "value",
-                                    "multiple": 0,
-                                    "allow_null": 0,
-                                    "allow_in_bindings": 0,
-                                    "ui": 0,
-                                    "ajax": 0,
-                                    "placeholder": "",
-                                    "create_options": 0,
-                                    "save_options": 0,
-                                    "parent_repeater": "field_654df3ec7f3d9"
                                 }
                             ]
                         }
@@ -4409,5 +4379,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1783948954
+    "modified": 1783948014
 }

@@ -3571,9 +3571,7 @@ body:has(.vision-page-effects) {
 .site-main:has(.leadership) {
   color: var(--blue);
   position: relative;
-  padding-bottom: 5rem;
-  /* overflow-x: hidden; */
-
+  overflow-x: hidden;
   &:before {
     content: "";
     position: absolute;
