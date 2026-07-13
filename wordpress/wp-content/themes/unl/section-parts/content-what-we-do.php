@@ -8,7 +8,7 @@ $link_get_involved = get_sub_field('link_get_involved');
 ?>
 
 <section class="bg-blue bg-malha py-5">
-    <div class="container-fluid  ">
+    <div class="container-fluid px-5  ">
         <div class="row  gx-5 ">
             <div style="max-width: 1200px; margin: 0 auto;" class="col-12  text-light text-center d-flex flex-column justify-content-center align-items-center mb-5">
                 <?php echo $content; ?>
