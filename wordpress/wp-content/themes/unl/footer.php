@@ -98,7 +98,7 @@ $social_bluesky = $footer_info['bluesky'] ?? '';
             <p>Views and opinions expressed are, however, those of the author(s) only and do not necessarily reflect those of the European Union or European Research Executive Agency (REA). Neither the European Union nor the granting authority can be held responsible for them.</p>
             <span class="d-flex justify-content-start mb-3 mb-sm-0 text-uppercase ">
 
-                <p class="" style="font-size: .9rem;"> © NOVA ISB <?php echo date('Y'); ?> - All rights reserved • Developed by <a style="border-bottom: 1px solid #ffffff50; text-decoration: none;" href="https://yomoc.com" target="_blank">YOMOC <i style="vertical-align: super; font-size: .55em;" class="bi bi-box-arrow-up-right"></i></a></p>
+                <p class="" style="font-size: .9rem;"> © NOVA IMSB <?php echo date('Y'); ?> - All rights reserved • Developed by <a style="border-bottom: 1px solid #ffffff50; text-decoration: none;" href="https://yomoc.com" target="_blank">YOMOC <i style="vertical-align: super; font-size: .55em;" class="bi bi-box-arrow-up-right"></i></a></p>
 
             </span>
 
