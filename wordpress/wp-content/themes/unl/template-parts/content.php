@@ -22,12 +22,13 @@
         <div class="container">
             <div class="row">
                 <div class="col-12 col-md-10 mx-auto">
-                    <figcaption class="wp-caption-text"><?php if (get_the_title(get_post_thumbnail_id())) {
-                                                            echo get_the_title(get_post_thumbnail_id());
-                                                        }
-                                                        if (get_the_post_thumbnail_caption()) {
-                                                            echo ' - ' .  get_the_post_thumbnail_caption();
-                                                        } ?></figcaption>
+                    <figcaption class="wp-caption-text">
+                        <?php if (get_the_title(get_post_thumbnail_id())) {
+                            echo get_the_title(get_post_thumbnail_id());
+                        }
+                        if (get_the_post_thumbnail_caption()) {
+                            echo ' - ' .  get_the_post_thumbnail_caption();
+                        } ?></figcaption>
                 </div>
             </div>
         </div>
@@ -100,7 +101,8 @@
             <div class="col-12 col-md-10 mx-auto">
                 <div class="back-to-blog">
                     <?php $categories = get_the_category(); ?>
-                    <a href="<?php echo $categories[0]->name == 'NIMSBinars' ? '/impact-on-society/nimsbinars/' : esc_url('/media-centre/news/'); ?>" class="btn btn-primary">
+                    <a href="<?php echo $categories[0]->name == 'NIMSBinars' ? '/impact-on-society/nimsbinars/' : esc_url('/media-centre/news/'); ?>"
+                        class="btn btn-primary">
                         <?php echo unl_get_chevron_right_icon(array('width' => '26', 'height' => '26', 'style' => 'transform: rotate(180deg);')); ?>
                         <?php
                         if ($categories[0]->name == 'NIMSBinars') { ?>
@@ -146,7 +148,8 @@ $related_posts = new WP_Query($args);
             <div class="row title-related">
                 <div class="col-12 mb-5">
                     <div class="content py-3 px-2 border" style="border-radius: 30px;">
-                        <h3 class="call__card--title fs-4 text-uppercase mb-0 p-0 fw-lighter unl-card-heading"><?php echo __('News and events you might also be interested in', 'unl'); ?></h3>
+                        <h3 class="call__card--title fs-4 text-uppercase mb-0 p-0 fw-lighter unl-card-heading">
+                            <?php echo __('News and events you might also be interested in', 'unl'); ?></h3>
                     </div>
                 </div>
             </div>
@@ -157,7 +160,9 @@ $related_posts = new WP_Query($args);
 
                     <div class="col-12 col-md-4 col-xl-3">
                         <div class="inner-content my-3 p-2">
-                            <div class="post-thumb mb-3" style="border-radius: 30px; overflow: hidden;"><a href="<?php echo get_the_permalink(); ?>"><?php echo get_the_post_thumbnail(get_the_id(), 'artigos_lista'); ?></a></div>
+                            <div class="post-thumb mb-3" style="border-radius: 30px; overflow: hidden;"><a
+                                    href="<?php echo get_the_permalink(); ?>"><?php echo get_the_post_thumbnail(get_the_id(), 'artigos_lista'); ?></a>
+                            </div>
                             <div class="content py-3 px-2 border" style="border-radius: 30px; padding: 0 !important;">
                                 <h3 class="call__card--title fs-6 unl-card-heading"><?php echo get_the_title(); ?></h3>
                             </div>

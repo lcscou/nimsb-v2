@@ -61,6 +61,8 @@ $private_associates_members = $private_associates['members'] ?? array();
         <?php the_content(); ?>
     </div>
 
+
+
     <?php if (!empty($board_title) || !empty($board_text) || !empty($board_members)) : ?>
         <section class="container-fluid p-0 relative z-1">
             <div class="container-col container">
