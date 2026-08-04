@@ -37,7 +37,7 @@ if ($bg_hf) {
 	?>
 		<div class="unl-preloader" role="status" aria-live="polite" aria-label="<?php esc_attr_e('Loading page', 'unl'); ?>">
 			<div class="unl-preloader__animation">
-				<lottie-player speed="1.5" src="<?php echo esc_url(get_template_directory_uri() . '/assets/icon-motions/motion-our-work-v2.json'); ?>" background="transparent" loop autoplay></lottie-player>
+				<lottie-player speed="1.5" src="<?php echo esc_url(get_template_directory_uri() . '/assets/icon-motions/preloader.json'); ?>" background="transparent" loop autoplay></lottie-player>
 			</div>
 		</div>
 	<?php endif; ?>
