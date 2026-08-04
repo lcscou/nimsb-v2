@@ -179,7 +179,7 @@
                 },
                 {
                     "key": "field_6a54f35551973",
-                    "label": "Members",
+                    "label": "Members (People)",
                     "name": "members",
                     "aria-label": "",
                     "type": "relationship",
@@ -201,7 +201,39 @@
                     "filters": [
                         "search"
                     ],
-                    "return_format": "",
+                    "return_format": "object",
+                    "min": "",
+                    "max": "",
+                    "allow_in_bindings": 0,
+                    "elements": "",
+                    "bidirectional": 0,
+                    "bidirectional_target": []
+                },
+                {
+                    "key": "field_6a71e47d579d0",
+                    "label": "Associate Partner",
+                    "name": "associate_partner",
+                    "aria-label": "",
+                    "type": "relationship",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "associate-partner"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "filters": [
+                        "search"
+                    ],
+                    "return_format": "object",
                     "min": "",
                     "max": "",
                     "allow_in_bindings": 0,
@@ -475,5 +507,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1785845915
+    "modified": 1785849663
 }
