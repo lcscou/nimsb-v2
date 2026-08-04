@@ -61,11 +61,11 @@
                     "delay": 0
                 },
                 {
-                    "key": "field_6a54f1bc19ca7",
-                    "label": "Members",
-                    "name": "members",
+                    "key": "field_6a71d7720ff25",
+                    "label": "Row",
+                    "name": "members_row",
                     "aria-label": "",
-                    "type": "relationship",
+                    "type": "repeater",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -74,23 +74,48 @@
                         "class": "",
                         "id": ""
                     },
-                    "post_type": [
-                        "teams"
-                    ],
-                    "post_status": [
-                        "publish"
-                    ],
-                    "taxonomy": "",
-                    "filters": [
-                        "search"
-                    ],
-                    "return_format": "",
-                    "min": "",
-                    "max": "",
-                    "allow_in_bindings": 0,
-                    "elements": "",
-                    "bidirectional": 0,
-                    "bidirectional_target": []
+                    "layout": "table",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Add Row",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_6a54f1bc19ca7",
+                            "label": "Members",
+                            "name": "members",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "teams"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search"
+                            ],
+                            "return_format": "object",
+                            "min": "",
+                            "max": "",
+                            "allow_in_bindings": 0,
+                            "elements": "",
+                            "bidirectional": 0,
+                            "bidirectional_target": [],
+                            "parent_repeater": "field_6a71d7720ff25"
+                        }
+                    ]
                 }
             ]
         },
@@ -450,5 +475,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1783952393
+    "modified": 1785845915
 }

@@ -7185,3 +7185,14 @@ main {
   background-size: cover;
   /* background-position: -50% auto; */
 }
+
+
+.bg-mesh{
+  background-image: url("/wp-content/themes/unl/assets/bg-mesh.svg") !important;
+  background-size: 124% !important;
+
+  /* background-size: 200%; */
+  /* background-color: red; */
+
+}
+

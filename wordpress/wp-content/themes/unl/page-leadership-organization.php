@@ -3,7 +3,7 @@
 $board_of_directors = get_field('board_of_directors');
 $board_title = $board_of_directors['title'] ?? '';
 $board_text = $board_of_directors['text'] ?? '';
-$board_members = $board_of_directors['members'] ?? array();
+$board_member_rows = $board_of_directors['members_row'] ?? array();
 
 $coordination_committee = get_field('nimsb-nova_coordination_committee');
 $coordination_title = $coordination_committee['title'] ?? '';
@@ -51,10 +51,16 @@ $private_associates_members = $private_associates['members'] ?? array();
                 aspect-ratio: 1 / 1;
             }
         }
+
+        .inner-article-col{
+            border-radius: 2rem !important;
+        }
     }
+    
+
 </style>
 <main class="site-main py-5  ">
-    <div style="color: var(--blue); z-index: 9999; position: relative;" class="container mb-5 position-relative z-2">
+    <div style="color: var(--blue); z-index: 99999999; position: relative;" class="container mb-5 position-relative z-2">
         <div>
             <h2 class="n__title mb-4"><?php the_title(); ?></h2>
         </div>
@@ -63,12 +69,12 @@ $private_associates_members = $private_associates['members'] ?? array();
 
 
 
-    <?php if (!empty($board_title) || !empty($board_text) || !empty($board_members)) : ?>
+    <?php if (!empty($board_title) || !empty($board_text) || !empty($board_member_rows)) : ?>
         <section class="container-fluid p-0 relative z-1">
             <div class="container-col container">
                 <div class="leadership">
                     <div class="leadership-directors">
-                        <div class="col-12 lastest-box p-4 p-md-5">
+                        <div class="col-12 lastest-box p-4 p-md-5<?php echo empty($board_text) ? ' d-none' : ''; ?>">
                             <div class="content">
                                 <?php if (!empty($board_title)) : ?>
                                     <h2><?php echo esc_html($board_title); ?></h2>
@@ -79,14 +85,22 @@ $private_associates_members = $private_associates['members'] ?? array();
                             </div>
                         </div>
 
-                        <div class="col-12 p-4 p-md-5">
+                        <div class="col-12 p-4 p-md-5 bg-mesh">
                             <?php if (!empty($board_title)) : ?>
                                 <h3 class="mb-4"><?php echo esc_html($board_title); ?></h3>
                             <?php endif; ?>
 
-                            <?php if (!empty($board_members)) : ?>
-                                <div class="relationship-articles row">
-                                    <?php foreach ($board_members as $member_index => $member) : ?>
+                            <?php if (!empty($board_member_rows)) : ?>
+                                <?php foreach ($board_member_rows as $row_index => $member_row) : ?>
+                                    <?php
+                                    $row_members = $member_row['members'] ?? array();
+
+                                    if (empty($row_members)) {
+                                        continue;
+                                    }
+                                    ?>
+                                    <div class="relationship-articles row">
+                                        <?php foreach ($row_members as $member_index => $member) : ?>
                                         <?php
                                         $member_id = is_object($member) ? $member->ID : (int) $member;
 
@@ -106,20 +120,20 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             ? get_template_directory_uri() . '/assets/avatar-female.png'
                                             : get_template_directory_uri() . '/assets/avatar-male.png';
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
-                                        $profile_key = 'profile-board-' . get_the_ID() . '-' . $member_index;
+                                        $profile_key = 'profile-board-' . get_the_ID() . '-' . $row_index . '-' . $member_index;
                                         ?>
                                         <div class="js-open-popup js-profile col-6 col-md-4 mb-3" data-popup="<?php echo esc_attr($profile_key); ?>" tabindex="0">
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
-                                                    <div class="team-member__small-bio team-member__role p-3 d-flex justify-content-between">
-                                                        <div style="font-family: 'video', serif;">
+                                                    <div class="team-member__small-bio team-member__role p-2 d-flex justify-content-between">
+                                                        <div class="mb-3" style="font-family: 'video', serif;">
                                                             <p class="mb-2"><strong><?php echo esc_html($member_name); ?></strong></p>
                                                             <?php if ($member_role) : ?>
                                                                 <p class="role mb-0 video"><?php echo esc_html($member_role); ?></p>
                                                             <?php endif; ?>
                                                         </div>
-                                                        <p class="plus text-end position-absolute mb-0 end-0 bottom-0 me-3" style="font-weight: 700; font-size: 1.8rem;">
+                                                        <p class="plus text-end position-absolute my-3 start-0 bottom-0 ms-4" style="font-weight: 700; font-size: 1.8rem;">
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none" aria-hidden="true" focusable="false">
                                                                 <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
                                                                 <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
@@ -164,8 +178,9 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                 </div>
                                             </div>
                                         </div>
-                                    <?php endforeach; ?>
-                                </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endforeach; ?>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -179,7 +194,7 @@ $private_associates_members = $private_associates['members'] ?? array();
             <div class="container-col container">
                 <div class="leadership">
                     <div class="leadership-coordination">
-                        <div class="col-12 p-4 p-md-5">
+                        <div class="col-12 p-4 p-md-5<?php echo empty($coordination_text) ? ' d-none' : ''; ?>">
                             <div class="content">
                                 <?php if (!empty($coordination_title)) : ?>
                                     <h2><?php echo esc_html($coordination_title); ?></h2>
@@ -290,7 +305,7 @@ $private_associates_members = $private_associates['members'] ?? array();
             <div class="container-col container">
                 <div class="leadership">
                     <div class="leadership-supervisory">
-                        <div class="col-12 p-4 p-md-5">
+                        <div class="col-12 p-4 p-md-5<?php echo empty($supervisory_text) ? ' d-none' : ''; ?>">
                             <div class="content">
                                 <?php if (!empty($supervisory_title)) : ?>
                                     <h2><?php echo esc_html($supervisory_title); ?></h2>
@@ -401,7 +416,7 @@ $private_associates_members = $private_associates['members'] ?? array();
             <div class="container-col container">
                 <div class="leadership">
                     <div class="leadership-directors">
-                        <div class="col-12 lastest-box p-4 p-md-5">
+                        <div class="col-12 lastest-box p-4 p-md-5<?php echo empty($private_associates_text) ? ' d-none' : ''; ?>">
                             <div class="content">
                                 <?php if (!empty($private_associates_title)) : ?>
                                     <h2><?php echo esc_html($private_associates_title); ?></h2>
