@@ -81,10 +81,10 @@ $private_associates_members = $private_associates['members'] ?? array();
         background: #f3f3f3;
         border-radius: 9999px;
         color: var(--blue);
-        font-size: .72rem;
+        font-size: 1rem;
         font-weight: 700;
         margin-bottom: 0;
-        padding: .45rem .75rem;
+        padding: 1rem .75rem;
         text-align: center;
         text-transform: uppercase;
     }
@@ -103,11 +103,16 @@ $private_associates_members = $private_associates['members'] ?? array();
             border-radius: 2rem !important;
         }
     }
+    .leadership-container .container{
+        max-width: 1100px;
+
+    }
+   
 </style>
-<main class="site-main py-5  ">
+<main class="site-main py-5 leadership-container" >
     <div style="color: var(--blue); z-index: 99999999; position: relative;" class="container mb-5 position-relative z-2">
         <div>
-            <h2 class="n__title mb-4"><?php the_title(); ?></h2>
+            <h2 class="n__title mb-4 text-uppercase"><?php the_title(); ?></h2>
         </div>
         <?php the_content(); ?>
     </div>
@@ -120,9 +125,9 @@ $private_associates_members = $private_associates['members'] ?? array();
                     <div class="leadership-directors">
                         <div class="col-12 lastest-box p-4 p-md-5<?php echo empty($board_text) ? ' d-none' : ''; ?>">
                             <div class="content">
-                                <?php if (!empty($board_title)) : ?>
-                                    <h2><?php echo esc_html($board_title); ?></h2>
-                                <?php endif; ?>
+                                <!-- <?php if (!empty($board_title)) : ?>
+                                    <h2 class="text-uppercase"><?php echo esc_html($board_title); ?></h2>
+                                <?php endif; ?> -->
                                 <?php if (!empty($board_text)) : ?>
                                     <?php echo apply_filters('the_content', $board_text); ?>
                                 <?php endif; ?>
@@ -130,7 +135,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                         </div>
                         <div class="col-12 p-4 p-md-5 bg-mesh">
                             <?php if (!empty($board_title)) : ?>
-                                <h3 class="mb-4"><?php echo esc_html($board_title); ?></h3>
+                                <h3 class="mb-4 text-uppercase pb-3"><?php echo esc_html($board_title); ?></h3>
                             <?php endif; ?>
                             <?php if (!empty($board_member_rows)) : ?>
                                 <?php foreach ($board_member_rows as $row_index => $member_row) : ?>
@@ -242,7 +247,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                         </div>
                         <div class="col-12 p-4 p-md-5">
                             <?php if (!empty($coordination_title)) : ?>
-                                <h3 class="mb-4 text-white"><?php echo esc_html($coordination_title); ?></h3>
+                                <h3 class="mb-4 text-white text-uppercase pb-3"><?php echo esc_html($coordination_title); ?></h3>
                             <?php endif; ?>
                             <?php if (!empty($coordination_members)) : ?>
                                 <div class="relationship-articles row">
@@ -368,7 +373,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                             ?>
 
                             <?php if (!empty($supervisory_title)) : ?>
-                                <h3 class="mb-4 text-white"><?php echo esc_html($supervisory_title); ?></h3>
+                                <h3 class="mb-4 text-white text-uppercase pb-3"><?php echo esc_html($supervisory_title); ?></h3>
                             <?php endif; ?>
 
                             <div class="row align-items-start">
