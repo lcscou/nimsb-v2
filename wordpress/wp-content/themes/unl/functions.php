@@ -852,6 +852,19 @@ function get_asset($file)
 {
 	return get_template_directory_uri() . '/assets/' . $file;
 }
+
+function random_pattern()
+{
+	$patterns = [
+		'pattern-1.svg',
+		'pattern-2.svg',
+		'pattern-3.svg',
+		'pattern-4.svg',
+		'pattern-5.svg',
+	];
+	return get_asset($patterns[array_rand($patterns)]);
+}
+
 add_action('wp', function () {
 	$GLOBALS['wp_loaded_template_parts'] = [];
 });

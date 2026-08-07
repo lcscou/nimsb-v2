@@ -82,6 +82,24 @@
             "append": ""
         },
         {
+            "key": "field_6a75c729920a2",
+            "label": "Linkedin",
+            "name": "linkedin",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": ""
+        },
+        {
             "key": "field_6a197b40e336a",
             "label": "Avatar",
             "name": "avatar",
@@ -164,5 +182,7 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1780054917
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1786111907
 }
