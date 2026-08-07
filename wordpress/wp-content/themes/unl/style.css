@@ -7196,3 +7196,20 @@ main {
 
 }
 
+
+
+.technology-platform-card *  {
+  color: white !important;
+  
+}
+
+.technology-platform-card:hover *  {
+  color: var(--primary-teal) !important;
+}
+
+.accordion {
+  color: var(--secondary-blue);
+}
+.accordion:hover {
+  color: white;
+}
