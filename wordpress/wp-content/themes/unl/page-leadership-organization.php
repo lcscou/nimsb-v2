@@ -130,7 +130,7 @@ $private_associates_members = $private_associates['members'] ?? array();
     }
 </style>
 <main class="site-main py-5 leadership-container">
-    <div style="color: var(--blue); z-index: 99999999; position: relative;" class="container mb-5 position-relative z-2">
+    <div style="color: var(--blue); z-index: 9999; position: relative;" class="container mb-5 position-relative z-2">
         <div>
             <h2 class="n__title mb-4 text-uppercase"><?php the_title(); ?></h2>
         </div>
