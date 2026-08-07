@@ -101,23 +101,41 @@ $private_associates_members = $private_associates['members'] ?? array();
 
         .inner-article-col {
             border-radius: 2rem !important;
+            cursor: pointer;
         }
-    }
-    .leadership-container .container{
-        max-width: 1100px;
+
+        .inner-article-col:hover {
+            color: var(--secondary-pink);
+        }
 
     }
-   
+
+    .site-main:has(.leadership) {
+        & .leadership-directors {
+            .inner-article-col {
+                border-radius: 1rem;
+                overflow: hidden;
+                color: var(--secondary-blue);
+                background-color: var(--soft-purple) !important;
+            }
+
+            .inner-article-col:hover {
+                color: white;
+            }
+        }
+    }
+
+    .leadership-container .container {
+        max-width: 1100px;
+    }
 </style>
-<main class="site-main py-5 leadership-container" >
+<main class="site-main py-5 leadership-container">
     <div style="color: var(--blue); z-index: 99999999; position: relative;" class="container mb-5 position-relative z-2">
         <div>
             <h2 class="n__title mb-4 text-uppercase"><?php the_title(); ?></h2>
         </div>
         <?php the_content(); ?>
     </div>
-
-
     <?php if (!empty($board_title) || !empty($board_text) || !empty($board_member_rows)) : ?>
         <section class="container-fluid p-0 relative z-1">
             <div class="container-col container">
@@ -158,6 +176,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             $member_email = get_field('email', $member_id);
                                             $member_orcid = get_field('orcid', $member_id);
                                             $member_cienciavitae = get_field('cienciavitae', $member_id);
+                                            $member_linkedin = get_field('linkedin', $member_id);
                                             $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
                                             $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
                                             $avatar_fallback = 'female' === $member_avatar
@@ -166,7 +185,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                             $profile_key = 'profile-board-' . get_the_ID() . '-' . $row_index . '-' . $member_index;
                                             ?>
-                                            <div class="js-open-popup js-profile col-6 col-md-4 mb-3" data-popup="<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                            <div class=" js-profile col-6 col-md-4 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
                                                 <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                     <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                     <div class="content-col-inner p-3">
@@ -187,36 +206,52 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="js-popup popup popup--profile <?php echo esc_attr($profile_key); ?>">
-                                                <div class="popup__content col-10 col-md-6 p-5">
-                                                    <span role="button" tabindex="0" class="js-close-popup close__popup ml-auto mb-2">&times;</span>
-                                                    <div class="popup__text c-white">
-                                                        <img class="popup__photo--small" src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
-                                                        <div class="bio__text bio__text--popup">
-                                                            <p class="mb-1"><strong><?php echo esc_html($member_name); ?></strong></p>
-                                                            <?php if ($member_role) : ?>
-                                                                <p><?php echo esc_html($member_role); ?></p>
-                                                            <?php endif; ?>
+                                            <div class="modal fade" id="<?php echo esc_attr($profile_key); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
+                                                <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                         </div>
-                                                        <?php if ($member_email || $member_orcid || !empty($member_cienciavitae['url'])) : ?>
-                                                            <div class="mt-3">
-                                                                <?php if (!empty($member_cienciavitae['url'])) : ?>
-                                                                    <p class="mb-1">
-                                                                        <strong><?php echo esc_html__('CiênciaVitae:', 'unl'); ?></strong>
-                                                                        <a href="<?php echo esc_url($member_cienciavitae['url']); ?>" target="<?php echo esc_attr(!empty($member_cienciavitae['target']) ? $member_cienciavitae['target'] : '_blank'); ?>" rel="noopener">
-                                                                            <?php echo esc_html($member_cienciavitae['url']); ?>
-                                                                        </a>
-                                                                    </p>
-                                                                <?php endif; ?>
-                                                                <?php if ($member_orcid) : ?>
-                                                                    <p class="mb-1"><strong><?php echo esc_html__('ORCID:', 'unl'); ?></strong> <?php echo esc_html($member_orcid); ?></p>
-                                                                <?php endif; ?>
-                                                                <?php if ($member_email) : ?>
-                                                                    <p class="mb-0"><strong><?php echo esc_html__('Email:', 'unl'); ?></strong> <a href="mailto:<?php echo esc_attr($member_email); ?>"><?php echo esc_html($member_email); ?></a></p>
-                                                                <?php endif; ?>
+                                                        <div class="modal-body">
+                                                            <div class="d-flex justify-content-between align-items-start">
+                                                                <div class="n__bio-meta">
+                                                                    <img class="n__bio-meta__photo" src="<?php echo esc_url($member_photo_url); ?>"
+                                                                        alt="<?php echo esc_attr($member_name); ?>">
+                                                                    <div>
+                                                                        <?php if ($member_name) : ?>
+                                                                            <h5 class="text-uppercase fw-bold mb-1 text-white"><?php echo esc_html($member_name); ?></h5>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_role) : ?>
+                                                                            <span style="font-size: " class="bio-popup__role mb-3"><?php echo esc_html($member_role); ?></span>
+                                                                        <?php endif; ?>
+                                                                    </div>
+                                                                    <?php if ($member_email || $member_orcid) : ?>
+                                                                        <div class="d-flex gap-2">
+                                                                            <?php if ($member_orcid) : ?>
+                                                                                <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
+                                                                                    <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/orcid-svgrepo-com.svg'); ?>" alt="ORCID Logo">
+                                                                                </a>
+                                                                            <?php endif; ?>
+                                                                            <?php if ($member_email) : ?>
+                                                                                <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email" style="padding: 6px; width: 33px; height: 33px;  border-radius: 40px;" href="mailto:<?php echo esc_attr($member_email); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                    <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
+                                                                                </a>
+                                                                            <?php endif; ?>
+                                                                            <?php if ($member_linkedin) : ?>
+                                                                                <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="LinkedIn" style="padding: 5px; width: 33px; height: 33px;  border-radius: 40px;" href="<?php echo esc_url($member_linkedin); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                    <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/brand-linkedin.svg'); ?>" alt="LinkedIn Icon">
+                                                                                </a>
+                                                                            <?php endif; ?>
+                                                                        </div>
+                                                                    <?php endif; ?>
+                                                                </div>
+                                                                <img class="bio__pattern" src="<?php echo random_pattern(); ?>">
                                                             </div>
-                                                        <?php endif; ?>
-                                                        <?php echo $member_content; ?>
+                                                            <div class="bio-popup__content">
+                                                                <?php echo wp_kses_post($member_content); ?>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -271,7 +306,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-coordination-' . get_the_ID() . '-' . $member_index;
                                         ?>
-                                        <div class="js-open-popup js-profile col-6 col-md-4 mb-3" data-popup="<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class=" col-6 col-md-4 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -292,36 +327,52 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="js-popup popup popup--profile <?php echo esc_attr($profile_key); ?>">
-                                            <div class="popup__content col-10 col-md-6 p-5">
-                                                <span role="button" tabindex="0" class="js-close-popup close__popup ml-auto mb-2">&times;</span>
-                                                <div class="popup__text c-white">
-                                                    <img class="popup__photo--small" src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
-                                                    <div class="bio__text bio__text--popup">
-                                                        <p class="mb-1"><strong><?php echo esc_html($member_name); ?></strong></p>
-                                                        <?php if ($member_role) : ?>
-                                                            <p><?php echo esc_html($member_role); ?></p>
-                                                        <?php endif; ?>
+                                        <div class="modal fade" id="<?php echo esc_attr($profile_key); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
-                                                    <?php if ($member_email || $member_orcid || !empty($member_cienciavitae['url'])) : ?>
-                                                        <div class="mt-3">
-                                                            <?php if (!empty($member_cienciavitae['url'])) : ?>
-                                                                <p class="mb-1">
-                                                                    <strong><?php echo esc_html__('CiênciaVitae:', 'unl'); ?></strong>
-                                                                    <a href="<?php echo esc_url($member_cienciavitae['url']); ?>" target="<?php echo esc_attr(!empty($member_cienciavitae['target']) ? $member_cienciavitae['target'] : '_blank'); ?>" rel="noopener">
-                                                                        <?php echo esc_html($member_cienciavitae['url']); ?>
-                                                                    </a>
-                                                                </p>
-                                                            <?php endif; ?>
-                                                            <?php if ($member_orcid) : ?>
-                                                                <p class="mb-1"><strong><?php echo esc_html__('ORCID:', 'unl'); ?></strong> <?php echo esc_html($member_orcid); ?></p>
-                                                            <?php endif; ?>
-                                                            <?php if ($member_email) : ?>
-                                                                <p class="mb-0"><strong><?php echo esc_html__('Email:', 'unl'); ?></strong> <a href="mailto:<?php echo esc_attr($member_email); ?>"><?php echo esc_html($member_email); ?></a></p>
-                                                            <?php endif; ?>
+                                                    <div class="modal-body">
+                                                        <div class="d-flex justify-content-between align-items-start">
+                                                            <div class="n__bio-meta">
+                                                                <img class="n__bio-meta__photo" src="<?php echo esc_url($member_photo_url); ?>"
+                                                                    alt="<?php echo esc_attr($member_name); ?>">
+                                                                <div>
+                                                                    <?php if ($member_name) : ?>
+                                                                        <h5 class="text-uppercase fw-bold mb-1 text-white"><?php echo esc_html($member_name); ?></h5>
+                                                                    <?php endif; ?>
+                                                                    <?php if ($member_role) : ?>
+                                                                        <span style="font-size: " class="bio-popup__role mb-3"><?php echo esc_html($member_role); ?></span>
+                                                                    <?php endif; ?>
+                                                                </div>
+                                                                <?php if ($member_email || $member_orcid) : ?>
+                                                                    <div class="d-flex gap-2">
+                                                                        <?php if ($member_orcid) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
+                                                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/orcid-svgrepo-com.svg'); ?>" alt="ORCID Logo">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_email) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email" style="padding: 6px; width: 33px; height: 33px;  border-radius: 40px;" href="mailto:<?php echo esc_attr($member_email); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_linkedin) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="LinkedIn" style="padding: 5px; width: 33px; height: 33px;  border-radius: 40px;" href="<?php echo esc_url($member_linkedin); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/brand-linkedin.svg'); ?>" alt="LinkedIn Icon">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                    </div>
+                                                                <?php endif; ?>
+                                                            </div>
+                                                            <img class="bio__pattern" src="<?php echo random_pattern(); ?>">
                                                         </div>
-                                                    <?php endif; ?>
-                                                    <?php echo $member_content; ?>
+                                                        <div class="bio-popup__content">
+                                                            <?php echo wp_kses_post($member_content); ?>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -371,16 +422,13 @@ $private_associates_members = $private_associates['members'] ?? array();
                             $supervisory_first_member = $supervisory_member_items[0] ?? null;
                             $supervisory_remaining_members = array_slice($supervisory_member_items, 1);
                             ?>
-
                             <?php if (!empty($supervisory_title)) : ?>
                                 <h3 class="mb-4 text-white text-uppercase pb-3"><?php echo esc_html($supervisory_title); ?></h3>
                             <?php endif; ?>
-
                             <div class="row align-items-start">
                                 <?php if (!empty($supervisory_first_member)) : ?>
                                     <?php
                                     $member_id = is_object($supervisory_first_member) ? $supervisory_first_member->ID : (int) $supervisory_first_member;
-
                                     if ($member_id) {
                                         $member_name = get_the_title($member_id);
                                         $member_avatar = get_field('avatar', $member_id);
@@ -396,7 +444,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-0';
                                     ?>
-                                        <div class="js-open-popup js-profile col-12 col-md-3 mb-3" data-popup="<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class="js-open-popup js-profile col-12 col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -417,43 +465,57 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="modal fade" id="<?php echo esc_attr($profile_key); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
 
-                                        <div class="js-popup popup popup--profile <?php echo esc_attr($profile_key); ?>">
-                                            <div class="popup__content col-10 col-md-6 p-5">
-                                                <span role="button" tabindex="0" class="js-close-popup close__popup ml-auto mb-2">&times;</span>
-                                                <div class="popup__text c-white">
-                                                    <img class="popup__photo--small" src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
-                                                    <div class="bio__text bio__text--popup">
-                                                        <p class="mb-1"><strong><?php echo esc_html($member_name); ?></strong></p>
-                                                        <?php if ($member_role) : ?>
-                                                            <p><?php echo esc_html($member_role); ?></p>
-                                                        <?php endif; ?>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
-                                                    <?php if ($member_email || $member_orcid || !empty($member_cienciavitae['url'])) : ?>
-                                                        <div class="mt-3">
-                                                            <?php if (!empty($member_cienciavitae['url'])) : ?>
-                                                                <p class="mb-1">
-                                                                    <strong><?php echo esc_html__('CiênciaVitae:', 'unl'); ?></strong>
-                                                                    <a href="<?php echo esc_url($member_cienciavitae['url']); ?>" target="<?php echo esc_attr(!empty($member_cienciavitae['target']) ? $member_cienciavitae['target'] : '_blank'); ?>" rel="noopener">
-                                                                        <?php echo esc_html($member_cienciavitae['url']); ?>
-                                                                    </a>
-                                                                </p>
-                                                            <?php endif; ?>
-                                                            <?php if ($member_orcid) : ?>
-                                                                <p class="mb-1"><strong><?php echo esc_html__('ORCID:', 'unl'); ?></strong> <?php echo esc_html($member_orcid); ?></p>
-                                                            <?php endif; ?>
-                                                            <?php if ($member_email) : ?>
-                                                                <p class="mb-0"><strong><?php echo esc_html__('Email:', 'unl'); ?></strong> <a href="mailto:<?php echo esc_attr($member_email); ?>"><?php echo esc_html($member_email); ?></a></p>
-                                                            <?php endif; ?>
+                                                    <div class="modal-body">
+                                                        <div class="d-flex justify-content-between align-items-start">
+                                                            <div class="n__bio-meta">
+                                                                <img class="n__bio-meta__photo" src="<?php echo esc_url($member_photo_url); ?>"
+                                                                    alt="<?php echo esc_attr($member_name); ?>">
+                                                                <div>
+                                                                    <?php if ($member_name) : ?>
+                                                                        <h5 class="text-uppercase fw-bold mb-1 text-white"><?php echo esc_html($member_name); ?></h5>
+                                                                    <?php endif; ?>
+                                                                    <?php if ($member_role) : ?>
+                                                                        <span style="font-size: " class="bio-popup__role mb-3"><?php echo esc_html($member_role); ?></span>
+                                                                    <?php endif; ?>
+                                                                </div>
+                                                                <?php if ($member_email || $member_orcid) : ?>
+                                                                    <div class="d-flex gap-2">
+                                                                        <?php if ($member_orcid) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
+                                                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/orcid-svgrepo-com.svg'); ?>" alt="ORCID Logo">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_email) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email" style="padding: 6px; width: 33px; height: 33px;  border-radius: 40px;" href="mailto:<?php echo esc_attr($member_email); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_linkedin) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="LinkedIn" style="padding: 5px; width: 33px; height: 33px;  border-radius: 40px;" href="<?php echo esc_url($member_linkedin); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/brand-linkedin.svg'); ?>" alt="LinkedIn Icon">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                    </div>
+                                                                <?php endif; ?>
+                                                            </div>
+                                                            <img class="bio__pattern" src="<?php echo random_pattern(); ?>">
                                                         </div>
-                                                    <?php endif; ?>
-                                                    <?php echo $member_content; ?>
+                                                        <div class="bio-popup__content">
+                                                            <?php echo wp_kses_post($member_content); ?>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     <?php } ?>
                                 <?php endif; ?>
-
                                 <div class="col-12 <?php echo !empty($supervisory_first_member) ? 'col-md-9' : 'col-md-12'; ?> p-4 p-md-5<?php echo empty($supervisory_text) ? ' d-none' : ''; ?>">
                                     <div class="content">
                                         <?php if (!empty($supervisory_title)) : ?>
@@ -465,7 +527,6 @@ $private_associates_members = $private_associates['members'] ?? array();
                                     </div>
                                 </div>
                             </div>
-
                             <?php if (!empty($supervisory_remaining_members)) : ?>
                                 <div class="relationship-articles row">
                                     <?php foreach ($supervisory_remaining_members as $member_index => $member) : ?>
@@ -488,7 +549,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-' . ($member_index + 1);
                                         ?>
-                                        <div class="js-open-popup js-profile col-6 col-md-3 mb-3" data-popup="<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class=" col-6 col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -509,36 +570,54 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="js-popup popup popup--profile <?php echo esc_attr($profile_key); ?>">
-                                            <div class="popup__content col-10 col-md-6 p-5">
-                                                <span role="button" tabindex="0" class="js-close-popup close__popup ml-auto mb-2">&times;</span>
-                                                <div class="popup__text c-white">
-                                                    <img class="popup__photo--small" src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
-                                                    <div class="bio__text bio__text--popup">
-                                                        <p class="mb-1"><strong><?php echo esc_html($member_name); ?></strong></p>
-                                                        <?php if ($member_role) : ?>
-                                                            <p><?php echo esc_html($member_role); ?></p>
-                                                        <?php endif; ?>
+                                        <div class="modal fade" id="<?php echo esc_attr($profile_key); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
-                                                    <?php if ($member_email || $member_orcid || !empty($member_cienciavitae['url'])) : ?>
-                                                        <div class="mt-3">
-                                                            <?php if (!empty($member_cienciavitae['url'])) : ?>
-                                                                <p class="mb-1">
-                                                                    <strong><?php echo esc_html__('CiênciaVitae:', 'unl'); ?></strong>
-                                                                    <a href="<?php echo esc_url($member_cienciavitae['url']); ?>" target="<?php echo esc_attr(!empty($member_cienciavitae['target']) ? $member_cienciavitae['target'] : '_blank'); ?>" rel="noopener">
-                                                                        <?php echo esc_html($member_cienciavitae['url']); ?>
-                                                                    </a>
-                                                                </p>
-                                                            <?php endif; ?>
-                                                            <?php if ($member_orcid) : ?>
-                                                                <p class="mb-1"><strong><?php echo esc_html__('ORCID:', 'unl'); ?></strong> <?php echo esc_html($member_orcid); ?></p>
-                                                            <?php endif; ?>
-                                                            <?php if ($member_email) : ?>
-                                                                <p class="mb-0"><strong><?php echo esc_html__('Email:', 'unl'); ?></strong> <a href="mailto:<?php echo esc_attr($member_email); ?>"><?php echo esc_html($member_email); ?></a></p>
-                                                            <?php endif; ?>
+                                                    <div class="modal-body">
+                                                        <div class="d-flex justify-content-between align-items-start">
+                                                            <div class="n__bio-meta">
+                                                                <img class="n__bio-meta__photo" src="<?php echo esc_url($member_photo_url); ?>"
+                                                                    alt="<?php echo esc_attr($member_name); ?>">
+                                                                <div>
+
+                                                                    <?php if ($member_name) : ?>
+                                                                        <h5 class="text-uppercase fw-bold mb-1 text-white"><?php echo esc_html($member_name); ?></h5>
+                                                                    <?php endif; ?>
+                                                                    <?php if ($member_role) : ?>
+                                                                        <span style="font-size: " class="bio-popup__role mb-3"><?php echo esc_html($member_role); ?></span>
+                                                                    <?php endif; ?>
+                                                                </div>
+                                                                <?php if ($member_email || $member_orcid) : ?>
+                                                                    <div class="d-flex gap-2">
+                                                                        <?php if ($member_orcid) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
+                                                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/orcid-svgrepo-com.svg'); ?>" alt="ORCID Logo">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_email) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email" style="padding: 6px; width: 33px; height: 33px;  border-radius: 40px;" href="mailto:<?php echo esc_attr($member_email); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                        <?php if ($member_linkedin) : ?>
+                                                                            <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="LinkedIn" style="padding: 5px; width: 33px; height: 33px;  border-radius: 40px;" href="<?php echo esc_url($member_linkedin); ?>" class="bg-white  d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                <img style="width: 100%; height: 100%; object-fit: scale-down; " src="<?php echo esc_url(get_template_directory_uri() . '/assets/brand-linkedin.svg'); ?>" alt="LinkedIn Icon">
+                                                                            </a>
+                                                                        <?php endif; ?>
+                                                                    </div>
+                                                                <?php endif; ?>
+                                                            </div>
+                                                            <img class="bio__pattern" src="<?php echo random_pattern(); ?>">
+                                                            <!-- <?php echo str_repeat('lorem ', 10000); ?> -->
                                                         </div>
-                                                    <?php endif; ?>
-                                                    <?php echo $member_content; ?>
+                                                        <div class="bio-popup__content">
+                                                            <?php echo wp_kses_post($member_content); ?>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -556,14 +635,13 @@ $private_associates_members = $private_associates['members'] ?? array();
             <div class="container-col container">
                 <div class="leadership">
                     <div class="leadership-supervisory">
-                    
                         <div class="col-12 p-5">
                             <?php if (!empty($private_associates_title)) : ?>
                                 <h4 class="mb-4 text-pink"><?php echo esc_html($private_associates_title); ?></h4>
                             <?php endif; ?>
                             <?php if (!empty($private_associates_text)) : ?>
-                                    <?php echo apply_filters('the_content', $private_associates_text); ?>
-                                <?php endif; ?>
+                                <?php echo apply_filters('the_content', $private_associates_text); ?>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

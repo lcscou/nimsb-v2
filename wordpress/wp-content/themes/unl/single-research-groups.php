@@ -45,6 +45,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                             <img class="n__bio-meta__photo" src="<?php echo esc_url($profile_image['url']); ?>"
                                 alt="<?php echo esc_attr($profile_name); ?>">
                             <div>
+                               
                                 <?php if ($profile_name) : ?>
                                     <h5 class="text-uppercase fw-bold mb-1 text-white"><?php echo esc_html($profile_name); ?></h5>
                                 <?php endif; ?>
