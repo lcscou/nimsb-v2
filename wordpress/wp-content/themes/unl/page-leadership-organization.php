@@ -186,7 +186,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             $profile_key = 'profile-board-' . get_the_ID() . '-' . $row_index . '-' . $member_index;
                                             ?>
                                             <div class=" js-profile col-6 col-md-4 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
-                                                <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
+                                                <div  class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                     <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                     <div class="content-col-inner p-3">
                                                         <div class="team-member__small-bio team-member__role p-2 d-flex justify-content-between">

@@ -7315,9 +7315,16 @@ main {
       height: 180px;
       object-fit: cover;
     }
-    .bio__pattern{
+    .bio__pattern {
       width: auto;
     }
   }
+}
+
+body:has(.fancybox__container) .n__header {
+  z-index: 99 !important;
+}
+.fancybox__backdrop {
+  background-color: var(--primary-blue) !important;
 }
 

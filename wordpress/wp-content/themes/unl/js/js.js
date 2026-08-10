@@ -1,7 +1,8 @@
 (function ($) {
   $(document).ready(function () {
-    const isLocal = window.location.hostname === "nimsb.local" || window.location.hostname === "localhost";
-    if(isLocal) return;
+    const isLocal =
+      window.location.hostname === "nimsb.local" ||
+      window.location.hostname === "localhost";
     const preloader = document.querySelector(".unl-preloader");
 
     if (preloader) {
@@ -26,8 +27,12 @@
         }, waitTime);
       };
 
-      window.addEventListener("load", hidePreloader, { once: true });
-      window.setTimeout(hidePreloader, 5000);
+      if (!isLocal) {
+        window.addEventListener("load", hidePreloader, { once: true });
+        window.setTimeout(hidePreloader, 5000);
+      } else {
+        hidePreloader();
+      }
     }
 
     // Pick random number between 1–8
@@ -386,19 +391,116 @@
     // };
 
     // // getData();
-    // Play lottie animations on hover, stop on mouseleave
-    $('.lottie-hover-trigger').on('mouseenter', function () {
-      const player = $(this).find('lottie-player')[0];
-      if (player && typeof player.play === 'function') {
-        player.play();
-      }
-    }).on('mouseleave', function () {
-      const player = $(this).find('lottie-player')[0];
-      if (player && typeof player.stop === 'function') {
-        player.stop();
-      }
-    });
 
+    function initFancyboxGalleries() {
+      if (!window.Fancybox || typeof window.Fancybox.bind !== "function") {
+        return;
+      }
+
+      const gallerySelector =
+        ".wp-block-gallery, .gallery, .blocks-gallery-grid";
+      const imageFilePattern =
+        /\.(avif|bmp|gif|heic|heif|jpe?g|png|svg|webp)(\?.*)?$/i;
+      const groupedLinks = new WeakSet();
+
+      const isLightboxCandidate = (link) => {
+        if (!link || !link.querySelector("img")) {
+          return false;
+        }
+
+        if (
+          link.hasAttribute("download") ||
+          link.classList.contains("no-fancybox") ||
+          link.hasAttribute("data-fancybox-ignore")
+        ) {
+          return false;
+        }
+
+        const href = link.getAttribute("href") || "";
+        return imageFilePattern.test(href.trim());
+      };
+
+      document.querySelectorAll(gallerySelector).forEach((gallery, index) => {
+        const groupName = `gallery-${index + 1}`;
+
+        gallery.querySelectorAll("img").forEach((image) => {
+          const parentLink = image.closest("a");
+          if (parentLink && gallery.contains(parentLink)) {
+            return;
+          }
+
+          const source = image.currentSrc || image.getAttribute("src");
+          if (!source) {
+            return;
+          }
+
+          const lightboxLink = document.createElement("a");
+          lightboxLink.setAttribute("href", source);
+          image.parentNode.insertBefore(lightboxLink, image);
+          lightboxLink.appendChild(image);
+        });
+
+        gallery.querySelectorAll("a[href]").forEach((link) => {
+          const image = link.querySelector("img");
+          const href = (link.getAttribute("href") || "").trim();
+
+          if (image && !imageFilePattern.test(href)) {
+            const source = image.currentSrc || image.getAttribute("src");
+            if (source) {
+              link.setAttribute("href", source);
+            }
+          }
+
+          if (!isLightboxCandidate(link)) {
+            return;
+          }
+
+          if (!link.getAttribute("data-fancybox")) {
+            link.setAttribute("data-fancybox", groupName);
+          }
+          groupedLinks.add(link);
+        });
+      });
+
+      document.querySelectorAll("a[href]").forEach((link) => {
+        if (groupedLinks.has(link) || !isLightboxCandidate(link)) {
+          return;
+        }
+
+        link.classList.add("js-fancybox-image");
+      });
+
+      if (typeof window.Fancybox.unbind === "function") {
+        window.Fancybox.unbind("[data-fancybox]");
+        window.Fancybox.unbind("a.js-fancybox-image");
+      }
+
+      window.Fancybox.bind("[data-fancybox]", {
+        groupAll: false,
+   
+      });
+
+      window.Fancybox.bind("a.js-fancybox-image", {
+        groupAll: false,
+      });
+    }
+
+    initFancyboxGalleries();
+
+    // Play lottie animations on hover, stop on mouseleave
+    $(".lottie-hover-trigger")
+      .on("mouseenter", function () {
+        const player = $(this).find("lottie-player")[0];
+        if (player && typeof player.play === "function") {
+          player.play();
+        }
+      })
+      .on("mouseleave", function () {
+        const player = $(this).find("lottie-player")[0];
+        if (player && typeof player.stop === "function") {
+          player.stop();
+        }
+      });
   });
 
   // If .vision-page exists, for each h3 h4 or h5 and the paragraphs after it ( inside the class .content ), wrap them in a div
@@ -591,10 +693,14 @@
     }
 
     menuItem.addEventListener("mouseenter", () => openDesktopSubmenu(menuItem));
-    menuItem.addEventListener("mouseleave", () => scheduleDesktopSubmenuClose(menuItem));
+    menuItem.addEventListener("mouseleave", () =>
+      scheduleDesktopSubmenuClose(menuItem),
+    );
 
     submenu.addEventListener("mouseenter", () => openDesktopSubmenu(menuItem));
-    submenu.addEventListener("mouseleave", () => scheduleDesktopSubmenuClose(menuItem));
+    submenu.addEventListener("mouseleave", () =>
+      scheduleDesktopSubmenuClose(menuItem),
+    );
 
     menuItem.addEventListener("focusin", () => openDesktopSubmenu(menuItem));
     menuItem.addEventListener("focusout", (event) => {
@@ -643,11 +749,6 @@
     }
     resetDesktopMenuState();
   });
-
-
-  
-
-  
 })(jQuery);
 
 // document.addEventListener("DOMContentLoaded", function () {

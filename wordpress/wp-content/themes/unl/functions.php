@@ -151,6 +151,7 @@ function unl_scripts()
 	wp_enqueue_style('unl-roboto-font', 'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap', array(), null);
 	wp_enqueue_style('unl-typekit', 'https://use.typekit.net/ees7nhc.css', array(), null);
 	wp_enqueue_style('unl-overlayscrollbars', 'https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/styles/overlayscrollbars.min.css', array(), '2.10.1');
+	wp_enqueue_style('unl-fancybox', 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css', array(), '5.0.36');
 	wp_enqueue_style('unl-style', get_stylesheet_uri(), array(), _S_VERSION);
 	wp_style_add_data('unl-style', 'rtl', 'replace');
 	wp_enqueue_style('flickity', $theme_uri . '/css/flickity.css', array(), _S_VERSION);
@@ -176,6 +177,7 @@ function unl_scripts()
 	wp_enqueue_script('unl-gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js', array(), '3.12.2', true);
 	wp_script_add_data('unl-gsap', 'defer', true);
 	wp_enqueue_script('unl-overlayscrollbars', 'https://cdn.jsdelivr.net/npm/overlayscrollbars@2.10.1/browser/overlayscrollbars.browser.es6.min.js', array(), '2.10.1', true);
+	wp_enqueue_script('unl-fancybox', 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js', array(), '5.0.36', true);
 	wp_add_inline_script(
 		'unl-overlayscrollbars',
 		"document.addEventListener('DOMContentLoaded', function() {
@@ -209,7 +211,7 @@ function unl_scripts()
 	});
 });"
 	);
-	wp_enqueue_script('js', $theme_uri . '/js/js.js', array('jquery', 'jquery-ui-sortable', 'flickity', 'flickity-fade', 'unl-bootstrap', 'unl-simple-parallax', 'unl-masonry', 'unl-gsap', 'unl-overlayscrollbars'), 2.7, true);
+	wp_enqueue_script('js', $theme_uri . '/js/js.js', array('jquery', 'jquery-ui-sortable', 'flickity', 'flickity-fade', 'unl-bootstrap', 'unl-simple-parallax', 'unl-masonry', 'unl-gsap', 'unl-overlayscrollbars', 'unl-fancybox'), 2.8, true);
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');
 	}
