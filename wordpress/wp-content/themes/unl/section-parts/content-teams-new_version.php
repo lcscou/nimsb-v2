@@ -43,7 +43,7 @@ if ($background_color === 'none') {
     $section_classes[] = 'teams-new-version--no-border';
 }
 ?>
-<div class="container max-w-1100">
+<div class="container">
     <section class="<?php echo esc_attr(implode(' ', $section_classes)) . ' p-5'; ?>" style="<?php echo esc_attr($section_style); ?>">
         <div>
             <?php if (!empty($section_title) || !empty($section_text) || !empty($team_items)) : ?>
@@ -158,7 +158,7 @@ if ($background_color === 'none') {
 </div>
 <style>
     .teams-new-version {
-        margin-top: 50px;
+        margin: 50px 0;
         border-radius: 30px;
         border: 1px solid var(--primary-blue);
         position: relative;
