@@ -924,12 +924,11 @@ article#post-9676,
 }
 
 a {
-    color: var(--blue);
-    text-decoration: underline;
+  color: var(--blue);
+  text-decoration: underline;
 }
 a:hover {
-    color: var(--primary-teal);
-    
+  color: var(--primary-teal);
 }
 
 .unl-preloader {
@@ -7337,3 +7336,6 @@ body:has(.fancybox__container) .n__header {
   background-color: var(--primary-blue) !important;
 }
 
+.container.max-w-1100{
+  max-width: 1100px;
+}

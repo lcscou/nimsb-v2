@@ -186,6 +186,10 @@ if (get_field('background_banner_image')) {
 
 								get_template_part('section-parts/content', 'team');
 
+							elseif (get_row_layout() == 'teams_new_version') :
+
+								get_template_part('section-parts/content', 'teams-new_version');
+
 							elseif (get_row_layout() == 'research_groups') :
 
 								get_template_part('section-parts/content', 'research-groups');
