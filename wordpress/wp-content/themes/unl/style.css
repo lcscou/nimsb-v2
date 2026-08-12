@@ -923,6 +923,15 @@ article#post-9676,
   --letter-space: 10%;
 }
 
+a {
+    color: var(--blue);
+    text-decoration: underline;
+}
+a:hover {
+    color: var(--primary-teal);
+    
+}
+
 .unl-preloader {
   position: fixed;
   inset: 0;
@@ -2846,7 +2855,7 @@ figcaption {
   width: 24px;
 }
 .col-container .light {
-  color: var(--blue) !important;
+  color: var(--primary-blue) !important;
 }
 .col-container .dark {
   color: var(--white) !important;
