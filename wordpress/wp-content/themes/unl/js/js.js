@@ -76,34 +76,48 @@
     });
 
     // Accordions
-    var acc = document.getElementsByClassName("accordion");
-    var i;
+    function setAccordionPanelState(panel, isOpen) {
+      const accordion = panel && panel.previousElementSibling;
+      if (!panel || !accordion || !panel.classList.contains("panel")) {
+        return;
+      }
 
-    for (i = 0; i < acc.length; i++) {
+      accordion.classList.toggle("active", isOpen);
+      panel.classList.toggle("active", isOpen);
+      panel.style.maxHeight = isOpen ? panel.scrollHeight + "px" : "0px";
+      panel.style.height = isOpen ? panel.scrollHeight + "px" : "0px";
+      panel.style.overflow = "hidden";
+    }
+
+    const acc = document.getElementsByClassName("accordion");
+    for (let i = 0; i < acc.length; i++) {
       acc[i].addEventListener("click", function () {
-        this.classList.toggle("active");
-        // console.log(this.nextElementSibling);
-        this.nextElementSibling.classList.toggle("active");
-        var panel = this.nextElementSibling;
-        if (panel.style.maxHeight) {
-          panel.style.maxHeight = null;
-        } else {
-          panel.style.maxHeight = panel.scrollHeight + "px";
+        const panel = this.nextElementSibling;
+        if (!panel || !panel.classList.contains("panel")) {
+          return;
         }
+
+        const isOpen = !panel.classList.contains("active");
+        setAccordionPanelState(panel, isOpen);
       });
     }
 
     $(".accordion-open").on("click", function () {
-      $(".accordion").addClass("active");
-      $(".panel").addClass("active");
-      $(".panel").css("height", "auto");
-      $(".panel").css("max-height", "none");
+      $(".accordion").each(function () {
+        const panel = this.nextElementSibling;
+        if (panel && panel.classList.contains("panel")) {
+          setAccordionPanelState(panel, true);
+        }
+      });
     });
 
     $(".accordion-close").on("click", function () {
-      $(".accordion").removeClass("active");
-      $(".panel").removeClass("active");
-      $(".panel").css("max-height", "0");
+      $(".accordion").each(function () {
+        const panel = this.nextElementSibling;
+        if (panel && panel.classList.contains("panel")) {
+          setAccordionPanelState(panel, false);
+        }
+      });
     });
 
     $(".btn-positions").on("click", function () {
