@@ -7233,8 +7233,6 @@ main {
   /* max-height: 500px; */
 }
 
-.modal-body:hover {
-}
 .modal-body {
   overflow: auto;
   /* overflow: hidden; */
@@ -7336,6 +7334,16 @@ body:has(.fancybox__container) .n__header {
   background-color: var(--primary-blue) !important;
 }
 
-.container.max-w-1100{
+.container.max-w-1100 {
   max-width: 1100px;
+}
+
+.link-bg-blue-c-white ul li a > * {
+  color: white !important;
+  font-style: normal !important;
+  text-decoration: underline !important;
+}
+
+.link-bg-blue-c-white ul li a:hover *  {
+  color: var(--highlight-teal) !important;
 }
