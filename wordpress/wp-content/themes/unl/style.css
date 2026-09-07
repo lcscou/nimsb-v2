@@ -7195,6 +7195,20 @@ main {
   background-size: cover;
   /* background-position: -50% auto; */
 }
+.n__bg-malha-pink::after {
+  content: "";
+  width: 100%;
+  height: 500px;
+  display: block;
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  z-index: -1;
+  /* background-color: red; */
+  background-image: url("/wp-content/themes/unl/assets/bg-pink-mesh.svg");
+  background-size: cover;
+  /* background-position: -50% auto; */
+}
 
 .bg-mesh {
   background-image: url("/wp-content/themes/unl/assets/bg-mesh.svg") !important;
