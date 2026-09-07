@@ -22,6 +22,7 @@ $private_associates_members = $private_associates['members'] ?? array();
         flex-shrink: 0;
         aspect-ratio: 1 / 1;
         object-fit: cover;
+        object-position: top;
     }
 
     .site-main:has(.leadership) {
@@ -73,6 +74,7 @@ $private_associates_members = $private_associates['members'] ?? array();
         max-width: 100%;
         max-height: 100%;
         width: auto;
+        
         height: auto;
         object-fit: contain;
     }
@@ -82,7 +84,7 @@ $private_associates_members = $private_associates['members'] ?? array();
         border-radius: 9999px;
         color: var(--blue);
         font-size: 1rem;
-        font-weight: 700;
+        font-weight: 400;
         margin-bottom: 0;
         padding: 1rem .75rem;
         text-align: center;
@@ -516,7 +518,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         </div>
                                     <?php } ?>
                                 <?php endif; ?>
-                                <div class="col-12 <?php echo !empty($supervisory_first_member) ? 'col-md-9' : 'col-md-12'; ?> p-4 p-md-5<?php echo empty($supervisory_text) ? ' d-none' : ''; ?>">
+                                <div class="col-12 <?php echo !empty($supervisory_first_member) ? 'col-md-9' : 'col-md-12'; ?> px-4 px-md-5 <?php echo empty($supervisory_text) ? ' d-none' : ''; ?>">
                                     <div class="content">
                                         <?php if (!empty($supervisory_title)) : ?>
                                             <h2><?php echo esc_html($supervisory_title); ?></h2>
