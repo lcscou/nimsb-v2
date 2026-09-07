@@ -226,7 +226,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                                             <span style="font-size: " class="bio-popup__role mb-3"><?php echo esc_html($member_role); ?></span>
                                                                         <?php endif; ?>
                                                                     </div>
-                                                                    <?php if ($member_email || $member_orcid) : ?>
+                                                                    <!-- <?php if ($member_email || $member_orcid) : ?>
                                                                         <div class="d-flex gap-2">
                                                                             <?php if ($member_orcid) : ?>
                                                                                 <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
@@ -244,7 +244,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                                                 </a>
                                                                             <?php endif; ?>
                                                                         </div>
-                                                                    <?php endif; ?>
+                                                                    <?php endif; ?> -->
                                                                 </div>
                                                                 <img class="bio__pattern" src="<?php echo random_pattern(); ?>">
                                                             </div>

@@ -32,6 +32,7 @@ $team_group = get_sub_field('team_group');
                     <?php foreach ($team_group as $index => $team) : ?>
 
                         <div class="js-team-page team-page" data-index="<?php echo $index; ?>">
+                            asas
                             <div class="team-content w-100">
                                 <?php if ($team['persons_photo'] || $team["persons_bio"] || $team["persons_full_bio"]) : ?>
                                     <div class="team-member__profile profile bg-purple col-12 col-md-3">
