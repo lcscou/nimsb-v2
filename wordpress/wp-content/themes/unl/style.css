@@ -7217,7 +7217,6 @@ main {
 .bg-mesh-blue {
   background-image: url("/wp-content/themes/unl/assets/bg-blue-mesh.svg") !important;
   background-size: 124% !important;
-  
 }
 
 .technology-platform-card * {
@@ -7362,15 +7361,41 @@ body:has(.fancybox__container) .n__header {
 .container.max-w-1100 {
   max-width: 1100px;
 }
+.link-bg-blue-c-white *{
+  color: var(--secondary-pink) !important;
+  letter-spacing: 1.5px !important;
+}
 
 .link-bg-blue-c-white ul li a,
 .link-bg-blue-c-white ul li a * {
   color: white !important;
-  font-style: normal !important;
-  text-decoration: underline !important;
+  font-style: italic !important;
+  text-decoration: none !important;
+  
+  font-weight: bold !important;
 }
 
 .link-bg-blue-c-white ul li a:hover,
 .link-bg-blue-c-white ul li a:hover * {
   color: var(--highlight-teal) !important;
+}
+
+.link-download:hover::after {
+   background-color: var(--highlight-teal);
+}
+
+.link-download:after {
+  content: "";
+  background-color: white;
+  display: inline-block;
+  mask: url("/wp-content/themes/unl/assets/icon-download.svg") center / contain
+    no-repeat;
+  width: 20px;
+  height: 20px;
+  transform: translateY(5px);
+  margin-left: 5px;
+}
+
+.bi-blue path {
+  fill: red !important;
 }
