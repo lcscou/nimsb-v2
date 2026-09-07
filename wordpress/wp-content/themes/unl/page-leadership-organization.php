@@ -153,7 +153,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                 <?php endif; ?>
                             </div>
                         </div>
-                        <div class="col-12 p-4 p-md-5 bg-mesh">
+                        <div class="col-12 p-4 p-md-5 bg-mesh-blue">
                             <?php if (!empty($board_title)) : ?>
                                 <h3 class="mb-4 text-uppercase pb-3"><?php echo esc_html($board_title); ?></h3>
                             <?php endif; ?>

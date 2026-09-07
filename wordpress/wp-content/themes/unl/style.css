@@ -7213,9 +7213,11 @@ main {
 .bg-mesh {
   background-image: url("/wp-content/themes/unl/assets/bg-mesh.svg") !important;
   background-size: 124% !important;
-
-  /* background-size: 200%; */
-  /* background-color: red; */
+}
+.bg-mesh-blue {
+  background-image: url("/wp-content/themes/unl/assets/bg-blue-mesh.svg") !important;
+  background-size: 124% !important;
+  
 }
 
 .technology-platform-card * {
