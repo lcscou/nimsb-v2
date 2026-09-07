@@ -425,8 +425,8 @@ ul:not(.breadcrumbs):not(.school-list) li:not(.inner__menu--item)::before {
   content: "";
   left: -1.2rem;
   top: 6px;
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background-color: var(--secondary-pink);
 }
@@ -7361,7 +7361,7 @@ body:has(.fancybox__container) .n__header {
 .container.max-w-1100 {
   max-width: 1100px;
 }
-.link-bg-blue-c-white *{
+.link-bg-blue-c-white * {
   color: var(--secondary-pink) !important;
   letter-spacing: 1.5px !important;
 }
@@ -7371,7 +7371,7 @@ body:has(.fancybox__container) .n__header {
   color: white !important;
   font-style: italic !important;
   text-decoration: none !important;
-  
+
   font-weight: bold !important;
 }
 
@@ -7381,7 +7381,7 @@ body:has(.fancybox__container) .n__header {
 }
 
 .link-download:hover::after {
-   background-color: var(--highlight-teal);
+  background-color: var(--highlight-teal);
 }
 
 .link-download:after {
