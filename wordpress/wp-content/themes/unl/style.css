@@ -7332,6 +7332,7 @@ main {
   border-radius: 20px;
   height: 180px;
   object-fit: cover;
+  object-position: top;
 }
 
 .site-main:has(.leadership) {
