@@ -34,36 +34,58 @@ $team_group = get_sub_field('team_group');
                         <div class="js-team-page team-page" data-index="<?php echo $index; ?>">
                             <div class="team-content w-100">
                                 <?php if ($team['persons_photo'] || $team["persons_bio"] || $team["persons_full_bio"]) : ?>
-                                    <div class="team-member__profile profile bg-purple col-12 col-md-3">
+                                    <?php $team_leader_modal_id = 'team-leader-modal-' . get_the_ID() . '-' . $index; ?>
+                                    <div class="team-member__profile profile bg-purple col-12 col-md-3"<?php echo $team["persons_full_bio"] ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($team_leader_modal_id) . '" tabindex="0"' : ''; ?>>
                                         <?php if ($team['persons_photo']) : ?>
-                                            <div>
+                                            <div class="team-member__photo-wrap">
                                                 <img class="team-member__photo" src="<?php echo esc_attr($team['persons_photo']["url"]); ?>" alt="<?php echo esc_attr($team['persons_photo']["alt"]); ?>">
                                             </div>
                                         <?php endif; ?>
                                         <?php if ($team["persons_bio"]) : ?>
-                                            <div class="js-team-member-popup team-member__role p-3 text-blue">
-                                                <?php echo wp_kses($team["persons_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none">
-                                                    <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
-                                                    <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
-                                                </svg>
-                                            </div>
-                                        <?php endif; ?>
-                                        <?php if ($team["persons_full_bio"]) : ?>
-                                            <div class="popup popup--team js-popup">
-                                                <div class="team-member__data col-6 p-5">
-                                                    <span role="button" class="close__profile js-close-popup ml-auto mb-2">&times;</span>
-                                                    <div class="team-member__content scrollbar">
-                                                        <img class="team-member__photo" src="<?php echo esc_attr($team['persons_photo']["url"]); ?>" alt="<?php echo esc_attr($team['persons_photo']["alt"]); ?>">
-                                                        <div class="js-team-member-popup team-member__role p-3 text-blue">
-                                                            <?php echo wp_kses($team["persons_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
-                                                        </div>
-                                                        <?php echo wp_kses($team["persons_full_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
-                                                    </div>
+                                            <div class="team-member__small-bio team-member__role p-3 d-flex justify-content-between">
+                                                <div>
+                                                    <?php echo wp_kses($team["persons_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
                                                 </div>
+                                                <?php if ($team["persons_full_bio"]) : ?>
+                                                    <div class="text-end">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none">
+                                                            <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
+                                                            <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
+                                                        </svg>
+                                                    </div>
+                                                <?php endif; ?>
                                             </div>
                                         <?php endif; ?>
                                     </div>
+                                    <?php if ($team["persons_full_bio"]) : ?>
+                                        <div class="modal fade" id="<?php echo esc_attr($team_leader_modal_id); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <div class="d-flex justify-content-between align-items-start">
+                                                            <div class="n__bio-meta">
+                                                                <?php if ($team['persons_photo']) : ?>
+                                                                    <img class="n__bio-meta__photo" src="<?php echo esc_attr($team['persons_photo']["url"]); ?>" alt="<?php echo esc_attr($team['persons_photo']["alt"]); ?>">
+                                                                <?php endif; ?>
+                                                                <?php if ($team["persons_bio"]) : ?>
+                                                                    <div class="team-member__role text-white">
+                                                                        <?php echo wp_kses($team["persons_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
+                                                                    </div>
+                                                                <?php endif; ?>
+                                                            </div>
+                                                            <img class="bio__pattern" src="<?php echo esc_url(random_pattern()); ?>">
+                                                        </div>
+                                                        <div class="bio-popup__content">
+                                                            <?php echo wp_kses($team["persons_full_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
                                 <?php endif; ?>
                                 <div class="team__description p-4">
                                     <?php if ($team["intro_text"]) : ?>
@@ -77,7 +99,7 @@ $team_group = get_sub_field('team_group');
                                 </div>
                             </div>
                             <div class="team__accordions col-12 mt-4">
-                                <?php foreach ($team["departments"]["department"] as $department) : ?>
+                                <?php foreach ($team["departments"]["department"] as $dept_index => $department) : ?>
                                     <?php if ($department['desativo'] != 1) : ?>
                                         <div class="team__accordion">
                                             <details class="js-team__details team__details">
@@ -99,57 +121,61 @@ $team_group = get_sub_field('team_group');
                                                     <h3 class="team__area--items-title text-center"><?php echo esc_html($department["department_title"]); ?></h3>
                                                     <p class="text-center c-white"><?php echo esc_html($department["department_intro"]); ?></p>
                                                     <div class="profiles justify-content-center row">
-                                                        <?php foreach ($department["person"] as $person) : ?>
+                                                        <?php foreach ($department["person"] as $person_index => $person) : ?>
+                                                            <?php $person_modal_id = 'team-person-modal-' . get_the_ID() . '-' . $index . '-' . $dept_index . '-' . $person_index; ?>
                                                             <div class="profile-wrapper accordion-profile justify-content-center col-12 col-md-3 d-flex">
-
-                                                                <div class="profile <?php echo !$person["persons_small_bio"] || !$person["persons_photo"] ? 'no-profile' : ''; ?> <?php echo $person["purple_background"] == 1 ? 'bg-purple' : ''; ?> mb-3 w-100">
+                                                                <div class="profile <?php echo !$person["persons_small_bio"] || !$person["persons_photo"] ? 'no-profile' : ''; ?> <?php echo $person["purple_background"] == 1 ? 'bg-purple' : ''; ?> mb-3 w-100"<?php echo $person["persons_full_bio"] ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($person_modal_id) . '" tabindex="0"' : ''; ?>>
                                                                     <?php if ($person["persons_photo"]) : ?>
                                                                         <div class="team-member__photo-wrap">
                                                                             <img class="team-member__photo" src="<?php echo esc_attr($person["persons_photo"]["url"]); ?>" alt="<?php echo esc_attr($person["persons_photo"]["alt"]); ?>">
                                                                         </div>
                                                                     <?php endif; ?>
                                                                     <?php if ($person["persons_small_bio"]) : ?>
-                                                                        <div class="js-team-member-popup js-profile team-member__small-bio team-member__role p-3 d-flex justify-content-between">
-
-
+                                                                        <div class="team-member__small-bio team-member__role p-3 d-flex justify-content-between">
                                                                             <div>
                                                                                 <?php echo wp_kses($person["persons_small_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
                                                                             </div>
-                                                                            <div class="text-end">
-                                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none">
-                                                                                    <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-                                                                                    <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-                                                                                </svg>
-                                                                            </div>
-                                                                        </div>
-                                                                    <?php endif; ?>
-                                                                    <?php if ($person["persons_full_bio"]) : ?>
-                                                                        <!-- <div class="team-member__full-bio">
-                                                                        <div class="team-member__data col-6 p-5">
-                                                                            <span role="button" class="close__profile ml-auto mb-2">&times;</span>
-                                                                            <div class="team-member__content">
-                                                                                <?php //echo wp_kses($person["persons_full_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); 
-                                                                                ?>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div> -->
-                                                                        <div class="popup popup--team js-popup">
-                                                                            <div class="team-member__data col-6 p-5">
-                                                                                <span role="button" class="close__profile js-close-popup ml-auto mb-2">&times;</span>
-                                                                                <div class="team-member__content scrollbar">
-                                                                                    <img class="team-member__photo" src="<?php echo esc_attr($person["persons_photo"]["url"]); ?>" alt="<?php echo esc_attr($person["persons_photo"]["alt"]); ?>">
-                                                                                    <div class="js-team-member-popup team-member__role p-3 text-blue">
-                                                                                        <?php echo wp_kses($person["persons_small_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
-                                                                                    </div>
-                                                                                    <?php echo wp_kses($person["persons_full_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array()));
-                                                                                    ?>
+                                                                            <?php if ($person["persons_full_bio"]) : ?>
+                                                                                <div class="text-end">
+                                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none">
+                                                                                        <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                                                                                        <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                                                                                    </svg>
                                                                                 </div>
-                                                                            </div>
+                                                                            <?php endif; ?>
                                                                         </div>
                                                                     <?php endif; ?>
                                                                 </div>
-
                                                             </div>
+                                                            <?php if ($person["persons_full_bio"]) : ?>
+                                                                <div class="modal fade" id="<?php echo esc_attr($person_modal_id); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                <div class="d-flex justify-content-between align-items-start">
+                                                                                    <div class="n__bio-meta">
+                                                                                        <?php if ($person["persons_photo"]) : ?>
+                                                                                            <img class="n__bio-meta__photo" src="<?php echo esc_attr($person["persons_photo"]["url"]); ?>" alt="<?php echo esc_attr($person["persons_photo"]["alt"]); ?>">
+                                                                                        <?php endif; ?>
+                                                                                        <?php if ($person["persons_small_bio"]) : ?>
+                                                                                            <div class="team-member__role text-white">
+                                                                                                <?php echo wp_kses($person["persons_small_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
+                                                                                            </div>
+                                                                                        <?php endif; ?>
+                                                                                    </div>
+                                                                                    <img class="bio__pattern" src="<?php echo esc_url(random_pattern()); ?>">
+                                                                                </div>
+                                                                                <div class="bio-popup__content">
+                                                                                    <?php echo wp_kses($person["persons_full_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            <?php endif; ?>
                                                         <?php endforeach; ?>
 
                                                     </div>
@@ -358,88 +384,5 @@ $team_group = get_sub_field('team_group');
                 });
             }
         }
-
-
-        // Bio popup functionality with iOS Safari scroll lock
-        const smallBios = document.querySelectorAll('.js-team-member-popup');
-        let scrollPosition = 0;
-
-        function openPopup(popup) {
-            // Store scroll position before locking
-            scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-
-            // Add popup-open class to body (enables scroll lock CSS)
-            document.body.classList.add('popup-open');
-            document.body.style.top = `-${scrollPosition}px`;
-
-            popup.classList.add('show-popup');
-
-            // Update OverlayScrollbars now that popup is visible
-            // (recalculates dimensions for proper scrolling on iOS)
-            requestAnimationFrame(function() {
-                const scrollableContent = popup.querySelector('.team-member__content');
-                if (scrollableContent && typeof window.updateOverlayScrollbars === 'function') {
-                    window.updateOverlayScrollbars(scrollableContent);
-                }
-            });
-
-            // iOS Safari: Prevent touch events on overlay from scrolling body
-            popup.addEventListener('touchmove', function(e) {
-                const scrollableContent = popup.querySelector('.team-member__content');
-                // Check if target is inside the OverlayScrollbars viewport
-                const osViewport = scrollableContent ? scrollableContent.querySelector('.os-viewport') : null;
-                if (osViewport && osViewport.contains(e.target)) {
-                    // Allow scrolling inside the OverlayScrollbars viewport
-                    return;
-                }
-                if (scrollableContent && scrollableContent.contains(e.target)) {
-                    // Allow scrolling inside the scrollable content
-                    return;
-                }
-                // Prevent scrolling on the overlay backdrop
-                e.preventDefault();
-            }, {
-                passive: false
-            });
-        }
-
-        function closePopup(popup) {
-            popup.classList.remove('show-popup');
-
-            // Remove scroll lock from body
-            document.body.classList.remove('popup-open');
-            document.body.style.top = '';
-
-            // Restore scroll position
-            window.scrollTo(0, scrollPosition);
-        }
-
-        smallBios.forEach(bio => {
-            bio.addEventListener('click', function(event) {
-                const profile = bio.closest('.profile');
-                const popup = profile.querySelector('.popup--team');
-                if (popup) {
-                    openPopup(popup);
-
-                    const closeBtn = popup.querySelector('.close__profile');
-                    if (closeBtn) {
-                        // Remove any existing listeners to prevent duplicates
-                        const newCloseBtn = closeBtn.cloneNode(true);
-                        closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
-
-                        newCloseBtn.addEventListener('click', function() {
-                            closePopup(popup);
-                        });
-                    }
-
-                    // Close on backdrop click
-                    popup.addEventListener('click', function(e) {
-                        if (e.target === popup) {
-                            closePopup(popup);
-                        }
-                    });
-                }
-            });
-        });
     });
 </script>
