@@ -62,7 +62,7 @@ function unl_setup()
 			'comment-list',
 			'gallery',
 			'caption',
-			'style',
+			'1e',
 			'script',
 		)
 	);

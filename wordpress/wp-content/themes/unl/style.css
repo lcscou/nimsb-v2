@@ -3760,7 +3760,7 @@ body:has(.vision-page-effects) {
       }
       .role {
         font-size: 1rem;
-        text-transform: uppercase;
+        /* text-transform: uppercase; */
       }
     }
     .content-col-inner {
