@@ -7357,6 +7357,11 @@ body:has(.fancybox__container) .n__header {
 .fancybox__backdrop {
   background-color: var(--primary-blue) !important;
 }
+.fancybox__content,
+.fancybox__image {
+  border-radius: 20px;
+  overflow: hidden;
+}
 
 .container.max-w-1100 {
   max-width: 1100px;
