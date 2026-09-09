@@ -50,7 +50,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                     <h5 class="text-uppercase fw-bold mb-1 text-white"><?php echo esc_html($profile_name); ?></h5>
                                 <?php endif; ?>
                                 <?php if ($profile_role) : ?>
-                                    <span style="font-size: " class="bio-popup__role mb-3"><?php echo esc_html($profile_role); ?></span>
+                                    <span  class="bio-popup__role mb-3"><?php echo esc_html($profile_role); ?></span>
                                 <?php endif; ?>
                             </div>
                             <?php if ($email || $orcid) : ?>

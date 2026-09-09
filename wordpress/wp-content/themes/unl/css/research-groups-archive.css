@@ -236,7 +236,7 @@ body:has(.research-groups-archive) .container {
   display: block;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: top;
   width: 100%;
 }
 
@@ -334,10 +334,9 @@ body:has(.research-groups-archive) .container {
 @media (min-width: 768px) {
   .research-groups-archive__filters {
     align-items: center;
-    grid-template-columns: minmax(240px, 1.45fr) minmax(190px, 1fr) minmax(
-        190px,
-        1fr
-      ) auto;
+    grid-template-columns:
+      minmax(240px, 1.45fr) minmax(190px, 1fr) minmax(190px, 1fr)
+      auto;
   }
 
   .research-groups-archive__actions {
