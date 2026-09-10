@@ -77,15 +77,18 @@ if ($background_color === 'none') {
                             : get_template_directory_uri() . '/assets/avatar-male.png';
                         $team_photo_url = $team_photo ? $team_photo : $avatar_fallback;
                         $team_modal_id = 'teams-new-version-modal-' . get_the_ID() . '-' . $team_index;
+                        $has_team_bio = !empty(trim(wp_strip_all_tags($team_bio)));
                         ?>
                         <div class="teams-new-version__item">
                             <button
                                 type="button"
-                                class="teams-new-version__card"
+                                class="teams-new-version__card<?php echo $has_team_bio ? ' has-bio' : ''; ?>"
                                 style="<?php echo esc_attr($card_style); ?>"
-                                data-bs-toggle="modal"
-                                data-bs-target="#<?php echo esc_attr($team_modal_id); ?>"
-                                aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $team_name)); ?>">
+                                <?php if ($has_team_bio) : ?>
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#<?php echo esc_attr($team_modal_id); ?>"
+                                    aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $team_name)); ?>"
+                                <?php endif; ?>>
                                 <img src="<?php echo esc_url($team_photo_url); ?>" alt="<?php echo esc_attr($team_name); ?>">
                                 <div class="teams-new-version__card-body">
                                     <div>
@@ -102,6 +105,7 @@ if ($background_color === 'none') {
                                     </span>
                                 </div>
                             </button>
+                            <?php if ($has_team_bio) : ?>
                             <div class="modal fade" id="<?php echo esc_attr($team_modal_id); ?>" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
                                     <div class="modal-content">
@@ -149,6 +153,7 @@ if ($background_color === 'none') {
                                     </div>
                                 </div>
                             </div>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -211,10 +216,13 @@ if ($background_color === 'none') {
         height: 100%;
         min-height: 100%;
 
-        cursor: pointer;
         color: var(--secondary-blue) !important;
         background: transparent;
 
+    }
+
+    .teams-new-version__card.has-bio {
+        cursor: pointer;
     }
 
     .teams-new-version__card:hover {

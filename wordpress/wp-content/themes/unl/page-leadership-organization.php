@@ -103,10 +103,9 @@ $private_associates_members = $private_associates['members'] ?? array();
 
         .inner-article-col {
             border-radius: 2rem !important;
-            cursor: pointer;
         }
 
-        .inner-article-col:hover {
+        .has-bio .inner-article-col:hover {
             color: var(--secondary-pink);
         }
 
@@ -180,6 +179,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             $member_cienciavitae = get_field('cienciavitae', $member_id);
                                             $member_linkedin = get_field('linkedin', $member_id);
                                             $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
+                                            $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                             $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
                                             $avatar_fallback = 'female' === $member_avatar
                                                 ? get_template_directory_uri() . '/assets/avatar-female.png'
@@ -187,7 +187,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                             $profile_key = 'profile-board-' . get_the_ID() . '-' . $row_index . '-' . $member_index;
                                             ?>
-                                            <div class=" js-profile col-6 col-md-4 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                            <div class="<?php echo $has_member_content ? 'js-profile has-bio ' : ''; ?>col-6 col-md-4 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                                 <div  class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                     <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                     <div class="content-col-inner p-3">
@@ -301,6 +301,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_orcid = get_field('orcid', $member_id);
                                         $member_cienciavitae = get_field('cienciavitae', $member_id);
                                         $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
+                                        $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
                                         $avatar_fallback = 'female' === $member_avatar
                                             ? get_template_directory_uri() . '/assets/avatar-female.png'
@@ -308,7 +309,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-coordination-' . get_the_ID() . '-' . $member_index;
                                         ?>
-                                        <div class=" col-6 col-md-4 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class="<?php echo $has_member_content ? 'has-bio ' : ''; ?>col-6 col-md-4 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -439,6 +440,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_orcid = get_field('orcid', $member_id);
                                         $member_cienciavitae = get_field('cienciavitae', $member_id);
                                         $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
+                                        $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
                                         $avatar_fallback = 'female' === $member_avatar
                                             ? get_template_directory_uri() . '/assets/avatar-female.png'
@@ -446,7 +448,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-0';
                                     ?>
-                                        <div class="js-open-popup js-profile col-12 col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class="<?php echo $has_member_content ? 'js-open-popup js-profile has-bio ' : ''; ?>col-12 col-md-3 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -544,6 +546,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_orcid = get_field('orcid', $member_id);
                                         $member_cienciavitae = get_field('cienciavitae', $member_id);
                                         $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
+                                        $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
                                         $avatar_fallback = 'female' === $member_avatar
                                             ? get_template_directory_uri() . '/assets/avatar-female.png'
@@ -551,7 +554,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-' . ($member_index + 1);
                                         ?>
-                                        <div class=" col-6 col-md-3 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class="<?php echo $has_member_content ? 'has-bio ' : ''; ?>col-6 col-md-3 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">

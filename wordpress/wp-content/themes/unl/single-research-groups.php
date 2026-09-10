@@ -21,6 +21,7 @@ $lab_about_text = isset($lab_about['lab_about_text']) ? $lab_about['lab_about_te
 $publications_popup_text = isset($lab_about['publications_popup_text']) ? $lab_about['publications_popup_text'] : '';
 $awards_popup_text = isset($lab_about['awards_popup_text']) ? $lab_about['awards_popup_text'] : '';
 $links_popup_text = isset($lab_about['links_popup_text']) ? $lab_about['links_popup_text'] : '';
+$has_bio_text = !empty(trim(wp_strip_all_tags($bio_text)));
 $teams = get_field('teams');
 $publications = (is_array($lab_about) && !empty($lab_about['publications']) && is_array($lab_about['publications']))
     ? $lab_about['publications']
@@ -32,6 +33,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
 <main class="n__page">
     <!-- Button trigger modal -->
     <!-- Modal -->
+    <?php if ($has_bio_text) : ?>
     <div class="modal fade" id="modalBio" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -83,6 +85,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
             </div>
         </div>
     </div>
+    <?php endif; ?>
     <div class="page-title-banner">
         <div class="container">
             <div class="n__meta">
@@ -113,7 +116,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
             <div id="research-group-about">
                 <div class="research-group-about-wrapper">
                     <div class="n__left">
-                        <div id="lab-researcher-bio" class="n__researcher n__researcher--bio " data-bs-toggle="modal" data-bs-target="#modalBio" tabindex="0" role="button" aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $profile_name)); ?>">
+                        <div id="lab-researcher-bio" class="n__researcher n__researcher--bio <?php echo $has_bio_text ? 'has-bio' : ''; ?>"<?php echo $has_bio_text ? ' data-bs-toggle="modal" data-bs-target="#modalBio" tabindex="0" role="button" aria-label="' . esc_attr(sprintf(__('Open %s profile', 'unl'), $profile_name)) . '"' : ''; ?>>
                             <div>
                                 <img class="researcher__photo"
                                     src="<?php echo esc_url($profile_image['url']); ?>"
@@ -184,13 +187,16 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                 : get_template_directory_uri() . '/assets/avatar-male.png';
                             $team_photo_url = $team_photo ? $team_photo : $avatar_fallback;
                             $team_bio = apply_filters('the_content', get_post_field('post_content', $team_id));
+                            $has_team_bio = !empty(trim(wp_strip_all_tags($team_bio)));
                             $team_modal_id = 'modalTeamBio-' . $group_id . '-' . $team_index;
                         ?>
                             <button type="button"
-                                class="js-profile team-profile__wrapper justify-content-center col-12 col-md-2 d-flex p-0 border-0 bg-transparent"
-                                data-bs-toggle="modal"
-                                data-bs-target="#<?php echo esc_attr($team_modal_id); ?>"
-                                aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $team_name)); ?>">
+                                class="<?php echo $has_team_bio ? 'js-profile has-bio ' : ''; ?>team-profile__wrapper justify-content-center col-12 col-md-2 d-flex p-0 border-0 bg-transparent"
+                                <?php if ($has_team_bio) : ?>
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#<?php echo esc_attr($team_modal_id); ?>"
+                                    aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $team_name)); ?>"
+                                <?php endif; ?>>
                                 <div class="profile__team-member mb-3">
                                     <img class="profile__photo" src="<?php echo esc_url($team_photo_url); ?>"
                                         alt="<?php echo esc_attr($team_name); ?>">
@@ -215,6 +221,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                     </div>
                                 </div>
                             </button>
+                            <?php if ($has_team_bio) : ?>
                             <div class="modal fade" id="<?php echo esc_attr($team_modal_id); ?>" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
                                     <div class="modal-content">
@@ -263,6 +270,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                     </div>
                                 </div>
                             </div>
+                            <?php endif; ?>
                         <?php endforeach; ?>
                     </div>
                 </div>

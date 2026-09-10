@@ -56,11 +56,14 @@ get_header();
             background-color: var(--secondary-pink) !important;
             border-radius: 1rem;
             color: var(--secondary-blue);
-            cursor: pointer;
             display: flex;
             flex-direction: column;
             overflow: hidden;
             transition: color 0.3s ease;
+        }
+
+        #teams .has-bio .inner-article-col {
+            cursor: pointer;
         }
 
         #teams .js-profile:hover .inner-article-col,
@@ -253,9 +256,10 @@ get_header();
                                             ? get_template_directory_uri() . '/assets/avatar-female.png'
                                             : get_template_directory_uri() . '/assets/avatar-male.png';
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
+                                        $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $profile_key = 'profile-technology-platform-team-' . get_the_ID() . '-' . $member_index;
                                         ?>
-                                        <div class="js-profile col-6 col-md-4 col-lg-3 mb-3" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($profile_key); ?>" tabindex="0">
+                                        <div class="<?php echo $has_member_content ? 'js-profile has-bio ' : ''; ?>col-6 col-md-4 col-lg-3 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -276,6 +280,7 @@ get_header();
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php if ($has_member_content) : ?>
                                         <div class="modal fade" id="<?php echo esc_attr($profile_key); ?>" tabindex="-1" aria-labelledby="modalBioLabel" aria-hidden="true">
                                             <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg">
                                                 <div class="modal-content">
@@ -324,6 +329,7 @@ get_header();
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php endif; ?>
                                     <?php endforeach; ?>
                                 </div>
                             <?php endif; ?>

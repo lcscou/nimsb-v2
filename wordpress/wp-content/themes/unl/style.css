@@ -4771,7 +4771,7 @@ main:has(.team) {
     gap: 2rem;
     flex-wrap: wrap;
   }
-  .profile:not(.no-profile) {
+  .profile.has-full-bio {
     background-color: var(--soft-blue);
     border-radius: 2rem;
     color: var(--white);
@@ -5199,7 +5199,7 @@ body:has(.research-groups) {
   text-align: center;
   text-transform: uppercase;
 }
-.team-profile__wrapper {
+.team-profile__wrapper.has-bio {
   cursor: pointer;
   gap: 1rem;
 }
@@ -7403,4 +7403,14 @@ body:has(.fancybox__container) .n__header {
 
 .bi-blue path {
   fill: red !important;
+}
+
+.plus path {
+  stroke-width: 8px;
+  stroke-linecap: round !important;
+
+}
+
+[data-bs-toggle="modal"] {
+  cursor: pointer;
 }

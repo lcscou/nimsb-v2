@@ -35,7 +35,7 @@ $team_group = get_sub_field('team_group');
                             <div class="team-content w-100">
                                 <?php if ($team['persons_photo'] || $team["persons_bio"] || $team["persons_full_bio"]) : ?>
                                     <?php $team_leader_modal_id = 'team-leader-modal-' . get_the_ID() . '-' . $index; ?>
-                                    <div class="team-member__profile profile bg-purple col-12 col-md-3"<?php echo $team["persons_full_bio"] ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($team_leader_modal_id) . '" tabindex="0"' : ''; ?>>
+                                    <div class="team-member__profile profile <?php echo $team["persons_full_bio"] ? 'has-full-bio ' : ''; ?>bg-purple col-12 col-md-3"<?php echo $team["persons_full_bio"] ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($team_leader_modal_id) . '" tabindex="0"' : ''; ?>>
                                         <?php if ($team['persons_photo']) : ?>
                                             <div class="team-member__photo-wrap">
                                                 <img class="team-member__photo" src="<?php echo esc_attr($team['persons_photo']["url"]); ?>" alt="<?php echo esc_attr($team['persons_photo']["alt"]); ?>">
@@ -124,7 +124,7 @@ $team_group = get_sub_field('team_group');
                                                         <?php foreach ($department["person"] as $person_index => $person) : ?>
                                                             <?php $person_modal_id = 'team-person-modal-' . get_the_ID() . '-' . $index . '-' . $dept_index . '-' . $person_index; ?>
                                                             <div class="profile-wrapper accordion-profile justify-content-center col-12 col-md-3 d-flex">
-                                                                <div class="profile <?php echo !$person["persons_small_bio"] || !$person["persons_photo"] ? 'no-profile' : ''; ?> <?php echo $person["purple_background"] == 1 ? 'bg-purple' : ''; ?> mb-3 w-100"<?php echo $person["persons_full_bio"] ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($person_modal_id) . '" tabindex="0"' : ''; ?>>
+                                                                <div class="profile <?php echo $person["persons_full_bio"] ? 'has-full-bio' : ''; ?> <?php echo !$person["persons_small_bio"] || !$person["persons_photo"] ? 'no-profile' : ''; ?> <?php echo $person["purple_background"] == 1 ? 'bg-purple' : ''; ?> mb-3 w-100"<?php echo $person["persons_full_bio"] ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($person_modal_id) . '" tabindex="0"' : ''; ?>>
                                                                     <?php if ($person["persons_photo"]) : ?>
                                                                         <div class="team-member__photo-wrap">
                                                                             <img class="team-member__photo" src="<?php echo esc_attr($person["persons_photo"]["url"]); ?>" alt="<?php echo esc_attr($person["persons_photo"]["alt"]); ?>">
