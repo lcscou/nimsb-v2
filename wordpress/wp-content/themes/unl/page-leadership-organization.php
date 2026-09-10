@@ -74,7 +74,7 @@ $private_associates_members = $private_associates['members'] ?? array();
         max-width: 100%;
         max-height: 100%;
         width: auto;
-        
+
         height: auto;
         object-fit: contain;
     }
@@ -187,8 +187,8 @@ $private_associates_members = $private_associates['members'] ?? array();
                                             $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                             $profile_key = 'profile-board-' . get_the_ID() . '-' . $row_index . '-' . $member_index;
                                             ?>
-                                            <div class="<?php echo $has_member_content ? 'js-profile has-bio ' : ''; ?>col-6 col-md-4 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
-                                                <div  class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
+                                            <div class="<?php echo $has_member_content ? 'js-profile has-bio ' : ''; ?>col-6 col-md-4 mb-3" <?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
+                                                <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                     <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                     <div class="content-col-inner p-3">
                                                         <div class="team-member__small-bio team-member__role p-2 d-flex justify-content-between">
@@ -309,7 +309,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-coordination-' . get_the_ID() . '-' . $member_index;
                                         ?>
-                                        <div class="<?php echo $has_member_content ? 'has-bio ' : ''; ?>col-6 col-md-4 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
+                                        <div class="<?php echo $has_member_content ? 'has-bio ' : ''; ?>col-6 col-md-4 mb-3" <?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -320,7 +320,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                                                 <p class="role mb-0 video"><?php echo esc_html($member_role); ?></p>
                                                             <?php endif; ?>
                                                         </div>
-                                                        <p class="plus my-3 ms-4 text-end position-absolute my-3 start-0 bottom-0 ms-4" font-weight: 700; font-size: 1.8rem;">
+                                                        <p class="plus  ms-4 text-end position-absolute my-4 start-0 bottom-0 ms-4" font-weight: 700; font-size: 1.8rem;">
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none" aria-hidden="true" focusable="false">
                                                                 <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
                                                                 <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
@@ -448,7 +448,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-0';
                                     ?>
-                                        <div class="<?php echo $has_member_content ? 'js-open-popup js-profile has-bio ' : ''; ?>col-12 col-md-3 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
+                                        <div class="<?php echo $has_member_content ? 'js-open-popup js-profile has-bio ' : ''; ?>col-12 col-md-3 mb-3" <?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">
@@ -554,7 +554,7 @@ $private_associates_members = $private_associates['members'] ?? array();
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-' . ($member_index + 1);
                                         ?>
-                                        <div class="<?php echo $has_member_content ? 'has-bio ' : ''; ?>col-6 col-md-3 mb-3"<?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
+                                        <div class="<?php echo $has_member_content ? 'has-bio ' : ''; ?>col-6 col-md-3 mb-3" <?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($profile_key) . '" tabindex="0"' : ''; ?>>
                                             <div class="inner-article-col bg-white position-relative pb-4" style="height: 100%;">
                                                 <img src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
                                                 <div class="content-col-inner p-3">

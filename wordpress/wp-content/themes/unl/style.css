@@ -7405,10 +7405,16 @@ body:has(.fancybox__container) .n__header {
   fill: red !important;
 }
 
-.plus path {
-  stroke-width: 8px;
-  stroke-linecap: round !important;
+.plus svg {
+  width: 20px;
+  height: 20px;
+  /* let the round cap render outside the tight viewBox instead of getting clipped */
+  overflow: visible;
+}
 
+.plus path {
+  stroke-width: 12px;
+  stroke-linecap: round !important;
 }
 
 [data-bs-toggle="modal"] {
