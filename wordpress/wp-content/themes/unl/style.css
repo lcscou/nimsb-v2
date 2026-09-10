@@ -7418,7 +7418,7 @@ body:has(.fancybox__container) .n__header {
 }
 
 .plus path {
-  stroke-width: 1px;
+  stroke-width: 10px;
   stroke-linecap: round !important;
 }
 
