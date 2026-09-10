@@ -16,6 +16,10 @@ $private_associates = get_field('private_associates');
 $private_associates_title = $private_associates['title'] ?? '';
 $private_associates_text = $private_associates['text'] ?? '';
 $private_associates_members = $private_associates['members'] ?? array();
+
+$scientific_and_impact_advisory_board = get_field('scientific_and_impact_advisory_board');
+$scientific_and_impact_advisory_board_title = $scientific_and_impact_advisory_board['title'] ?? '';
+$scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_board['text'] ?? '';
 ?>
 <style>
     .inner-article-col.bg-white>img {
@@ -635,6 +639,24 @@ $private_associates_members = $private_associates['members'] ?? array();
             </div>
         </section>
     <?php endif; ?>
+    <?php if (!empty($scientific_and_impact_advisory_board_title) || !empty($scientific_and_impact_advisory_board_text)) : ?>
+        <section class="container-fluid p-0 relative z-1 mt-5">
+            <div class="container-col container">
+                <div class="leadership">
+                    <div class="leadership-supervisory">
+                        <div class="col-12 p-5">
+                            <?php if (!empty($scientific_and_impact_advisory_board_title)) : ?>
+                                <h4 class="mb-4 text-pink"><?php echo esc_html($scientific_and_impact_advisory_board_title); ?></h4>
+                            <?php endif; ?>
+                            <?php if (!empty($scientific_and_impact_advisory_board_text)) : ?>
+                                <?php echo apply_filters('the_content', $scientific_and_impact_advisory_board_text); ?>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
     <?php if (!empty($private_associates_title) || !empty($private_associates_text) || !empty($private_associates_members)) : ?>
         <section class="container-fluid p-0 relative z-1 mt-5">
             <div class="container-col container">
@@ -642,10 +664,37 @@ $private_associates_members = $private_associates['members'] ?? array();
                     <div class="leadership-supervisory">
                         <div class="col-12 p-5">
                             <?php if (!empty($private_associates_title)) : ?>
-                                <h4 class="mb-4 text-pink"><?php echo esc_html($private_associates_title); ?></h4>
+                                <h3 class="mb-4 text-white text-uppercase pb-3"><?php echo esc_html($private_associates_title); ?></h3>
+                                <!-- <h4 class="mb-4 text-pink"></h4> -->
                             <?php endif; ?>
                             <?php if (!empty($private_associates_text)) : ?>
                                 <?php echo apply_filters('the_content', $private_associates_text); ?>
+                            <?php endif; ?>
+                            <?php if (!empty($private_associates_members)) : ?>
+                                <div class="coordination-institutions row">
+                                    <?php foreach ($private_associates_members as $associate) : ?>
+                                        <?php
+                                        $associate_id = is_object($associate) ? $associate->ID : (int) $associate;
+                                        if (!$associate_id) {
+                                            continue;
+                                        }
+                                        $associate_title = get_the_title($associate_id);
+                                        $associate_image = get_the_post_thumbnail_url($associate_id, 'medium');
+                                        ?>
+                                        <div class="col-6 col-md-3 mb-3">
+                                            <div class="coordination-institutions__card">
+                                                <div class="coordination-institutions__figure">
+                                                    <?php if ($associate_image) : ?>
+                                                        <img src="<?php echo esc_url($associate_image); ?>" alt="<?php echo esc_attr($associate_title); ?>">
+                                                    <?php endif; ?>
+                                                </div>
+                                                <?php if (!empty($associate_title)) : ?>
+                                                    <p class="coordination-institutions__title"><?php echo esc_html($associate_title); ?></p>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
                             <?php endif; ?>
                         </div>
                     </div>
