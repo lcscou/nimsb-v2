@@ -8,7 +8,7 @@
  */
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.2.5');
+	define('_S_VERSION', '1.2.6');
 }
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -955,6 +955,35 @@ function rg_load_know_better_our_research_template()
 	}
 }
 add_action('template_redirect', 'rg_load_know_better_our_research_template');
+/**
+ * Flush rewrite rules once after CPT registration so archive pagination (e.g. /news/page/2/) resolves.
+ * Also purges LiteSpeed Cache, since a previously cached 404 response would otherwise keep being served.
+ */
+function unl_maybe_flush_rewrite_rules()
+{
+	if (get_option('unl_rewrite_rules_flushed') !== _S_VERSION) {
+		flush_rewrite_rules();
+		update_option('unl_rewrite_rules_flushed', _S_VERSION);
+
+		if (has_action('litespeed_purge_all')) {
+			do_action('litespeed_purge_all');
+		}
+	}
+}
+add_action('init', 'unl_maybe_flush_rewrite_rules', 999);
+/**
+ * Align the main "news" archive query's posts_per_page with the
+ * posts-cards-list component (9/page), so WP's own pagination bounds check
+ * doesn't 404 valid pages (main query default of 10/page vs the component's
+ * 9/page would produce mismatched max_num_pages).
+ */
+function unl_archive_news_main_query_posts_per_page($query)
+{
+	if (!is_admin() && $query->is_main_query() && is_post_type_archive('news')) {
+		$query->set('posts_per_page', 9);
+	}
+}
+add_action('pre_get_posts', 'unl_archive_news_main_query_posts_per_page');
 /**
  * Highlight custom post type archive/list menu items when viewing a single post of that type.
  *

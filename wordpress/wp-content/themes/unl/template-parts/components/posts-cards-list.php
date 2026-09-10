@@ -56,7 +56,14 @@ if (!empty($categories)) {
 $cards_query = new WP_Query($query_args);
 $current_page = max(1, (int) $component_args['paged']);
 $total_pages = max(1, (int) $cards_query->max_num_pages);
-$base_page_url = get_permalink(get_queried_object_id());
+
+if (is_post_type_archive($query_args['post_type'])) {
+    // Post type archives have no queried object ID; get_permalink(0) would wrongly fall back to the current post.
+    $base_page_url = get_post_type_archive_link($query_args['post_type']);
+} else {
+    $queried_object_id = get_queried_object_id();
+    $base_page_url = $queried_object_id ? get_permalink($queried_object_id) : '';
+}
 
 if (empty($base_page_url)) {
     $base_page_url = home_url('/');
@@ -64,15 +71,30 @@ if (empty($base_page_url)) {
 
 if (!function_exists('unl_archive_news_build_page_url')) {
     /**
-     * Build archive-news pagination URL preserving query string.
+     * Build archive pagination URL, honoring pretty permalinks (/page/N/) when enabled,
+     * since ?paged=N 404s on post type archives when a permalink structure is set.
      */
     function unl_archive_news_build_page_url($base_url, $page_number)
     {
         $page_number = max(1, (int) $page_number);
-        $url = remove_query_arg('paged', $base_url);
+        $base_url = remove_query_arg('paged', $base_url);
 
-        if ($page_number > 1) {
-            $url = add_query_arg('paged', $page_number, $url);
+        if ($page_number <= 1) {
+            return esc_url($base_url);
+        }
+
+        if (get_option('permalink_structure')) {
+            $parsed = wp_parse_url($base_url);
+            $path = isset($parsed['path']) ? $parsed['path'] : '/';
+            $url = trailingslashit($path) . user_trailingslashit('page/' . $page_number, 'paged');
+
+            if (!empty($parsed['query'])) {
+                $url .= '?' . $parsed['query'];
+            }
+
+            $url = home_url($url);
+        } else {
+            $url = add_query_arg('paged', $page_number, $base_url);
         }
 
         return esc_url($url);
@@ -81,7 +103,8 @@ if (!function_exists('unl_archive_news_build_page_url')) {
 ?>
 
 <section class="archive-news-cards news <?php echo esc_attr($component_args['wrapper_class']); ?>">
-    <div class="container">
+   
+<div class="container">
         <div class="archive-news-cards__header row">
             <div class="col-12">
                 <h2 style="color: #0047d4;" class="archive-news-cards__title unl-heading pb-3"><?php echo esc_html($component_args['section_title']); ?></h2>
