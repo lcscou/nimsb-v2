@@ -116,7 +116,7 @@ $team_group = get_sub_field('team_group');
                                                                             <div>
                                                                                 <?php echo wp_kses($person["persons_small_bio"], array('p' => array(), 'h6' => array(), 'h5' => array(), 'h4' => array(), 'h3' => array(), 'h2' => array(), 'h1' => array(), 'strong' => array(), 'em' => array())); ?>
                                                                             </div>
-                                                                            <div class="text-end">
+                                                                            <div class="text-end plus">
                                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none">
                                                                                     <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
                                                                                     <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
