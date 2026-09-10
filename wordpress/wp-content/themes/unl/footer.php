@@ -112,7 +112,12 @@ $social_bluesky = $footer_info['bluesky'] ?? '';
     aria-label="<?php esc_attr_e('Back to top', 'unl'); ?>"
     title="<?php esc_attr_e('Back to top', 'unl'); ?>"
     hidden>
-    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    <div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-up">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M6 15l6 -6l6 6" />
+        </svg>
+    </div>
     <span class="screen-reader-text"><?php esc_html_e('Back to top', 'unl'); ?></span>
 </button>
 
