@@ -1,7 +1,7 @@
 <?php
 $section_title = get_sub_field('section_title');
 $section_text = get_sub_field('text');
-$team_items = get_sub_field('team');
+$team_items = get_sub_field('teams');
 $background_color = get_sub_field('background_color') ?: 'white';
 $malha = (bool) get_sub_field('malha');
 $columns = (int) get_sub_field('columns');
