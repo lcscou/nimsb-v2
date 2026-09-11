@@ -233,6 +233,16 @@
       pageDots: false,
     });
 
+    //Single news related slider
+    $(".single-news-related__slider").flickity({
+      cellSelector: ".single-news-related__cell",
+      cellAlign: "left",
+      contain: true,
+      prevNextButtons: true,
+      pageDots: false,
+      groupCells: true,
+    });
+
     //Slider image
     $(".container-fluid-slider .flickity-page-dots").addClass(
       "container mx-auto",

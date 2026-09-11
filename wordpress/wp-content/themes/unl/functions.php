@@ -158,6 +158,7 @@ function unl_scripts()
 	wp_enqueue_style('header', $theme_uri . '/css/header.css', array(), _S_VERSION);
 	wp_enqueue_style('single-research-groups', $theme_uri . '/css/single-research-groups.css', array(), _S_VERSION);
 	wp_enqueue_style('single-know-better-our-research', $theme_uri . '/css/single-know-better-our-research.css', array(), _S_VERSION);
+	wp_enqueue_style('single-news', $theme_uri . '/css/single-news.css', array(), _S_VERSION);
 	if (is_front_page()) {
 		wp_enqueue_style('unl-content-hero', $theme_uri . '/css/content-hero.css', array('unl-style'), _S_VERSION);
 	}
