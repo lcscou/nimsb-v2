@@ -90,9 +90,11 @@ if ($background) {
                 ?>
                     <!--Variables-->
                     <?php
-                    $background_image = wp_get_attachment_image_src(get_post_thumbnail_id($call), "call_to_action");
                     $background_color = get_field('cor_de_background', $call);
                     $titulo = get_the_title($call);
+                    $is_news = get_post_type($call) === 'news';
+                    $news_list_image = $is_news ? unl_get_news_list_image('call_to_action', array('class' => 'img-bg-col', 'alt' => $titulo), $call) : '';
+                    $background_image = $is_news ? $news_list_image : wp_get_attachment_image_src(get_post_thumbnail_id($call), "call_to_action");
                     $raw_excerpt = get_the_excerpt($call);
                     $content = '';
                     if (!empty($raw_excerpt)) {
@@ -126,6 +128,8 @@ if ($background) {
                                     <?php endif; ?>
                                     <?php if ($image) : ?>
                                         <img class="w-100" src="<?php echo $image['sizes']['call_to_action_images']; ?>" alt="<?php echo $image['title']; ?>">
+                                    <?php elseif ($is_news) : ?>
+                                        <?php echo unl_get_news_list_image('call_to_action_images', array('class' => 'w-100', 'alt' => $titulo), $call); ?>
                                     <?php else : ?>
                                         <?php echo get_the_post_thumbnail($call, 'call_to_action_images'); ?>
                                     <?php endif; ?>
@@ -150,7 +154,11 @@ if ($background) {
                                 <?php if ($background_image) : ?>
                                     <div class="call-before-bg-img">
                                         <div class="inner-container call-bg-image position-relative d-block">
-                                            <img class="img-bg-col" src="<?php echo $background_image[0]; ?>" alt="<?php echo $titulo; ?>">
+                                            <?php if ($is_news) : ?>
+                                                <?php echo $background_image; ?>
+                                            <?php else : ?>
+                                                <img class="img-bg-col" src="<?php echo $background_image[0]; ?>" alt="<?php echo $titulo; ?>">
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <div class="content py-3 px-2 <?php echo $background == 'bg-malha-white' ? 'bg-blue' : ''; ?> ">

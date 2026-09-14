@@ -69,8 +69,9 @@ while (have_posts()) :
                         <div class="single-news-related__cell">
                             <a href="<?php the_permalink(); ?>" class="single-news-related__card">
                                 <div class="single-news-related__media">
-                                    <?php if (has_post_thumbnail()) : ?>
-                                        <?php the_post_thumbnail('artigos_lista', array('class' => 'single-news-related__image')); ?>
+                                    <?php $news_list_image = unl_get_news_list_image('artigos_lista', array('class' => 'single-news-related__image')); ?>
+                                    <?php if ($news_list_image) : ?>
+                                        <?php echo $news_list_image; ?>
                                     <?php else : ?>
                                         <span class="single-news-related__placeholder" aria-hidden="true"></span>
                                     <?php endif; ?>

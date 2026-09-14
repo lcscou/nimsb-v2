@@ -95,6 +95,25 @@ function unl_setup()
 	);
 }
 add_action('after_setup_theme', 'unl_setup');
+
+/**
+ * Get the image used for news listings, falling back to the featured image.
+ *
+ * @param string $size Image size.
+ * @param array  $attr Image attributes.
+ * @param int    $post_id Post ID.
+ * @return string
+ */
+function unl_get_news_list_image($size = 'thumbnail', $attr = array(), $post_id = 0)
+{
+	$post_id = $post_id ? absint($post_id) : get_the_ID();
+	$list_image = function_exists('get_field') ? get_field('list_image', $post_id) : false;
+	$list_image_id = is_array($list_image) ? absint($list_image['ID'] ?? 0) : absint($list_image);
+	$image_id = $list_image_id ?: get_post_thumbnail_id($post_id);
+
+	return $image_id ? (string) wp_get_attachment_image($image_id, $size, false, $attr) : '';
+}
+
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
  *

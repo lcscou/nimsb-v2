@@ -117,8 +117,9 @@ if (!function_exists('unl_archive_news_build_page_url')) {
                     <article class="archive-news-card news__container--single col-12 col-md-6 col-xl-4 col-list mb-4 px-3">
                         <div class="archive-news-card__inner">
                             <a class="archive-news-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-                                <?php if (has_post_thumbnail()) : ?>
-                                    <?php the_post_thumbnail('artigos_lista', array('class' => 'archive-news-card__image')); ?>
+                                <?php $news_list_image = unl_get_news_list_image('artigos_lista', array('class' => 'archive-news-card__image')); ?>
+                                <?php if ($news_list_image) : ?>
+                                    <?php echo $news_list_image; ?>
                                 <?php else : ?>
                                     <span class="archive-news-card__placeholder" aria-hidden="true"></span>
                                 <?php endif; ?>
