@@ -158,9 +158,9 @@ function unl_widgets_init()
 }
 add_action('widgets_init', 'unl_widgets_init');
 /**
- * Enqueue scripts and styles.
+ * Enqueue the theme styles and scripts.
  */
-function unl_scripts()
+function unl_enqueue_assets()
 {
 	$theme_uri = get_template_directory_uri();
 	wp_enqueue_style('unl-bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css', array(), '5.1.3');
@@ -231,12 +231,13 @@ function unl_scripts()
 	});
 });"
 	);
-	wp_enqueue_script('js', $theme_uri . '/js/js.js', array('jquery', 'jquery-ui-sortable', 'flickity', 'flickity-fade', 'unl-bootstrap', 'unl-simple-parallax', 'unl-masonry', 'unl-gsap', 'unl-overlayscrollbars', 'unl-fancybox'), 2.8, true);
+	wp_enqueue_script('js', $theme_uri . '/js/js.js', array('jquery', 'jquery-ui-sortable', 'flickity', 'flickity-fade', 'unl-bootstrap', 'unl-simple-parallax', 'unl-masonry', 'unl-gsap', 'unl-overlayscrollbars', 'unl-fancybox'), _S_VERSION, true);
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');
 	}
 }
-add_action('wp_enqueue_scripts', 'unl_scripts');
+
+add_action('wp_enqueue_scripts', 'unl_enqueue_assets');
 function unl_resource_hints($urls, $relation_type)
 {
 	if ('preconnect' !== $relation_type) {
