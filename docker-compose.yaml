@@ -1,9 +1,22 @@
 services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_nimsb
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./wordpress:/var/www/html:ro
+    depends_on:
+      - wordpress
+    networks:
+      - nimsb
+
   wordpress:
     build: .
     container_name: wordpress_nimsb
-    ports:
-      - "80:80"
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: wordpress
@@ -19,6 +32,8 @@ services:
       - db
       - mailhog
       - redis
+    networks:
+      - nimsb
 
   db:
     image: mysql:8.0
@@ -31,6 +46,8 @@ services:
       MYSQL_ROOT_PASSWORD: root
     volumes:
       - db_data:/var/lib/mysql
+    networks:
+      - nimsb
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
@@ -43,17 +60,23 @@ services:
       MYSQL_ROOT_PASSWORD: root
     depends_on:
       - db
+    networks:
+      - nimsb
 
   mailhog:
     image: mailhog/mailhog
     container_name: wordpress_nimsb_mailhog
     ports:
       - "8025:8025"
+    networks:
+      - nimsb
 
   redis:
     image: redis:alpine
     container_name: wordpress_nimsb_redis
-    restart: always
+    restart: unless-stopped
+    networks:
+      - nimsb
 
   wpcli:
     image: wordpress:cli
@@ -64,17 +87,11 @@ services:
       - wordpress
       - db
     entrypoint: wp
-
-  # ngrok:
-  #   image: wernight/ngrok
-  #   container_name: wordpress_ngrok
-  #   ports:
-  #     - "4040:4040"
-  #   environment:
-  #     NGROK_PORT: wordpress:80
-  #     NGROK_AUTH: ${NGROK_AUTH}
-  #   depends_on:
-  #     - wordpress
+    networks:
+      - nimsb
 
 volumes:
   db_data:
+
+networks:
+  nimsb:
