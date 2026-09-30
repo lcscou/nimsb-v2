@@ -1,80 +1,57 @@
 services:
   wordpress:
-    build: .
-    container_name: wordpress_nimsb
+    build:
+      args:
+        INSTALL_DEV_TOOLS: "true"
+        INSTALL_XDEBUG: "true"
     ports:
       - "80:80"
     environment:
-      WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
       XDEBUG_MODE: debug
       XDEBUG_CONFIG: client_host=host.docker.internal client_port=9003
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./wordpress:/var/www/html
       - ./php.ini:/usr/local/etc/php/php.ini
       - ./xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
     depends_on:
-      - db
-      - mailhog
-      - redis
+      mailhog:
+        condition: service_started
 
   db:
-    image: mysql:8.0
-    container_name: wordpress_nimsb_db
-    restart: always
     environment:
       MYSQL_DATABASE: wordpress
       MYSQL_USER: wordpress
       MYSQL_PASSWORD: wordpress
       MYSQL_ROOT_PASSWORD: root
-    volumes:
-      - db_data:/var/lib/mysql
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
-    container_name: wordpress_phpmyadmin_nimsb
-    restart: always
     ports:
       - "8081:80"
     environment:
       PMA_HOST: db
       MYSQL_ROOT_PASSWORD: root
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   mailhog:
     image: mailhog/mailhog
-    container_name: wordpress_nimsb_mailhog
     ports:
       - "8025:8025"
 
-  redis:
-    image: redis:alpine
-    container_name: wordpress_nimsb_redis
-    restart: always
-
   wpcli:
     image: wordpress:cli
-    container_name: wordpress_cli_nimsb
     volumes:
       - ./wordpress:/var/www/html
     depends_on:
-      - wordpress
-      - db
+      wordpress:
+        condition: service_started
+      db:
+        condition: service_healthy
     entrypoint: wp
-
-  # ngrok:
-  #   image: wernight/ngrok
-  #   container_name: wordpress_ngrok
-  #   ports:
-  #     - "4040:4040"
-  #   environment:
-  #     NGROK_PORT: wordpress:80
-  #     NGROK_AUTH: ${NGROK_AUTH}
-  #   depends_on:
-  #     - wordpress
-
-volumes:
-  db_data:

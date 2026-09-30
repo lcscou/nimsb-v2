@@ -1,97 +1,31 @@
 services:
-  nginx:
-    image: nginx:alpine
-    container_name: nginx_nimsb
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - ./wordpress:/var/www/html:ro
-    depends_on:
-      - wordpress
-    networks:
-      - nimsb
-
   wordpress:
-    build: .
-    container_name: wordpress_nimsb
+    build:
+      context: .
     environment:
       WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: wordpress
-      WORDPRESS_DB_NAME: wordpress
-      XDEBUG_MODE: debug
-      XDEBUG_CONFIG: client_host=host.docker.internal client_port=9003
-    volumes:
-      - ./wordpress:/var/www/html
-      - ./php.ini:/usr/local/etc/php/php.ini
-      - ./xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
+    restart: unless-stopped
     depends_on:
-      - db
-      - mailhog
-      - redis
-    networks:
-      - nimsb
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
   db:
     image: mysql:8.0
-    container_name: wordpress_nimsb_db
-    restart: always
-    environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wordpress
-      MYSQL_PASSWORD: wordpress
-      MYSQL_ROOT_PASSWORD: root
+    restart: unless-stopped
     volumes:
       - db_data:/var/lib/mysql
-    networks:
-      - nimsb
-
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
-    container_name: wordpress_phpmyadmin_nimsb
-    restart: always
-    ports:
-      - "8081:80"
-    environment:
-      PMA_HOST: db
-      MYSQL_ROOT_PASSWORD: root
-    depends_on:
-      - db
-    networks:
-      - nimsb
-
-  mailhog:
-    image: mailhog/mailhog
-    container_name: wordpress_nimsb_mailhog
-    ports:
-      - "8025:8025"
-    networks:
-      - nimsb
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
 
   redis:
     image: redis:alpine
-    container_name: wordpress_nimsb_redis
     restart: unless-stopped
-    networks:
-      - nimsb
-
-  wpcli:
-    image: wordpress:cli
-    container_name: wordpress_cli_nimsb
-    volumes:
-      - ./wordpress:/var/www/html
-    depends_on:
-      - wordpress
-      - db
-    entrypoint: wp
-    networks:
-      - nimsb
 
 volumes:
   db_data:
-
-networks:
-  nimsb:

@@ -52,3 +52,5 @@ db_data/
 Thumbs.db
 .idea/
 .env
+.env.*
+!.env.production.example
