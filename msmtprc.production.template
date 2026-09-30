@@ -1,0 +1,11 @@
+defaults
+auth on
+tls on
+tls_starttls on
+
+account default
+host ${SMTP_HOST}
+port ${SMTP_PORT}
+from ${SMTP_FROM}
+user ${SMTP_USER}
+passwordeval "cat /run/secrets/smtp_password"

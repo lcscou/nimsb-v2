@@ -18,6 +18,7 @@ wordpress/wp-content/*
 wordpress/wp-content/themes/*
 !wordpress/wp-content/themes/unl/
 wordpress/wp-content/plugins/*
+!wordpress/wp-content/plugins/.gitkeep
 # !wordpress/wp-content/plugins/eara-blocks/
 
 # Uploads, cache e temporários não vão para o git

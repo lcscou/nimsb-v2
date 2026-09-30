@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!msmtprc
+!msmtprc.production.template
+!docker/
+!docker/wordpress-entrypoint.sh
+!wordpress/
+!wordpress/wp-content/
+!wordpress/wp-content/themes/
+!wordpress/wp-content/themes/unl/
+!wordpress/wp-content/themes/unl/**
+!wordpress/wp-content/plugins/
+!wordpress/wp-content/plugins/**
+wordpress/wp-content/themes/unl/vendor
+wordpress/wp-content/themes/unl/node_modules
