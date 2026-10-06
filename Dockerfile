@@ -23,3 +23,4 @@ COPY wordpress/wp-content/themes/unl/ /var/www/html/wp-content/themes/unl/
 COPY wordpress/wp-content/plugins/ /var/www/html/wp-content/plugins/
 
 ENTRYPOINT ["wordpress-entrypoint.sh"]
+CMD ["apache2-foreground"]

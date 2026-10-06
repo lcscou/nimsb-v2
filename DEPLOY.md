@@ -28,8 +28,7 @@ Os comandos `sed` preenchem as senhas do banco com valores aleatorios. Plugins p
 ## 3. Subir
 
 ```sh
-sudo docker compose -p nimsb-prod --env-file .env.production \
-  -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build
+sudo docker compose -p nimsb-prod --env-file .env.production -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build
 ```
 
 O WordPress escuta em `127.0.0.1:8080`. Os dados ficam nos volumes `db_data` e `wp_uploads`; nunca use `down -v`.
