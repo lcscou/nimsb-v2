@@ -7,11 +7,11 @@ Ubuntu Server 24.04, Docker Compose e Nginx no host com HTTPS. Cria uma instalac
 ```sh
 sudo apt-get update && sudo apt-get upgrade -y
 sudo apt-get install -y ca-certificates curl git ufw nginx certbot python3-certbot-nginx
-sudo ufw allow OpenSSH && sudo ufw allow 80/tcp && sudo ufw allow 443/tcp && sudo ufw enable
+sudo ufw allow 22/tcp && sudo ufw allow 80/tcp && sudo ufw allow 443/tcp && sudo ufw enable
 curl -fsSL https://get.docker.com | sudo sh
 ```
 
-Aponte o DNS (`A`/`AAAA`) do dominio para o servidor.
+Aponte o DNS do dominio `local.x00.online` para o servidor (ver secao 4, passo 1). Sem isso o HTTPS nao funciona.
 
 ## 2. Projeto e variaveis
 
@@ -35,13 +35,34 @@ O WordPress escuta em `127.0.0.1:8080`. Os dados ficam nos volumes `db_data` e `
 
 ## 4. Nginx e HTTPS
 
-Crie `/etc/nginx/sites-available/nimsb` (troque `www.exemplo.com`):
+### 4.1 DNS (obrigatorio antes do certificado)
+
+O erro `no valid A records found for local.x00.online` significa que o dominio nao resolve para nenhum IP publico. Crie no painel DNS da zona `x00.online`:
+
+| Tipo | Nome | Valor |
+|------|------|-------|
+| A | `local` | IP publico IPv4 do servidor |
+| AAAA | `local` | IP publico IPv6 (opcional; so crie se o servidor tiver IPv6 e o Nginx escutar nele) |
+
+Se usar Cloudflare, deixe o registro como "DNS only" (nuvem cinza) ate emitir o certificado. Verifique a propagacao:
+
+```sh
+dig +short A local.x00.online
+dig +short AAAA local.x00.online
+curl -4 ifconfig.me   # deve ser igual ao A
+```
+
+Requisitos: o IP precisa ser publico (nao `192.168.x.x`/`10.x.x.x`; atras de NAT/roteador, encaminhe as portas 80 e 443 ao servidor) e as portas 80/443 devem estar abertas no firewall do provedor e no `ufw`. O Let's Encrypt valida via HTTP na porta 80, entao o dominio deve apontar para este Nginx.
+
+### 4.2 Site Nginx
+
+Crie `/etc/nginx/sites-available/nimsb`:
 
 ```nginx
 server {
     listen 80;
     listen [::]:80;
-    server_name www.exemplo.com;
+    server_name local.x00.online;
     client_max_body_size 64m;
 
     location / {
@@ -57,13 +78,32 @@ server {
 
 ```sh
 sudo ln -s /etc/nginx/sites-available/nimsb /etc/nginx/sites-enabled/nimsb
+sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d www.exemplo.com
 ```
+
+### 4.3 Certificado SSL
+
+Com o DNS resolvendo e o site HTTP respondendo (`curl -I http://local.x00.online`), emita o certificado:
+
+```sh
+sudo certbot --nginx -d local.x00.online --redirect -m seu@email.com --agree-tos
+sudo certbot renew --dry-run
+```
+
+O Certbot edita o Nginx para HTTPS e redireciona HTTP para HTTPS; a renovacao e automatica (timer do systemd).
+
+Problemas comuns:
+
+- `no valid A records`: DNS ausente ou ainda propagando; refaca 4.1 e aguarde.
+- Timeout/connection refused: portas 80/443 bloqueadas (ufw, firewall do provedor, NAT).
+- Dominio aponta para outro IP: corrija o registro `A`; remova `AAAA` incorreto.
+- Limite de tentativas do Let's Encrypt: teste com `--dry-run` antes.
+- Sem acesso publico na porta 80: use desafio DNS com `sudo certbot certonly --manual --preferred-challenges dns -d local.x00.online`.
 
 ## 5. Instalar o WordPress
 
-Acesse `https://www.exemplo.com` e conclua o instalador (titulo, usuario admin, senha). Depois ative o tema `unl` e os plugins desejados.
+Acesse `https://local.x00.online` e conclua o instalador (titulo, usuario admin, senha). Depois ative o tema `unl` e os plugins desejados.
 
 ## 6. Operacao
 

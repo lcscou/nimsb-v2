@@ -14,7 +14,7 @@ services:
       WP_ENVIRONMENT_TYPE: production
       # Salts nao sao definidos: a imagem oficial os gera automaticamente.
       WORDPRESS_CONFIG_EXTRA: |
-        define( 'FORCE_SSL_ADMIN', true );
+        define( 'FORCE_SSL_ADMIN', false );
         if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) {
           $$_SERVER['HTTPS'] = 'on';
         }
