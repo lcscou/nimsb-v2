@@ -11,7 +11,7 @@ sudo ufw allow 22/tcp && sudo ufw allow 80/tcp && sudo ufw allow 443/tcp && sudo
 curl -fsSL https://get.docker.com | sudo sh
 ```
 
-Aponte o DNS do dominio `local.x00.online` para o servidor (ver secao 4, passo 1). Sem isso o HTTPS nao funciona.
+Aponte o DNS do dominio `nimsb.unl.pt` para o servidor (ver secao 4, passo 1). Sem isso o HTTPS nao funciona.
 
 ## 2. Projeto e variaveis
 
@@ -37,7 +37,7 @@ O WordPress escuta em `127.0.0.1:8080`. Os dados ficam nos volumes `db_data` e `
 
 ### 4.1 DNS (obrigatorio antes do certificado)
 
-O erro `no valid A records found for local.x00.online` significa que o dominio nao resolve para nenhum IP publico. Crie no painel DNS da zona `x00.online`:
+O erro `no valid A records found for nimsb.unl.pt` significa que o dominio nao resolve para nenhum IP publico. Crie no painel DNS da zona `x00.online`:
 
 | Tipo | Nome | Valor |
 |------|------|-------|
@@ -47,8 +47,8 @@ O erro `no valid A records found for local.x00.online` significa que o dominio n
 Se usar Cloudflare, deixe o registro como "DNS only" (nuvem cinza) ate emitir o certificado. Verifique a propagacao:
 
 ```sh
-dig +short A local.x00.online
-dig +short AAAA local.x00.online
+dig +short A nimsb.unl.pt
+dig +short AAAA nimsb.unl.pt
 curl -4 ifconfig.me   # deve ser igual ao A
 ```
 
@@ -62,7 +62,7 @@ Crie `/etc/nginx/sites-available/nimsb`:
 server {
     listen 80;
     listen [::]:80;
-    server_name local.x00.online;
+    server_name nimsb.unl.pt;
     client_max_body_size 64m;
 
     location / {
@@ -84,10 +84,10 @@ sudo nginx -t && sudo systemctl reload nginx
 
 ### 4.3 Certificado SSL
 
-Com o DNS resolvendo e o site HTTP respondendo (`curl -I http://local.x00.online`), emita o certificado:
+Com o DNS resolvendo e o site HTTP respondendo (`curl -I http://nimsb.unl.pt`), emita o certificado:
 
 ```sh
-sudo certbot --nginx -d local.x00.online --redirect -m seu@email.com --agree-tos
+sudo certbot --nginx -d nimsb.unl.pt --redirect -m seu@email.com --agree-tos
 sudo certbot renew --dry-run
 ```
 
@@ -99,11 +99,15 @@ Problemas comuns:
 - Timeout/connection refused: portas 80/443 bloqueadas (ufw, firewall do provedor, NAT).
 - Dominio aponta para outro IP: corrija o registro `A`; remova `AAAA` incorreto.
 - Limite de tentativas do Let's Encrypt: teste com `--dry-run` antes.
-- Sem acesso publico na porta 80: use desafio DNS com `sudo certbot certonly --manual --preferred-challenges dns -d local.x00.online`.
+- Sem acesso publico na porta 80: use desafio DNS com `sudo certbot certonly --manual --preferred-challenges dns -d nimsb.unl.pt`.
 
 ## 5. Instalar o WordPress
 
-Acesse `https://local.x00.online` e conclua o instalador (titulo, usuario admin, senha). Depois ative o tema `unl` e os plugins desejados.
+Acesse `https://nimsb.unl.pt` e conclua o instalador (titulo, usuario admin, senha). Depois ative o tema `unl` e os plugins desejados.
+
+### Redireciona para `:8080` / ERR_CONNECTION_TIMED_OUT
+
+O WordPress guarda a URL do site no banco. Se o instalador foi aberto por `http://IP:8080` ou `http://nimsb.unl.pt:8080`, ele passa a redirecionar para essa URL, e a porta 8080 so escuta em `127.0.0.1`. O `docker-compose.prod.yaml` agora fixa `WP_HOME`/`WP_SITEURL` em `https://nimsb.unl.pt` (altere com `WORDPRESS_SITE_URL` no `.env.production`). Depois de `git pull`, recrie o container (comando de atualizar abaixo). Sempre acesse o site pelo dominio, nunca pela porta 8080. Se aparecer loop de redirecionamento, o certificado ainda nao foi emitido (secao 4.3): emita-o ou use `WORDPRESS_SITE_URL=http://nimsb.unl.pt` temporariamente.
 
 ## 6. Operacao
 

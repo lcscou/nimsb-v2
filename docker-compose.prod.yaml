@@ -15,6 +15,8 @@ services:
       # Salts nao sao definidos: a imagem oficial os gera automaticamente.
       WORDPRESS_CONFIG_EXTRA: |
         define( 'FORCE_SSL_ADMIN', false );
+        define( 'WP_HOME', '${WORDPRESS_SITE_URL:-https://nimsb.unl.pt}' );
+        define( 'WP_SITEURL', '${WORDPRESS_SITE_URL:-https://nimsb.unl.pt}' );
         if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) {
           $$_SERVER['HTTPS'] = 'on';
         }
