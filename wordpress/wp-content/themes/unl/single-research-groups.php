@@ -116,7 +116,7 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
             <div id="research-group-about">
                 <div class="research-group-about-wrapper">
                     <div class="n__left">
-                        <div id="lab-researcher-bio" class="n__researcher n__researcher--bio <?php echo $has_bio_text ? 'has-bio' : ''; ?>"<?php echo $has_bio_text ? ' data-bs-toggle="modal" data-bs-target="#modalBio" tabindex="0" role="button" aria-label="' . esc_attr(sprintf(__('Open %s profile', 'unl'), $profile_name)) . '"' : ''; ?>>
+                        <div id="lab-researcher-bio" class="position-relative pb-4 n__researcher n__researcher--bio <?php echo $has_bio_text ? 'has-bio' : ''; ?>"<?php echo $has_bio_text ? ' data-bs-toggle="modal" data-bs-target="#modalBio" tabindex="0" role="button" aria-label="' . esc_attr(sprintf(__('Open %s profile', 'unl'), $profile_name)) . '"' : ''; ?>>
                             <div>
                                 <img class="researcher__photo"
                                     src="<?php echo esc_url($profile_image['url']); ?>"
@@ -126,15 +126,12 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                 <h5 class="font-video mb-2 font-lg fw-bold text-white">
                                     <?php echo esc_html($profile_name); ?></h5>
                                 <p class="text-capitalize"><?php echo esc_html($profile_role); ?></p>
-                                <div class="profile__icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36"
-                                        fill="none">
-                                        <path d="M1.95605 18.0312L35.7506 17.8846" stroke="var(--secondary-pink)"
-                                            stroke-width="5" stroke-linecap="round"></path>
-                                        <path d="M18.7783 1.20898L18.9275 35.0009" stroke="var(--secondary-pink)"
-                                            stroke-width="5" stroke-linecap="round"></path>
-                                    </svg>
-                                </div>
+                           <p class="plus my-3 ms-4 text-end position-absolute my-3 start-0 bottom-0 ms-4" style="font-weight: 700; font-size: 1.8rem;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none" aria-hidden="true" focusable="false">
+                                                                    <path d="M1.95605 18.0312L35.7506 17.8846" stroke="var(--secondary-pink)" stroke-width="5" stroke-linecap="round"></path>
+                                                                    <path d="M18.7783 1.20898L18.9275 35.0009" stroke="var(--secondary-pink)" stroke-width="5" stroke-linecap="round"></path>
+                                                                </svg>
+                                                            </p>
                             </div>
                             <!-- <div class="researcher__role p-3">
                                                                                                                             </div> -->
@@ -189,19 +186,18 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                             $team_bio = apply_filters('the_content', get_post_field('post_content', $team_id));
                             $has_team_bio = !empty(trim(wp_strip_all_tags($team_bio)));
                             $team_modal_id = 'modalTeamBio-' . $group_id . '-' . $team_index;
+                            $team_profile_attributes = $has_team_bio
+                                ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($team_modal_id) . '" aria-label="' . esc_attr(sprintf(__('Open %s profile', 'unl'), $team_name)) . '"'
+                                : '';
                         ?>
                             <button type="button"
                                 class="<?php echo $has_team_bio ? 'js-profile has-bio ' : ''; ?>team-profile__wrapper justify-content-center col-12 col-md-2 d-flex p-0 border-0 bg-transparent"
-                                <?php if ($has_team_bio) : ?>
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#<?php echo esc_attr($team_modal_id); ?>"
-                                    aria-label="<?php echo esc_attr(sprintf(__('Open %s profile', 'unl'), $team_name)); ?>"
-                                <?php endif; ?>>
+                                <?php echo $team_profile_attributes; ?>>
                                 <div class="profile__team-member mb-3">
                                     <img class="profile__photo" src="<?php echo esc_url($team_photo_url); ?>"
                                         alt="<?php echo esc_attr($team_name); ?>">
-                                    <div class="profile__team-member--bio p-3 d-flex justify-content-between">
-                                        <div class="bio__text">
+                                    <div class="position-relative profile__team-member--bio p-3 d-flex justify-content-between">
+                                        <div class="bio__text  pb-4">
                                             <?php if ($team_name) : ?>
                                                 <p class="mb-1"><strong><?php echo esc_html($team_name); ?></strong></p>
                                             <?php endif; ?>
@@ -210,13 +206,13 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                                             <?php endif; ?>
                                         </div>
                                         <div class="profile__icon">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36"
-                                                fill="none">
-                                                <path d="M1.95605 18.0312L35.7506 17.8846" stroke="currentColor"
-                                                    stroke-width="5" stroke-linecap="round" />
-                                                <path d="M18.7783 1.20898L18.9275 35.0009" stroke="currentColor"
-                                                    stroke-width="5" stroke-linecap="round" />
-                                            </svg>
+
+                                             <p class="plus my-3 ms-4 text-end position-absolute my-3 start-0 bottom-0 ms-4" style="font-weight: 700; font-size: 1.8rem;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 37 36" fill="none" aria-hidden="true" focusable="false">
+                                                                    <path d="M1.95605 18.0312L35.7506 17.8846" stroke="var(--primary-blue)" stroke-width="5" stroke-linecap="round"></path>
+                                                                    <path d="M18.7783 1.20898L18.9275 35.0009" stroke="var(--primary-blue)" stroke-width="5" stroke-linecap="round"></path>
+                                                                </svg>
+                                                            </p>
                                         </div>
                                     </div>
                                 </div>
