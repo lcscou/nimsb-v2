@@ -72,6 +72,7 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
         display: flex;
         flex-direction: column;
         gap: .5rem;
+        text-decoration: none;
     }
 
     .coordination-institutions__figure img {
@@ -396,9 +397,24 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                         }
                                         $institution_title = get_the_title($institution_id);
                                         $institution_image = get_the_post_thumbnail_url($institution_id, 'medium');
+                                        $institution_link = 'associate-partner' === get_post_type($institution_id)
+                                            ? get_field('link', $institution_id)
+                                            : '';
+                                        $institution_link_scheme = is_string($institution_link)
+                                            ? strtolower((string) wp_parse_url($institution_link, PHP_URL_SCHEME))
+                                            : '';
+                                        $institution_link = is_string($institution_link)
+                                            && filter_var($institution_link, FILTER_VALIDATE_URL)
+                                            && in_array($institution_link_scheme, array('http', 'https'), true)
+                                                ? $institution_link
+                                                : '';
                                         ?>
                                         <div class="col-6 col-md-3 mb-3">
-                                            <div class="coordination-institutions__card">
+                                            <?php if ($institution_link) : ?>
+                                                <a class="coordination-institutions__card" href="<?php echo esc_url($institution_link); ?>" target="_blank" rel="noopener noreferrer">
+                                            <?php else : ?>
+                                                <div class="coordination-institutions__card">
+                                            <?php endif; ?>
                                                 <div class="coordination-institutions__figure">
                                                     <?php if ($institution_image) : ?>
                                                         <img src="<?php echo esc_url($institution_image); ?>" alt="<?php echo esc_attr($institution_title); ?>">
@@ -407,7 +423,11 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                                 <?php if (!empty($institution_title)) : ?>
                                                     <p class="coordination-institutions__title"><?php echo esc_html($institution_title); ?></p>
                                                 <?php endif; ?>
-                                            </div>
+                                            <?php if ($institution_link) : ?>
+                                                </a>
+                                            <?php else : ?>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
@@ -680,9 +700,24 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                         }
                                         $associate_title = get_the_title($associate_id);
                                         $associate_image = get_the_post_thumbnail_url($associate_id, 'medium');
+                                        $associate_link = 'associate-partner' === get_post_type($associate_id)
+                                            ? get_field('link', $associate_id)
+                                            : '';
+                                        $associate_link_scheme = is_string($associate_link)
+                                            ? strtolower((string) wp_parse_url($associate_link, PHP_URL_SCHEME))
+                                            : '';
+                                        $associate_link = is_string($associate_link)
+                                            && filter_var($associate_link, FILTER_VALIDATE_URL)
+                                            && in_array($associate_link_scheme, array('http', 'https'), true)
+                                                ? $associate_link
+                                                : '';
                                         ?>
                                         <div class="col-6 col-md-3 mb-3">
-                                            <div class="coordination-institutions__card">
+                                            <?php if ($associate_link) : ?>
+                                                <a class="coordination-institutions__card" href="<?php echo esc_url($associate_link); ?>" target="_blank" rel="noopener noreferrer">
+                                            <?php else : ?>
+                                                <div class="coordination-institutions__card">
+                                            <?php endif; ?>
                                                 <div class="coordination-institutions__figure">
                                                     <?php if ($associate_image) : ?>
                                                         <img src="<?php echo esc_url($associate_image); ?>" alt="<?php echo esc_attr($associate_title); ?>">
@@ -691,7 +726,11 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                                 <?php if (!empty($associate_title)) : ?>
                                                     <p class="coordination-institutions__title"><?php echo esc_html($associate_title); ?></p>
                                                 <?php endif; ?>
-                                            </div>
+                                            <?php if ($associate_link) : ?>
+                                                </a>
+                                            <?php else : ?>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                     <?php endforeach; ?>
                                 </div>
