@@ -21,7 +21,8 @@ services:
           $$_SERVER['HTTPS'] = 'on';
         }
     volumes:
-      - wp_uploads:/var/www/html/wp-content/uploads
+      - ./wordpress/wp-content/uploads:/var/www/html/wp-content/uploads
+      - ./wordpress/wp-content/plugins:/var/www/html/wp-content/plugins
 
   db:
     environment:

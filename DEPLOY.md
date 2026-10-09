@@ -31,7 +31,7 @@ Os comandos `sed` preenchem as senhas do banco com valores aleatorios. Plugins p
 sudo docker compose -p nimsb-prod --env-file .env.production -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build
 ```
 
-O WordPress escuta em `127.0.0.1:8080`. Os dados ficam nos volumes `db_data` e `wp_uploads`; nunca use `down -v`.
+O WordPress escuta em `127.0.0.1:8080`. Os dados ficam no volume `db_data` e nas pastas `wordpress/wp-content/uploads` e `wordpress/wp-content/plugins` (bind mounts, fora do git). O entrypoint ajusta o dono delas para `www-data` a cada inicio; nunca use `down -v`.
 
 ## 4. Nginx e HTTPS
 
@@ -62,7 +62,7 @@ Crie `/etc/nginx/sites-available/nimsb`:
 server {
     listen 80;
     listen [::]:80;
-    server_name nimsb.unl.pt;
+    server_name stage.x00.online;
     client_max_body_size 64m;
 
     location / {

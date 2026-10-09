@@ -17,4 +17,11 @@ if [ "${SMTP_ENABLED:-0}" = "1" ]; then
     chmod 644 /etc/msmtprc
 fi
 
+if [ "$(id -u)" = "0" ]; then
+    for dir in uploads plugins; do
+        mkdir -p "/var/www/html/wp-content/$dir"
+        chown www-data:www-data "/var/www/html/wp-content/$dir"
+    done
+fi
+
 exec /usr/local/bin/docker-entrypoint.sh "$@"
