@@ -7425,3 +7425,13 @@ body:has(.fancybox__container) .n__header {
 [data-bs-toggle="modal"] {
   cursor: pointer;
 }
+
+.n_btn-pink {
+  background-color: var(--secondary-pink);
+  color: var(--primary-blue);
+}
+.btn.n_btn-pink:hover {
+  border-color: var(--secondary-pink) !important;
+  background-color: var(--secondary-pink) !important;
+  color: white !important;
+}
