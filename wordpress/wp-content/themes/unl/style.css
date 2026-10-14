@@ -7219,6 +7219,11 @@ main {
   background-image: url("/wp-content/themes/unl/assets/bg-mesh.svg") !important;
   background-size: 124% !important;
 }
+.bg-mesh-white {
+  background-image: url("/wp-content/themes/unl/assets/bg-white-mesh.svg") !important;
+  background-size: 124% !important;
+
+}
 .bg-mesh-blue {
   background-image: url("/wp-content/themes/unl/assets/bg-blue-mesh.svg") !important;
   background-size: 124% !important;
@@ -7434,4 +7439,15 @@ body:has(.fancybox__container) .n__header {
   border-color: var(--secondary-pink) !important;
   background-color: var(--secondary-pink) !important;
   color: white !important;
+}
+
+.text-highlight {
+  color: var(--highlight-teal) !important;
+}
+.text-highlight-darker {
+  color: #00d1d4 !important;
+}
+
+.radius-30{
+  border-radius: 30px;
 }
