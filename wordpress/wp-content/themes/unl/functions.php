@@ -8,7 +8,7 @@
  */
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.2.7');
+	define('_S_VERSION', '1.2.8');
 }
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -1148,3 +1148,13 @@ function unl_enqueue_dotlottie_script()
 <?php
 }
 add_action('wp_footer', 'unl_enqueue_dotlottie_script');
+
+
+
+add_filter('template_include', function ($template) {
+    if (is_page('data-management-plan')) {
+        error_log('WP_TEMPLATE_DEBUG: ' . $template);
+    }
+
+    return $template;
+}, 9999);
