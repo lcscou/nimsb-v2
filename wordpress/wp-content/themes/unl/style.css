@@ -5226,6 +5226,8 @@ body:has(.research-groups) {
   gap: 1.5rem;
   grid-template-columns: 1fr;
   width: 100%;
+  box-sizing: border-box;
+  padding: 20px 60px
 }
 @media screen and (min-width: 768px) {
   .team__area--items .profiles.team__members-grid {
