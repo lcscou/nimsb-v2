@@ -120,7 +120,7 @@ $team_group = get_sub_field('team_group');
                                                 <div class="team__area--items bg-blue my-3 p-3">
                                                     <h3 class="team__area--items-title text-center"><?php echo esc_html($department["department_title"]); ?></h3>
                                                     <p class="text-center c-white"><?php echo esc_html($department["department_intro"]); ?></p>
-                                                    <div class="profiles justify-content-center row">
+                                                    <div class="profiles team__members-grid">
                                                         <?php foreach (($department["persons"] ?: array()) as $person_index => $member) : ?>
                                                             <?php
                                                             $member_id = is_object($member) ? $member->ID : (int) $member;
@@ -143,7 +143,7 @@ $team_group = get_sub_field('team_group');
                                                             $person_modal_id = 'team-person-modal-' . get_the_ID() . '-' . $index . '-' . $dept_index . '-' . $person_index;
                                                             ?>
                                                             <button type="button"
-                                                                class="<?php echo $has_member_content ? 'js-profile has-bio ' : ''; ?>team-profile__wrapper justify-content-center col-12 col-md-4 d-flex p-0 border-0 bg-transparent"
+                                                                class="<?php echo $has_member_content ? 'js-profile has-bio ' : ''; ?>team-profile__wrapper justify-content-center d-flex p-0 border-0 bg-transparent"
                                                                 <?php echo $has_member_content ? ' data-bs-toggle="modal" data-bs-target="#' . esc_attr($person_modal_id) . '" aria-label="' . esc_attr(sprintf(__('Open %s profile', 'unl'), $member_name)) . '"' : ''; ?>>
                                                                 <div class="profile__team-member mb-3">
                                                                     <img class="profile__photo" src="<?php echo esc_url($member_photo_url); ?>" alt="<?php echo esc_attr($member_name); ?>">
@@ -191,18 +191,18 @@ $team_group = get_sub_field('team_group');
                                                                                         <?php if ($member_email || $member_orcid || $member_linkedin) : ?>
                                                                                             <div class="d-flex gap-2">
                                                                                                 <?php if ($member_orcid) : ?>
-                                                                                                    <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 33px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
+                                                                                                    <a data-bs-toggle="tooltip" data-bs-title="ORCID Profile" style="width: 45px; aspect-ratio: 1/1;" target="_blank" href="<?php echo esc_url($member_orcid); ?>" class="n_bio-meta-link">
                                                                                                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/orcid-svgrepo-com.svg'); ?>" alt="ORCID Logo">
                                                                                                     </a>
                                                                                                 <?php endif; ?>
                                                                                                 <?php if ($member_email) : ?>
                                                                                                     <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email" style="padding: 6px; width: 33px; height: 33px; border-radius: 40px;" href="mailto:<?php echo esc_attr($member_email); ?>" class="bg-white d-flex justify-content-center align-items-center n_bio-meta-link">
-                                                                                                        <img style="width: 100%; height: 100%; object-fit: scale-down;" src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
+                                                                                                        <img style="width: 75%; height: 75%; object-fit: scale-down;" src="<?php echo esc_url(get_template_directory_uri() . '/assets/paper-plane-icon.svg'); ?>" alt="Email Icon">
                                                                                                     </a>
                                                                                                 <?php endif; ?>
                                                                                                 <?php if ($member_linkedin) : ?>
-                                                                                                    <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="LinkedIn" style="padding: 5px; width: 33px; height: 33px; border-radius: 40px;" href="<?php echo esc_url($member_linkedin); ?>" class="bg-white d-flex justify-content-center align-items-center n_bio-meta-link">
-                                                                                                        <img style="width: 100%; height: 100%; object-fit: scale-down;" src="<?php echo esc_url(get_template_directory_uri() . '/assets/brand-linkedin.svg'); ?>" alt="LinkedIn Icon">
+                                                                                                    <a data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="LinkedIn" style=" width: 45px; height: 45px; border-radius: 40px;" href="<?php echo esc_url($member_linkedin); ?>" class="bg-white d-flex justify-content-center align-items-center n_bio-meta-link">
+                                                                                                        <img style="width: 70%; height: 70%; object-fit: contain;" src="<?php echo esc_url(get_template_directory_uri() . '/assets/brand-linkedin.svg'); ?>" alt="LinkedIn Icon">
                                                                                                     </a>
                                                                                                 <?php endif; ?>
                                                                                             </div>

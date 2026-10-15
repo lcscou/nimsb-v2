@@ -5221,6 +5221,24 @@ body:has(.research-groups) {
   flex: 1 1 auto;
   flex-direction: column;
 }
+.team__area--items .profiles.team__members-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+@media screen and (min-width: 768px) {
+  .team__area--items .profiles.team__members-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.team__members-grid .team-profile__wrapper {
+  width: 100%;
+}
+.team__members-grid .profile__team-member {
+  max-width: 100%;
+  width: 100%;
+}
 .profile__icon {
   margin-right: auto;
   margin-top: 0.5rem;
