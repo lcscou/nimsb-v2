@@ -4,7 +4,7 @@
 
 ### Ambiente local
 
-O `docker-compose.override.yaml` e carregado automaticamente pelo Compose. Ele monta o codigo local, habilita o Xdebug e inicia Mailhog e phpMyAdmin.
+O `docker-compose.override.yaml` e carregado automaticamente pelo Compose e configura o ambiente local: monta o codigo, habilita o Xdebug e inicia o phpMyAdmin. O Mailhog e opcional e usa um perfil.
 
 ```sh
 docker compose up -d --build
@@ -12,7 +12,24 @@ docker compose up -d --build
 
 - WordPress: http://localhost
 - phpMyAdmin: http://localhost:8081
-- Mailhog: http://localhost:8025
+
+Para iniciar tambem o Mailhog:
+
+```sh
+docker compose --profile mailhog up -d --build
+```
+
+As portas locais podem ser alteradas por variaveis de ambiente ou em um arquivo `.env` na raiz do projeto: `WORDPRESS_PORT` (padrao `80`), `PHPMYADMIN_PORT` (padrao `8081`) e `MAILHOG_PORT` (padrao `8025`). As credenciais locais do banco tambem podem ser personalizadas com `WORDPRESS_DB_NAME`, `WORDPRESS_DB_USER`, `WORDPRESS_DB_PASSWORD` e `MYSQL_ROOT_PASSWORD` (os padroes sao `wordpress`, `wordpress`, `wordpress` e `root`). Exemplo:
+
+```env
+WORDPRESS_PORT=8080
+PHPMYADMIN_PORT=8082
+MAILHOG_PORT=8026
+WORDPRESS_DB_PASSWORD=uma-senha-local
+MYSQL_ROOT_PASSWORD=outra-senha-local
+```
+
+O Compose nao interpreta `MAILHOG=true|false` como condicional no YAML; use `--profile mailhog` para ativa-lo ou omita o perfil para deixa-lo parado. A tag `!override` usada para substituir a porta do WordPress requer Docker Compose 2.24.4 ou posterior.
 
 ### Ambiente de producao
 
