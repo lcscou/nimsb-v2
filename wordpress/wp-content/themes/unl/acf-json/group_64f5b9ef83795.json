@@ -2685,8 +2685,39 @@
                                     "parent_repeater": "field_67b73df3e401f"
                                 },
                                 {
+                                    "key": "field_6ad0f153603eb",
+                                    "label": "Person (New)",
+                                    "name": "person_new",
+                                    "aria-label": "",
+                                    "type": "relationship",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "post_type": [
+                                        "teams"
+                                    ],
+                                    "post_status": "",
+                                    "taxonomy": "",
+                                    "filters": [
+                                        "search"
+                                    ],
+                                    "return_format": "object",
+                                    "min": "",
+                                    "max": "",
+                                    "allow_in_bindings": 0,
+                                    "elements": "",
+                                    "bidirectional": 0,
+                                    "bidirectional_target": [],
+                                    "parent_repeater": "field_67b73df3e401f"
+                                },
+                                {
                                     "key": "field_67b74284e4023",
-                                    "label": "Persons photo",
+                                    "label": "Persons photo (DEPRECATED)",
                                     "name": "persons_photo",
                                     "aria-label": "",
                                     "type": "image",
@@ -2713,28 +2744,29 @@
                                 },
                                 {
                                     "key": "field_67b74298e4024",
-                                    "label": "Persons Bio",
+                                    "label": "Persons Bio (DEPRECATED)",
                                     "name": "persons_bio",
                                     "aria-label": "",
                                     "type": "wysiwyg",
                                     "instructions": "",
-                                    "required": false,
+                                    "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
                                         "width": "",
                                         "class": "",
                                         "id": ""
                                     },
+                                    "default_value": "",
+                                    "allow_in_bindings": 1,
                                     "tabs": "all",
                                     "toolbar": "full",
                                     "media_upload": 1,
-                                    "default_value": "",
                                     "delay": 0,
                                     "parent_repeater": "field_67b73df3e401f"
                                 },
                                 {
                                     "key": "field_67d2f3e7483db",
-                                    "label": "Persons Full bio",
+                                    "label": "Persons Full bio (DEPRECATED)",
                                     "name": "persons_full_bio",
                                     "aria-label": "",
                                     "type": "wysiwyg",
@@ -4889,5 +4921,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1789136193
+    "modified": 1792078248
 }

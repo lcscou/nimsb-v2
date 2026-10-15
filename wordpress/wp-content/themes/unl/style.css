@@ -5221,7 +5221,8 @@ body:has(.research-groups) {
   flex: 1 1 auto;
   flex-direction: column;
 }
-.team__area--items .profiles.team__members-grid {
+.team__area--items .profiles.team__members-grid,
+.team__leaders.team__members-grid {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: 1fr;
@@ -5229,10 +5230,24 @@ body:has(.research-groups) {
   box-sizing: border-box;
   padding: 20px 60px
 }
+.team__area--items .profiles.team__members-grid,
+.team__leaders.team__members-grid.n__person {
+  display: unset;
+  gap: 1.5rem;
+  grid-template-columns: unset;
+  width: unset;
+  box-sizing: border-box;
+  padding: 0;
+  height: 100%;
+}
 @media screen and (min-width: 768px) {
-  .team__area--items .profiles.team__members-grid {
+  .team__area--items .profiles.team__members-grid,
+.team__leaders.team__members-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+.team__leaders.team__members-grid {
+  padding: 0;
 }
 .team__members-grid .team-profile__wrapper {
   width: 100%;
