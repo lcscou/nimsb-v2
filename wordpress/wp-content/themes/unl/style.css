@@ -5228,21 +5228,16 @@ body:has(.research-groups) {
   grid-template-columns: 1fr;
   width: 100%;
   box-sizing: border-box;
-  padding: 20px 60px
+  padding: 20px 60px;
 }
-.team__area--items .profiles.team__members-grid,
-.team__leaders.team__members-grid.n__person {
-  display: unset;
-  gap: 1.5rem;
-  grid-template-columns: unset;
-  width: unset;
-  box-sizing: border-box;
-  padding: 0;
-  height: 100%;
+.n__person {
+  display: unset !important;
+  grid-template-columns: unset !important;
+  width: unset !important;
 }
 @media screen and (min-width: 768px) {
   .team__area--items .profiles.team__members-grid,
-.team__leaders.team__members-grid {
+  .team__leaders.team__members-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -7257,7 +7252,6 @@ main {
 .bg-mesh-white {
   background-image: url("/wp-content/themes/unl/assets/bg-white-mesh.svg") !important;
   background-size: 124% !important;
-
 }
 .bg-mesh-blue {
   background-image: url("/wp-content/themes/unl/assets/bg-blue-mesh.svg") !important;
@@ -7483,6 +7477,6 @@ body:has(.fancybox__container) .n__header {
   color: #00d1d4 !important;
 }
 
-.radius-30{
+.radius-30 {
   border-radius: 30px;
 }
