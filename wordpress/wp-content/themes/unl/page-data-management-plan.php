@@ -24,13 +24,13 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
             <h2 class="title title-g  my-3 unl-heading">Open Science & Research Data Management</h2>
             <p>NIMSB is committed to making research more transparent, accessible, reproducible and reusable. We integrate Open Science and responsible Research Data Management throughout the research lifecycle, while protecting personal data, confidential information, intellectual property and other legitimate restrictions.</p>
             <div class="display-flex mb-3">
-                <a class="btn " href="#" target="_blank">
+                <a class="btn " href="<?php echo get_asset("nimsb_DMP_v1.pdf") ;?>" target="_blank">
                     <span class="me-3"><strong>view data management plan</strong></span>
                     <svg style="fill: currentColor;" class="unl-icon-chevron-right" width="26" height="26" aria-hidden="true" focusable="false" viewBox="0 0 294 485" xmlns="http://www.w3.org/2000/svg">
                         <path d="M52.8316 484.673C40.1316 484.673 27.4399 479.873 17.6899 470.24C-1.95173 450.832 -2.1434 419.173 17.2649 399.532L172.682 242.223L14.7733 85.4816C-4.8184 66.0316 -4.9434 34.3732 14.5149 14.7732C33.9733 -4.82676 65.6316 -4.93509 85.2233 14.5149L278.532 206.398C298.098 225.823 298.257 257.415 278.873 277.023L88.3983 469.815C78.6233 479.715 65.7233 484.673 52.8316 484.673Z"></path>
                     </svg>
                 </a>
-                <a class="btn " href="#" target="_blank">
+                <a class="btn " href="<?php echo get_asset("nimsb_OSPG_v1.pdf") ;?>" target="_blank">
                     <span class="me-3"><strong>view open science policy</strong></span>
                     <svg style="fill: currentColor;" class="unl-icon-chevron-right" width="26" height="26" aria-hidden="true" focusable="false" viewBox="0 0 294 485" xmlns="http://www.w3.org/2000/svg">
                         <path d="M52.8316 484.673C40.1316 484.673 27.4399 479.873 17.6899 470.24C-1.95173 450.832 -2.1434 419.173 17.2649 399.532L172.682 242.223L14.7733 85.4816C-4.8184 66.0316 -4.9434 34.3732 14.5149 14.7732C33.9733 -4.82676 65.6316 -4.93509 85.2233 14.5149L278.532 206.398C298.098 225.823 298.257 257.415 278.873 277.023L88.3983 469.815C78.6233 479.715 65.7233 484.673 52.8316 484.673Z"></path>
@@ -230,7 +230,7 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
                             <p>The institutional framework for planning, organising, documenting, storing, protecting, sharing and preserving research data at NIMSB.</p>
                         </div>
                         <div>
-                            <a class="btn " href="/wp-content/uploads/2024/03/Data_Management_Plan.pdf">
+                            <a class="btn " href="<?php echo get_asset("nimsb_DMP_v1.pdf") ;?>">
                                 <span class="me-3"><strong>Read Document</strong></span>
                                 <svg style="fill: currentColor;" class="unl-icon-chevron-right" width="26" height="26" aria-hidden="true" focusable="false" viewBox="0 0 294 485" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M52.8316 484.673C40.1316 484.673 27.4399 479.873 17.6899 470.24C-1.95173 450.832 -2.1434 419.173 17.2649 399.532L172.682 242.223L14.7733 85.4816C-4.8184 66.0316 -4.9434 34.3732 14.5149 14.7732C33.9733 -4.82676 65.6316 -4.93509 85.2233 14.5149L278.532 206.398C298.098 225.823 298.257 257.415 278.873 277.023L88.3983 469.815C78.6233 479.715 65.7233 484.673 52.8316 484.673Z"></path>
@@ -247,7 +247,7 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
                             <p>NIMSB’s principles and commitments concerning open research practices, Open Access, research integrity, training, public engagement and research assessment.</p>
                         </div>
                         <div>
-                            <a class="btn " href="/wp-content/uploads/2024/03/Open_Science_Policy_and_Guidelines.pdf">
+                            <a class="btn " href="<?php echo get_asset("nimsb_OSPG_v1.pdf") ;?>">
                                 <span class="me-3"><strong>Read Document</strong></span>
                                 <svg style="fill: currentColor;" class="unl-icon-chevron-right" width="26" height="26" aria-hidden="true" focusable="false" viewBox="0 0 294 485" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M52.8316 484.673C40.1316 484.673 27.4399 479.873 17.6899 470.24C-1.95173 450.832 -2.1434 419.173 17.2649 399.532L172.682 242.223L14.7733 85.4816C-4.8184 66.0316 -4.9434 34.3732 14.5149 14.7732C33.9733 -4.82676 65.6316 -4.93509 85.2233 14.5149L278.532 206.398C298.098 225.823 298.257 257.415 278.873 277.023L88.3983 469.815C78.6233 479.715 65.7233 484.673 52.8316 484.673Z"></path>
@@ -261,7 +261,7 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
                 <div style="border-radius: 30px;" class="border border-primary p-5 bg-blue text-white bg-mesh-white ">
                     <h4 class="pb-2 text-highlight-darker">Open Science and Data Management at NIMSB</h4>
                     <p>Open Science and Research Data Management activities are coordinated through NIMSB’s Data Management and Research Computing support function. For institutional information, collaboration opportunities or questions concerning NIMSB’s public Open Science and data management framework, please contact us.</p>
-                    <a class="btn " href="#">
+                    <a class="btn " href="/contacts/">
                         <span class="me-3"><strong>Contact Us</strong></span>
                         <svg style="fill: currentColor;" class="unl-icon-chevron-right" width="26" height="26" aria-hidden="true" focusable="false" viewBox="0 0 294 485" xmlns="http://www.w3.org/2000/svg">
                             <path d="M52.8316 484.673C40.1316 484.673 27.4399 479.873 17.6899 470.24C-1.95173 450.832 -2.1434 419.173 17.2649 399.532L172.682 242.223L14.7733 85.4816C-4.8184 66.0316 -4.9434 34.3732 14.5149 14.7732C33.9733 -4.82676 65.6316 -4.93509 85.2233 14.5149L278.532 206.398C298.098 225.823 298.257 257.415 278.873 277.023L88.3983 469.815C78.6233 479.715 65.7233 484.673 52.8316 484.673Z"></path>
