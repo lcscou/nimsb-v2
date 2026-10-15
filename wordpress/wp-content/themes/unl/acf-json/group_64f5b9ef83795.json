@@ -1586,6 +1586,7 @@
                                 "id": ""
                             },
                             "choices": {
+                                "bg-transparent": "None",
                                 "bg-malha-branca-acc": "Malha Branca",
                                 "bg-malha-azul-acc": "Malha Azul"
                             },
@@ -4921,5 +4922,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1792078248
+    "modified": 1792086424
 }

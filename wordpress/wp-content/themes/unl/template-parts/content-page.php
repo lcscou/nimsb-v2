@@ -216,9 +216,7 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
 
 					get_template_part('section-parts/content', 'artigos');
 
-				// elseif (get_row_layout() == 'relacional') :
-
-				// 	get_template_part('section-parts/content', 'relacional');
+			
 
 				elseif (get_row_layout() == 'call_to_actions'):
 
@@ -228,26 +226,13 @@ $n_banner_banner_height = get_field('n_banner_banner_height');
 
 					get_template_part('section-parts/content', 'colunas');
 
-				// elseif (get_row_layout() == 'banner') :
-
-				// 	get_template_part('section-parts/content', 'banner');
-
-				// elseif (get_row_layout() == 'quote') :
-
-				// 	get_template_part('section-parts/content', 'quote');
+		
 
 				elseif (get_row_layout() == 'accordion'):
 
 					get_template_part('section-parts/content', 'accordion');
 
-				// elseif (get_row_layout() == 'researchers') :
-
-				// 	get_template_part('section-parts/content', 'researchers');
-
-				// elseif (get_row_layout() == 'newsletter') :
-
-				// 	get_template_part('section-parts/content', 'newsletter');
-
+				
 				elseif (get_row_layout() == 'what_we_do'):
 
 					get_template_part('section-parts/content', 'what-we-do');
