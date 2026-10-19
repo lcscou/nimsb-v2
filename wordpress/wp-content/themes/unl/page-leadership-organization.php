@@ -186,9 +186,8 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                             $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
                                             $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                             $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
-                                            $avatar_fallback = 'female' === $member_avatar
-                                                ? get_template_directory_uri() . '/assets/avatar-female.png'
-                                                : get_template_directory_uri() . '/assets/avatar-male.png';
+                                            $avatar_files = ['female' => 'avatar-female.png', 'group' => 'avatar_group.png'];
+                                            $avatar_fallback = get_template_directory_uri() . '/assets/' . ($avatar_files[$member_avatar] ?? 'avatar-male.png');
                                             $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                             $profile_key = 'profile-board-' . get_the_ID() . '-' . $row_index . '-' . $member_index;
                                             ?>
@@ -308,9 +307,8 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                         $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
                                         $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
-                                        $avatar_fallback = 'female' === $member_avatar
-                                            ? get_template_directory_uri() . '/assets/avatar-female.png'
-                                            : get_template_directory_uri() . '/assets/avatar-male.png';
+                                        $avatar_files = ['female' => 'avatar-female.png', 'group' => 'avatar_group.png'];
+                                        $avatar_fallback = get_template_directory_uri() . '/assets/' . ($avatar_files[$member_avatar] ?? 'avatar-male.png');
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-coordination-' . get_the_ID() . '-' . $member_index;
                                         ?>
@@ -466,9 +464,8 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                         $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
                                         $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
-                                        $avatar_fallback = 'female' === $member_avatar
-                                            ? get_template_directory_uri() . '/assets/avatar-female.png'
-                                            : get_template_directory_uri() . '/assets/avatar-male.png';
+                                        $avatar_files = ['female' => 'avatar-female.png', 'group' => 'avatar_group.png'];
+                                        $avatar_fallback = get_template_directory_uri() . '/assets/' . ($avatar_files[$member_avatar] ?? 'avatar-male.png');
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-0';
                                     ?>
@@ -572,9 +569,8 @@ $scientific_and_impact_advisory_board_text = $scientific_and_impact_advisory_boa
                                         $member_content = apply_filters('the_content', get_post_field('post_content', $member_id));
                                         $has_member_content = !empty(trim(wp_strip_all_tags($member_content)));
                                         $member_photo = get_the_post_thumbnail_url($member_id, 'medium');
-                                        $avatar_fallback = 'female' === $member_avatar
-                                            ? get_template_directory_uri() . '/assets/avatar-female.png'
-                                            : get_template_directory_uri() . '/assets/avatar-male.png';
+                                        $avatar_files = ['female' => 'avatar-female.png', 'group' => 'avatar_group.png'];
+                                        $avatar_fallback = get_template_directory_uri() . '/assets/' . ($avatar_files[$member_avatar] ?? 'avatar-male.png');
                                         $member_photo_url = $member_photo ? $member_photo : $avatar_fallback;
                                         $profile_key = 'profile-supervisory-' . get_the_ID() . '-' . ($member_index + 1);
                                         ?>

@@ -179,9 +179,8 @@ $hide_know_better_our_research_button = get_field('hide_know_better_our_research
                             $team_orcid = get_field('orcid', $team_id);
                             $team_linkedin = get_field('linkedin', $team_id);
                             $team_photo = get_the_post_thumbnail_url($team_id, 'medium');
-                            $avatar_fallback = 'female' === $team_avatar
-                                ? get_template_directory_uri() . '/assets/avatar-female.png'
-                                : get_template_directory_uri() . '/assets/avatar-male.png';
+                            $avatar_files = ['female' => 'avatar-female.png', 'group' => 'avatar_group.png'];
+                            $avatar_fallback = get_template_directory_uri() . '/assets/' . ($avatar_files[$team_avatar] ?? 'avatar-male.png');
                             $team_photo_url = $team_photo ? $team_photo : $avatar_fallback;
                             $team_bio = apply_filters('the_content', get_post_field('post_content', $team_id));
                             $has_team_bio = !empty(trim(wp_strip_all_tags($team_bio)));

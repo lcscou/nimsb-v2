@@ -62,7 +62,7 @@ Crie `/etc/nginx/sites-available/nimsb`:
 server {
     listen 80;
     listen [::]:80;
-    server_name stage.x00.online;
+    server_name nimsb.unl.pt;
     client_max_body_size 64m;
 
     location / {
