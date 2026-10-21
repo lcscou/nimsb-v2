@@ -19,6 +19,8 @@ Para iniciar tambem o Mailhog:
 docker compose --profile mailhog up -d --build
 ```
 
+Por padrao, o build usa `wordpress:6-php8.5-apache` (PHP 8.5). Para sobrescrever a imagem, defina `WORDPRESS_IMAGE` no `.env` local ou no `.env.production`. Se escolher outra tag, confirme que ela tambem usa PHP 8.5 para manter a mesma versao nos ambientes. Reconstrua os containers para aplicar a mudanca.
+
 As portas locais podem ser alteradas por variaveis de ambiente ou em um arquivo `.env` na raiz do projeto: `WORDPRESS_PORT` (padrao `80`), `PHPMYADMIN_PORT` (padrao `8081`) e `MAILHOG_PORT` (padrao `8025`). As credenciais locais do banco tambem podem ser personalizadas com `WORDPRESS_DB_NAME`, `WORDPRESS_DB_USER`, `WORDPRESS_DB_PASSWORD` e `MYSQL_ROOT_PASSWORD` (os padroes sao `wordpress`, `wordpress`, `wordpress` e `root`). Exemplo:
 
 ```env

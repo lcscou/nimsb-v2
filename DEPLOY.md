@@ -111,6 +111,8 @@ O WordPress guarda a URL do site no banco. Se o instalador foi aberto por `http:
 
 ## 6. Operacao
 
+O `.env.production.example` define `WORDPRESS_IMAGE=wordpress:6-php8.5-apache`, usando PHP 8.5. Se o `.env.production` ja existir, atualize nele `WORDPRESS_IMAGE` para essa tag antes de reconstruir. No ambiente local, confira tambem se `WORDPRESS_IMAGE` no `.env` usa uma tag com `php8.5`.
+
 ```sh
 # atualizar
 cd /opt/nimsb && git pull

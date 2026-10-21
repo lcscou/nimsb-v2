@@ -1,4 +1,4 @@
-ARG WORDPRESS_IMAGE=wordpress:latest
+ARG WORDPRESS_IMAGE=wordpress:6-php8.5-apache
 FROM ${WORDPRESS_IMAGE}
 
 ARG INSTALL_DEV_TOOLS=false

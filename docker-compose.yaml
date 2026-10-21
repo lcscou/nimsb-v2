@@ -2,6 +2,8 @@ services:
   wordpress:
     build:
       context: .
+      args:
+        WORDPRESS_IMAGE: ${WORDPRESS_IMAGE:-wordpress:6-php8.5-apache}
     environment:
       WORDPRESS_DB_HOST: db:3306
     restart: unless-stopped
