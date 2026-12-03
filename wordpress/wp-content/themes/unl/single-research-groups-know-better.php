@@ -6,12 +6,6 @@ $main_interests = get_field('main_interests');
 $method = get_field('method');
 $animal_model = get_field('animal_model');
 $projects = get_field('projects');
-$hide_know_better_our_research_button = get_field('hide_know_better_our_research_button');
-
-if($hide_know_better_our_research_button) {
-    wp_redirect(get_the_permalink());
-    exit;
-}
 ?>
 <main>
     <header class="research-header">
