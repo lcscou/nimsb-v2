@@ -22,6 +22,7 @@ services:
     volumes:
       - ./wordpress/wp-content/uploads:/var/www/html/wp-content/uploads
       - ./wordpress/wp-content/plugins:/var/www/html/wp-content/plugins
+      - ./wordpress/wp-content/themes/nimsb/acf-json:/var/www/html/wp-content/themes/nimsb/acf-json
 
   db:
     environment:

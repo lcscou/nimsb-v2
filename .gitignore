@@ -17,9 +17,12 @@ wordpress/wp-content/*
 # Só versionar o tema e plugin customizados
 wordpress/wp-content/themes/*
 !wordpress/wp-content/themes/unl/
+!wordpress/wp-content/themes/nimsb/
 wordpress/wp-content/plugins/*
 !wordpress/wp-content/plugins/.gitkeep
+!wordpress/wp-content/plugins/nimsb-blocks/
 # !wordpress/wp-content/plugins/eara-blocks/
+wordpress/wp-content/plugins/nimsb-blocks/build/
 
 # Uploads, cache e temporários não vão para o git
 wordpress/wp-content/uploads/

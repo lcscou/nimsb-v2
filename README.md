@@ -39,6 +39,32 @@ MYSQL_ROOT_PASSWORD=outra-senha-local
 
 O Compose nao interpreta `MAILHOG=true|false` como condicional no YAML; use `--profile mailhog` para ativa-lo ou omita o perfil para deixa-lo parado. A tag `!override` usada para substituir a porta do WordPress requer Docker Compose 2.24.4 ou posterior.
 
+### Tema e plugin de blocos
+
+A nova arquitetura fica separada do tema `unl` existente: o tema `nimsb` implementa o Block Theme e o plugin `nimsb-blocks` concentra os blocos. O site atual nao e ativado nem substituido automaticamente.
+
+Como o ambiente local monta `wordpress/` do host, gere os arquivos do plugin antes de abrir o editor:
+
+```sh
+cd wordpress/wp-content/plugins/nimsb-blocks
+npm ci
+npm run build
+```
+
+Durante o desenvolvimento, use `npm run start` para recompilar ao alterar os fontes. O build Docker de producao usa Node 22 para compilar o plugin e inclui seus assets na imagem.
+
+#### Campos personalizados (SCF)
+
+Instale e ative o plugin [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/). O tema exibe um aviso administrativo quando o SCF nao esta ativo. Advanced Custom Fields e SCF nao devem ser ativados juntos sem antes verificar a compatibilidade.
+
+O Local JSON do SCF salva automaticamente os grupos de campos editados em `wordpress/wp-content/themes/nimsb/acf-json/` e carrega os arquivos dessa pasta. A pasta e seus arquivos JSON precisam ser gravaveis pelo usuario do processo WordPress; o tema avisa se a pasta nao estiver gravavel, e o SCF informa falhas de gravacao individuais. Nao desative o Local JSON.
+
+Versione os arquivos JSON gerados no Git. Em outros ambientes, os grupos sao carregados a partir dos arquivos; quando necessario, use a opcao de sincronizacao na interface do SCF para atualizar o banco de dados. Alteracoes feitas antes da ativacao do Local JSON precisam ser salvas novamente na interface para gerar seus arquivos.
+
+Em multisite, por seguranca, apenas super administradores podem gravar o Local JSON na pasta compartilhada do tema. Edicoes feitas por outros administradores nao serao sincronizadas nessa pasta.
+
+O rodape usa os campos **Global > Footer > Logos** e **Social Medias**. Em cada logo, informe nome, imagem e, opcionalmente, o site; o nome aparece como tooltip. Nas redes sociais, selecione a rede, o icone e a URL. O texto do rodape pode ser editado na parte de template Footer no editor do site. Selecione o bloco Footer copyright para ajustar cor, tipografia e alinhamento; o ano continua automatico.
+
 ### Ambiente de producao
 
 Copie `.env.production.example` para `.env.production` e defina senhas fortes antes de iniciar. O arquivo real e ignorado pelo Git.
@@ -49,4 +75,4 @@ docker compose -p nimsb-prod --env-file .env.production \
 	up -d --build
 ```
 
-A camada de producao nao monta os arquivos do host e nao inclui Xdebug, Mailhog ou phpMyAdmin. Configure HTTPS em um proxy reverso ou balanceador TLS na frente do WordPress.
+A camada de producao monta uploads, plugins e `wordpress/wp-content/themes/nimsb/acf-json` do host para persistir as alteracoes; nao inclui Xdebug, Mailhog ou phpMyAdmin. Garanta que a pasta `acf-json` e seus arquivos no host sejam gravaveis pelo processo WordPress e inclua os JSONs alterados no fluxo de versionamento e deploy. Configure HTTPS em um proxy reverso ou balanceador TLS na frente do WordPress.

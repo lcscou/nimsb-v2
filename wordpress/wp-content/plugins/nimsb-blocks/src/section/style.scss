@@ -1,0 +1,10 @@
+.wp-block-nimsb-section {
+	box-sizing: border-box;
+	padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.wp-block-nimsb-section > .nimsb-section__content {
+	width: calc(100% - 3rem);
+	max-width: var(--wp--style--global--wide-size, 1180px);
+	margin-inline: auto;
+}

@@ -1,0 +1,115 @@
+<?php
+
+require_once get_template_directory() . '/inc/footer-blocks.php';
+
+function nimsb_theme_setup(): void
+{
+	load_theme_textdomain('nimsb', get_template_directory() . '/languages');
+	add_theme_support('editor-styles');
+	add_editor_style('assets/css/theme.css');
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 80,
+			'width'       => 350,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
+}
+add_action('after_setup_theme', 'nimsb_theme_setup');
+
+function nimsb_scf_json_path(): string
+{
+	return get_template_directory() . '/acf-json';
+}
+
+function nimsb_scf_save_json_path(): string
+{
+	return nimsb_scf_json_path();
+}
+add_filter('acf/settings/save_json', 'nimsb_scf_save_json_path');
+
+function nimsb_scf_load_json_paths(array $paths): array
+{
+	$paths[] = nimsb_scf_json_path();
+	return array_unique($paths);
+}
+add_filter('acf/settings/load_json', 'nimsb_scf_load_json_paths');
+
+function nimsb_scf_admin_notice(): void
+{
+	if (!current_user_can('manage_options')) {
+		return;
+	}
+
+	if (!defined('ACF_BASENAME') || basename(ACF_BASENAME) !== 'secure-custom-fields.php') {
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html__('The NIMSB theme requires Secure Custom Fields (SCF) to be installed and active for custom fields to work correctly. If Advanced Custom Fields is active, review the plugin compatibility before activating SCF.', 'nimsb')
+		);
+		return;
+	}
+
+	if (!acf_get_setting('json')) {
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html__('SCF Local JSON is disabled. Field changes will not be saved to the theme until it is enabled.', 'nimsb')
+		);
+		return;
+	}
+
+	$path = nimsb_scf_json_path();
+	if (!is_dir($path) || !is_writable($path)) {
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html__('The theme acf-json directory is missing or not writable. SCF field changes cannot be synchronized to the theme.', 'nimsb')
+		);
+		return;
+	}
+
+	if (is_multisite() && !is_super_admin()) {
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html__('On multisite, SCF only writes Local JSON to the shared theme for network super admins. Have a super admin make field changes to synchronize them.', 'nimsb')
+		);
+	}
+}
+add_action('admin_notices', 'nimsb_scf_admin_notice');
+
+function nimsb_add_video_border_radius_support(array $args, string $block_name): array
+{
+	if ('core/video' !== $block_name) {
+		return $args;
+	}
+
+	$args['supports']['__experimentalBorder'] = array(
+		'radius'                         => true,
+		'__experimentalSkipSerialization' => true,
+		'__experimentalDefaultControls'  => array(
+			'radius' => true,
+		),
+	);
+	$args['selectors']['border'] = '.wp-block-video video';
+
+	return $args;
+}
+add_filter('register_block_type_args', 'nimsb_add_video_border_radius_support', 10, 2);
+
+function nimsb_enqueue_theme_styles(): void
+{
+	$theme = wp_get_theme();
+	wp_enqueue_style(
+		'nimsb-fonts',
+		'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap',
+		array(),
+		null
+	);
+	wp_enqueue_style(
+		'nimsb-theme',
+		get_theme_file_uri('assets/css/theme.css'),
+		array('nimsb-fonts'),
+		$theme->get('Version')
+	);
+}
+add_action('wp_enqueue_scripts', 'nimsb_enqueue_theme_styles');

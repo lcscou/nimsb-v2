@@ -9,7 +9,11 @@
 !wordpress/wp-content/themes/
 !wordpress/wp-content/themes/unl/
 !wordpress/wp-content/themes/unl/**
+!wordpress/wp-content/themes/nimsb/
+!wordpress/wp-content/themes/nimsb/**
 !wordpress/wp-content/plugins/
 !wordpress/wp-content/plugins/**
 wordpress/wp-content/themes/unl/vendor
 wordpress/wp-content/themes/unl/node_modules
+wordpress/wp-content/plugins/nimsb-blocks/node_modules
+wordpress/wp-content/plugins/nimsb-blocks/build
