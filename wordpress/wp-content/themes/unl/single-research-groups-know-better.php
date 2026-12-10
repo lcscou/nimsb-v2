@@ -91,14 +91,14 @@ $projects = get_field('projects');
                     $funding_scheme = get_field('funding_scheme', $project_id);
                     $grant_agreement_id = get_field('grant_agreement_id', $project_id);
                     $doi = get_field('doi', $project_id);
-                    $short_description = get_field('short_description', $project_id);
+                    $project_content = get_post_field('post_content', $project_id);
                     ?>
                     <article class="research-project">
                         <div class="research-project__header">
                             <h4 class="research-project__title"><?php echo esc_html(get_the_title($project_id)); ?></h4>
-                            <?php if ($short_description) : ?>
-                                <div class="research-project__short-description">
-                                    <?php echo wp_kses_post(wpautop($short_description)); ?>
+                            <?php if ($project_content) : ?>
+                                <div class="research-project__content">
+                                    <?php echo apply_filters('the_content', $project_content); ?>
                                 </div>
                             <?php endif; ?>
                         </div>
