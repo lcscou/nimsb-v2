@@ -13,6 +13,12 @@ docker compose up -d --build
 - WordPress: http://localhost
 - phpMyAdmin: http://localhost:8081
 
+#### PHP IntelliSense e depuracao no VS Code
+
+Abra o projeto no VS Code e execute **Dev Containers: Reopen in Container**. A configuracao em `.devcontainer/devcontainer.json` inicia os servicos do Compose e usa o PHP 8.5 da imagem WordPress, os arquivos em `/var/www/html` e o Xdebug.
+
+As extensoes recomendadas sao Intelephense e PHP Debug. Para iniciar a depuracao, escolha **Listen for Xdebug** em **Run and Debug** e use a porta `9003`.
+
 Para iniciar tambem o Mailhog:
 
 ```sh

@@ -5,7 +5,11 @@
   },
   "intelephense.format.enable": true,
   "intelephense.environment.includePaths": [
-    "${workspaceFolder}/vendor"
+    "/var/www/html",
+    "/var/www/html/wp-content/themes/unl/vendor/php-stubs/acf-pro-stubs",
+    "/var/www/html/wp-content/themes/unl/vendor/php-stubs/wordpress-stubs",
+    "/workspaces/nimsb/wordpress/wp-content/themes/unl/vendor/php-stubs/acf-pro-stubs",
+    "/workspaces/nimsb/wordpress/wp-content/themes/unl/vendor/php-stubs/wordpress-stubs"
   ],
   "intelephense.stubs": [
     "apache",
@@ -77,7 +81,7 @@
     "zlib",
     "wordpress"
   ],
-  "php.validate.executablePath": "/usr/bin/php8.3",
+  "php.validate.executablePath": "/usr/local/bin/php",
   "php.validate.run": "onSave",
   "svg.preview.background": "dark-transparent"
 }

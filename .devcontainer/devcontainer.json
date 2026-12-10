@@ -1,0 +1,25 @@
+{
+  "name": "NIMSB WordPress",
+  "dockerComposeFile": [
+    "../docker-compose.yaml",
+    "../docker-compose.override.yaml"
+  ],
+  "service": "wordpress",
+  "runServices": [
+    "wordpress",
+    "db",
+    "redis"
+  ],
+  "workspaceFolder": "/workspaces/nimsb",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/nimsb,type=bind",
+  "remoteUser": "root",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug"
+      ]
+    }
+  }
+}
