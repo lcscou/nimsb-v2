@@ -1,0 +1,60 @@
+{
+    "key": "taxonomy_nimsb_research_areas",
+    "title": "Research Areas",
+    "menu_order": 0,
+    "active": true,
+    "advanced_configuration": true,
+    "taxonomy": "research-areas",
+    "object_type": [
+        "technology-platform"
+    ],
+    "description": "Research areas shared across projects, teams, technology platforms, and research groups.",
+    "labels": {
+        "name": "Research Areas",
+        "singular_name": "Research Area",
+        "menu_name": "Research Areas",
+        "search_items": "Search Research Areas",
+        "all_items": "All Research Areas",
+        "parent_item": "Parent Research Area",
+        "parent_item_colon": "Parent Research Area:",
+        "edit_item": "Edit Research Area",
+        "view_item": "View Research Area",
+        "update_item": "Update Research Area",
+        "add_new_item": "Add New Research Area",
+        "new_item_name": "New Research Area Name",
+        "separate_items_with_commas": "Separate research areas with commas",
+        "add_or_remove_items": "Add or remove research areas",
+        "choose_from_most_used": "Choose from the most used research areas",
+        "not_found": "No research areas found",
+        "no_terms": "No research areas",
+        "back_to_items": "Back to Research Areas"
+    },
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": true,
+    "show_in_rest": true,
+    "enable_acf_abilities": true,
+    "ai_description": "A research area used to classify NIMSB projects, teams, technology platforms, and research groups.",
+    "rewrite": {
+        "permalink_rewrite": "taxonomy_key",
+        "slug": "research-areas",
+        "with_front": "1",
+        "rewrite_hierarchical": "0"
+    },
+    "query_var": "taxonomy_key",
+    "query_var_name": "",
+    "sort": false,
+    "meta_box": "default",
+    "default_term": {
+        "default_term_enabled": false,
+        "default_term_name": "",
+        "default_term_slug": "",
+        "default_term_description": ""
+    }
+}
