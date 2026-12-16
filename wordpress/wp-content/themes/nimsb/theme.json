@@ -154,6 +154,9 @@
       ]
     },
     "custom": {
+      "button": {
+        "fontSize": "1rem"
+      },
       "breakpoint": {
         "mobile": "640px",
         "tablet": "768px"
@@ -213,16 +216,17 @@
         },
         "spacing": {
           "padding": {
-            "top": "0.9rem",
-            "bottom": "0.9rem",
+            "top": "var(--wp--preset--spacing--30)",
+            "bottom": "var(--wp--preset--spacing--30)",
             "left": "1.5rem",
             "right": "1.5rem"
           }
         },
         "typography": {
-          "fontSize": "var(--wp--preset--font-size--small)",
-          "fontWeight": "700",
-          "letterSpacing": "0.12em",
+          "fontFamily": "\"Video Light\", sans-serif",
+          "fontSize": "var(--wp--custom--button--font-size)",
+          "fontWeight": "400",
+          "letterSpacing": "0.2rem",
           "textTransform": "uppercase"
         }
       },

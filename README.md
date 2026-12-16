@@ -65,6 +65,8 @@ Em multisite, por seguranca, apenas super administradores podem gravar o Local J
 
 O rodape usa os campos **Global > Footer > Logos** e **Social Medias**. Em cada logo, informe nome, imagem e, opcionalmente, o site; o nome aparece como tooltip. Nas redes sociais, selecione a rede, o icone e a URL. O texto do rodape pode ser editado na parte de template Footer no editor do site. Selecione o bloco Footer copyright para ajustar cor, tipografia e alinhamento; o ano continua automatico.
 
+Nos blocos Button, a opcao **Button icon > Show right chevron** adiciona um chevron ao lado do texto sem alterar o estilo escolhido para o botao.
+
 ### Ambiente de producao
 
 Copie `.env.production.example` para `.env.production` e defina senhas fortes antes de iniciar. O arquivo real e ignorado pelo Git.

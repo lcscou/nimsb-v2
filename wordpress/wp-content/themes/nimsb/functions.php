@@ -96,6 +96,19 @@ function nimsb_add_video_border_radius_support(array $args, string $block_name):
 }
 add_filter('register_block_type_args', 'nimsb_add_video_border_radius_support', 10, 2);
 
+function nimsb_enqueue_button_editor(): void
+{
+	wp_enqueue_script(
+		'nimsb-button-editor',
+		get_theme_file_uri('assets/js/button-editor.js'),
+		array('wp-block-editor', 'wp-components', 'wp-compose', 'wp-element', 'wp-hooks', 'wp-i18n'),
+		wp_get_theme()->get('Version'),
+		true
+	);
+	wp_set_script_translations('nimsb-button-editor', 'nimsb');
+}
+add_action('enqueue_block_editor_assets', 'nimsb_enqueue_button_editor');
+
 function nimsb_enqueue_theme_styles(): void
 {
 	$theme = wp_get_theme();
