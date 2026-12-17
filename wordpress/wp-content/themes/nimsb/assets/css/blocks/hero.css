@@ -85,7 +85,7 @@
 	padding: clamp(2rem, 5vw, 4.5rem);
 	align-items: center;
 	background: var(--wp--preset--color--white);
-	color: var(--wp--preset--color--text);
+	color: var(--wp--preset--color--body-text);
 }
 
 .nimsb-hero__title {
@@ -125,7 +125,7 @@
 	padding: 1rem 2.25rem 1rem 1.5rem;
 	align-items: center;
 	justify-content: space-between;
-	color: var(--wp--preset--color--text);
+	color: var(--wp--preset--color--body-text);
 	font-size: 1.05rem;
 	font-weight: 700;
 	text-decoration: none;

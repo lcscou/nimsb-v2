@@ -84,6 +84,10 @@
 	color: var(--wp--preset--color--primary-dark);
 }
 
+:where(.wp-block-list:not(.has-text-color) li:not(.has-text-color))::marker {
+	color: var(--wp--preset--color--lilac);
+}
+
 :where(:focus-visible) {
 	outline: 3px solid var(--wp--preset--color--primary);
 	outline-offset: 3px;

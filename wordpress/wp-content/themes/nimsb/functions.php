@@ -210,3 +210,9 @@ function nimsb_register_page_templates(): void
 	}
 }
 add_action('init', 'nimsb_register_page_templates', 20);
+
+add_action( 'init', function () {
+    foreach ( array( 'post', 'page' ) as $post_type ) {
+        remove_post_type_support( $post_type, 'autosave' );
+    }
+}, 99 );

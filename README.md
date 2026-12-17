@@ -79,7 +79,28 @@ Em multisite, por seguranca, apenas super administradores podem gravar o Local J
 
 O rodape usa os campos **Global > Footer > Logos** e **Social Medias**. Em cada logo, informe nome, imagem e, opcionalmente, o site; o nome aparece como tooltip. Nas redes sociais, selecione a rede, o icone e a URL. O texto do rodape pode ser editado na parte de template Footer no editor do site. Selecione o bloco Footer copyright para ajustar cor, tipografia e alinhamento; o ano continua automatico.
 
+Nas paginas que usam o template **Pages**, o banner mostra o titulo e a imagem destacada da propria pagina. Edite o titulo diretamente no banner e, no painel **Pagina > Banner title**, ajuste a cor, o tamanho em pixels e o peso para aquela pagina; deixe os campos no padrao para usar o estilo do tema.
+
+Para estilizar somente parte do titulo, selecione o texto no banner e use **Mais > Selected text style** na barra de ferramentas. Cor, tamanho e peso selecionados substituem os estilos gerais apenas naquele trecho. Use **Clear selection style** para remover a formatacao do trecho selecionado.
+
 Nos blocos Button, a opcao **Button icon > Show right chevron** adiciona um chevron ao lado do texto sem alterar o estilo escolhido para o botao.
+
+#### Icones Lucide
+
+O plugin de blocos inclui `lucide-react` para uso nos componentes JSX/TSX. Importe apenas os icones necessarios; o build inclui os icones usados, sem carregar a biblioteca inteira no site:
+
+```tsx
+import { Search } from 'lucide-react';
+
+// Exemplo para um icone decorativo dentro de um botao com texto.
+<Search size={ 20 } aria-hidden="true" />
+```
+
+Icones sem texto visivel precisam de um nome acessivel no botao ou link que os contem. O SVG usa `currentColor` por padrao, permitindo herdar a cor do texto.
+
+Para patterns PHP e templates HTML, os SVGs originais ficam em `wordpress/wp-content/plugins/nimsb-blocks/node_modules/lucide-static/icons/` apos `npm ci`. Copie apenas os necessarios para uma pasta versionada do tema antes de referencia-los: `node_modules` nao e publicado. Patterns PHP podem gerar a URL com `get_theme_file_uri()`; templates HTML podem inserir um pattern que contenha o icone. Como alternativa, use os componentes em um bloco personalizado. SVGs inline ou em blocos HTML podem ser filtrados pelo WordPress conforme as permissoes do usuario; arquivos SVG usados em `<img>` nao herdam `currentColor` da pagina.
+
+O Lucide usa a licenca ISC, e alguns icones derivados do Feather tambem estao sujeitos a licenca MIT. Os avisos completos estao em `wordpress/wp-content/plugins/nimsb-blocks/LUCIDE-LICENSE`; mantenha-os junto aos arquivos distribuidos, inclusive se o tema for distribuido separadamente.
 
 #### Menu principal
 
