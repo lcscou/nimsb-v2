@@ -16,6 +16,11 @@
   "shutdownAction": "stopCompose",
   "customizations": {
     "vscode": {
+      "settings": {
+        "php.validate.enable": true,
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "php.validate.run": "onSave"
+      },
       "extensions": [
         "bmewburn.vscode-intelephense-client",
         "xdebug.php-debug"

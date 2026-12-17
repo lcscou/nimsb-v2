@@ -1,0 +1,134 @@
+.nimsb-site-header {
+	position: fixed;
+	z-index: 9999;
+	top: 0;
+	right: 0;
+	left: 0;
+	width: 100%;
+	height: 100px;
+	background: #0039b4;
+}
+
+.admin-bar .nimsb-site-header {
+	top: 32px;
+}
+
+body {
+	/* padding-top: 100px; */
+}
+
+.nimsb-site-header__inner {
+	box-sizing: border-box;
+	display: grid;
+	width: 100%;
+	max-width: none;
+	height: 100px;
+	margin: 0;
+	padding: 0 clamp(1rem, 1.5vw, 2rem);
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(0.75rem, 1.5vw, 2rem);
+	background: #0039b4;
+}
+
+.nimsb-site-header .nimsb-site-header__inner > * {
+	margin-block: 0;
+}
+
+.nimsb-header__brand {
+	width: min(350px, 26vw);
+	min-width: 0;
+	max-width: 100%;
+	justify-self: start;
+}
+
+.nimsb-header__logo {
+	margin: 0;
+}
+
+.nimsb-header__logo img {
+	display: block;
+	width: 100%;
+	max-width: 350px;
+	max-height: 80px;
+	height: auto;
+	object-fit: contain;
+	object-position: left center;
+}
+
+.nimsb-header__brand-fallback {
+	display: none;
+	margin: 0;
+	color: #fff;
+}
+
+.nimsb-header__brand:not(:has(.custom-logo)) .nimsb-header__logo {
+	display: none;
+}
+
+.nimsb-header__brand:not(:has(.custom-logo)) .nimsb-header__brand-fallback {
+	display: block;
+}
+
+.nimsb-header__brand-fallback .wp-block-site-title {
+	margin: 0;
+	font-size: clamp(1.4rem, 2vw, 2rem);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.nimsb-header__brand-fallback .wp-block-site-title a {
+	color: #fff;
+	text-decoration: none;
+}
+
+.nimsb-header__brand-fallback .wp-block-site-tagline {
+	margin: 0.25rem 0 0;
+	color: #fff;
+	font-size: 0.55rem;
+	letter-spacing: 0.2em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+
+@media (max-width: 1300px) {
+
+	.nimsb-header__brand {
+		width: min(280px, 24vw);
+	}
+}
+
+@media (max-width: 1100px) {
+
+	.nimsb-header__brand {
+		width: min(260px, 28vw);
+	}
+
+}
+
+@media (max-width: 782px) {
+
+	.admin-bar .nimsb-site-header {
+		top: 46px;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.nimsb-site-header__inner {
+		padding-right: 0.75rem;
+		padding-left: 0.75rem;
+		gap: 0.5rem;
+	}
+
+	.nimsb-header__brand {
+		width: min(180px, 42vw);
+	}
+
+	.nimsb-header__logo img {
+		max-height: 70px;
+	}
+}

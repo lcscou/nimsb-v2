@@ -1,0 +1,39 @@
+.nimsb-footer__social {
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+}
+
+.nimsb-site-footer .nimsb-footer__social a {
+	display: flex;
+	box-sizing: border-box;
+	width: 56px;
+	height: 56px;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--wp--preset--color--primary-dark);
+	font-size: 0.5rem;
+	text-decoration: none;
+}
+
+.nimsb-footer__social a:hover,
+.nimsb-footer__social a:focus-visible {
+	background: var(--wp--preset--color--accent-bright);
+	color: var(--wp--preset--color--primary-dark);
+}
+
+.nimsb-footer__social .dashicons {
+	width: 25px;
+	height: 25px;
+	font-size: 25px;
+}
+
+.nimsb-footer__social img {
+	width: 25px;
+	height: 25px;
+	object-fit: contain;
+	border-radius: 0;
+}

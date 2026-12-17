@@ -1,0 +1,24 @@
+:where(.wp-element-button, .wp-block-button__link) {
+	transition:
+		background-color 180ms ease,
+		color 180ms ease,
+		border-color 180ms ease;
+}
+
+.wp-block-button.has-chevron-right .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65em;
+}
+
+.wp-block-button.has-chevron-right .wp-block-button__link::after {
+	box-sizing: border-box;
+	width: 0.5em;
+	height: 0.5em;
+	flex: 0 0 0.5em;
+	transform: rotate(45deg);
+	border-top: 2px solid currentcolor;
+	border-right: 2px solid currentcolor;
+	content: "";
+}
+

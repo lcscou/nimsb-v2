@@ -54,3 +54,20 @@ services:
       db:
         condition: service_healthy
     entrypoint: wp
+
+  browser-sync:
+    profiles:
+      - browser-sync
+    build:
+      context: ./docker/browser-sync
+    ports:
+      - "127.0.0.1:${BROWSERSYNC_PORT:-3000}:${BROWSERSYNC_PORT:-3000}"
+    environment:
+      BROWSERSYNC_PORT: ${BROWSERSYNC_PORT:-3000}
+      BROWSERSYNC_SITE_URL: ${BROWSERSYNC_SITE_URL:-http://localhost:${WORDPRESS_PORT:-80}}
+    volumes:
+      - ./wordpress/wp-content/themes/nimsb:/workspace/theme:ro
+      - ./wordpress/wp-content/plugins/nimsb-blocks:/workspace/blocks:ro
+    depends_on:
+      wordpress:
+        condition: service_started

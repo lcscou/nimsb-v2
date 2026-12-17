@@ -1,0 +1,5 @@
+.nimsb-template-narrow {
+	width: min(100%, 760px);
+	padding-block: var(--wp--preset--spacing--70);
+}
+

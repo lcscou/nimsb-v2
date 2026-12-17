@@ -1,0 +1,22 @@
+@font-face {
+	font-family: "Video Light";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url(../fonts/Video-Light.ttf) format("truetype");
+}
+
+:where(a) {
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 0.08em;
+}
+
+:where(a:hover) {
+	color: var(--wp--preset--color--primary-dark);
+}
+
+:where(:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--primary);
+	outline-offset: 3px;
+}
+

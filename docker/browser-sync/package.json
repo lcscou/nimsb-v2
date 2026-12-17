@@ -1,0 +1,11 @@
+{
+  "name": "nimsb-browser-sync",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "browser-sync start --config bs-config.cjs"
+  },
+  "dependencies": {
+    "browser-sync": "3.0.4"
+  }
+}

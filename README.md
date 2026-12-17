@@ -53,6 +53,20 @@ npm run build
 
 Durante o desenvolvimento, use `npm run start` para recompilar ao alterar os fontes. O build Docker de producao usa Node 22 para compilar o plugin e inclui seus assets na imagem.
 
+#### Atualizacao automatica no navegador
+
+Inicie o BrowserSync opcional junto ao ambiente local:
+
+```sh
+docker compose --profile browser-sync up -d --build
+```
+
+Abra http://localhost:3000. O BrowserSync recarrega a pagina ao alterar CSS, templates HTML, PHP, JavaScript ou JSON do tema `nimsb` e os arquivos compilados do plugin `nimsb-blocks`. Para alteracoes no codigo-fonte do plugin, mantenha tambem `npm run start` ativo na pasta do plugin. A porta pode ser alterada com `BROWSERSYNC_PORT` no `.env` local. Por padrao, o servico espera que a URL configurada no WordPress seja `http://localhost` na porta `WORDPRESS_PORT`; se for diferente, defina `BROWSERSYNC_SITE_URL` com essa URL. Para parar apenas o BrowserSync, execute `docker compose --profile browser-sync stop browser-sync`. O servico nao faz parte do ambiente de producao.
+
+O BrowserSync observa arquivos, nao alteracoes feitas no banco pelo editor do site. Templates personalizados e salvos no editor podem sobrepor os arquivos do tema.
+
+Os estilos do tema ficam em `wordpress/wp-content/themes/nimsb/assets/css/`, separados entre globais, blocos, componentes e templates. O arquivo `theme.css` importa os estilos do site em ordem; ao adicionar ou reordenar arquivos, atualize tambem a lista de `add_editor_style()` em `functions.php`, para manter os mesmos estilos e a mesma cascata no editor.
+
 #### Campos personalizados (SCF)
 
 Instale e ative o plugin [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/). O tema exibe um aviso administrativo quando o SCF nao esta ativo. Advanced Custom Fields e SCF nao devem ser ativados juntos sem antes verificar a compatibilidade.
@@ -66,6 +80,16 @@ Em multisite, por seguranca, apenas super administradores podem gravar o Local J
 O rodape usa os campos **Global > Footer > Logos** e **Social Medias**. Em cada logo, informe nome, imagem e, opcionalmente, o site; o nome aparece como tooltip. Nas redes sociais, selecione a rede, o icone e a URL. O texto do rodape pode ser editado na parte de template Footer no editor do site. Selecione o bloco Footer copyright para ajustar cor, tipografia e alinhamento; o ano continua automatico.
 
 Nos blocos Button, a opcao **Button icon > Show right chevron** adiciona um chevron ao lado do texto sem alterar o estilo escolhido para o botao.
+
+#### Menu principal
+
+No editor do site, edite o bloco Navigation do Header e organize os itens em tres niveis:
+
+1. **About Us**: item principal, com submenu.
+2. **Who we are**: item dentro de About Us, com seu proprio submenu. Cada item deste nivel inicia uma coluna; seu titulo pode ficar sem URL.
+3. **Our Institute**, **Leadership & Organization** e **Support Units**: links dentro de Who we are.
+
+Para criar outra coluna, adicione outro item no mesmo nivel de Who we are, crie seu submenu e inclua os links dentro dele. Links adicionados diretamente sob About Us aparecem como colunas individuais, nao como links de Who we are. Com a abertura ao passar o mouse e os indicadores de submenu ativados, as colunas e seus links aparecem juntos no desktop; no celular, o menu usa o painel responsivo nativo do WordPress. Se o menu estiver configurado para abrir submenus por clique, cada coluna tambem precisa ser aberta por clique.
 
 ### Ambiente de producao
 

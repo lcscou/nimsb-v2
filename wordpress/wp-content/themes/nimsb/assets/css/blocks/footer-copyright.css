@@ -1,0 +1,30 @@
+.nimsb-footer__disclaimer,
+:where(.nimsb-footer__copyright) {
+	color: rgb(255 255 255 / 65%);
+	font-size: 1.125rem;
+	font-weight: 300;
+	letter-spacing: 0.06em;
+	line-height: 1.45;
+}
+
+:where(.nimsb-footer__copyright) {
+	width: 100%;
+	text-transform: uppercase;
+}
+
+.nimsb-site-footer .nimsb-footer__copyright a {
+	color: inherit;
+	text-underline-offset: 0.3em;
+}
+
+.nimsb-footer__copyright a:hover {
+	color: #fff;
+}
+
+@media (max-width: 600px) {
+
+	.nimsb-footer__disclaimer,
+	:where(.nimsb-footer__copyright) {
+		font-size: 0.875rem;
+	}
+}

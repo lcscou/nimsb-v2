@@ -7,7 +7,28 @@ function nimsb_theme_setup(): void
 {
 	load_theme_textdomain('nimsb', get_template_directory() . '/languages');
 	add_theme_support('editor-styles');
-	add_editor_style('assets/css/theme.css');
+	// The editor scopes each stylesheet; imported rules would bypass that processing.
+	add_editor_style(array(
+		'assets/css/global.css',
+		'assets/css/blocks/button.css',
+		'assets/css/components/header.css',
+		'assets/css/components/header-navigation.css',
+		'assets/css/components/header-search.css',
+		'assets/css/components/footer.css',
+		'assets/css/blocks/footer-logos.css',
+		'assets/css/blocks/footer-social.css',
+		'assets/css/blocks/footer-copyright.css',
+		'assets/css/blocks/navigation.css',
+		'assets/css/global/reduced-motion.css',
+		'assets/css/blocks/hero.css',
+		'assets/css/templates/shared.css',
+		'assets/css/templates/default.css',
+		'assets/css/templates/wide.css',
+		'assets/css/templates/narrow.css',
+		'assets/css/templates/full-width.css',
+		'assets/css/templates/hero.css',
+		'assets/css/templates/sidebar.css',
+	));
 	add_theme_support(
 		'custom-logo',
 		array(

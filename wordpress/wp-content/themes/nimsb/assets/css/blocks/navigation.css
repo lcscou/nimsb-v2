@@ -1,0 +1,9 @@
+:where(.wp-block-navigation a) {
+	color: var(--wp--preset--color--white);
+	text-decoration: none;
+}
+
+:where(.wp-block-navigation a:hover) {
+	color: var(--wp--preset--color--accent-bright);
+}
+
