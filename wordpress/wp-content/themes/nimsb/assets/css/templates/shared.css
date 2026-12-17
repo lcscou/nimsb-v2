@@ -7,9 +7,3 @@
 	margin-inline: auto;
 }
 
-.nimsb-template-default,
-.nimsb-template-hero-content,
-.nimsb-template-sidebar {
-	width: min(100%, var(--wp--custom--layout--container, 1180px));
-}
-

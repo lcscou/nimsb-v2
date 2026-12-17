@@ -6,7 +6,7 @@
     "useRootPaddingAwareAlignments": true,
     "layout": {
       "contentSize": "760px",
-      "wideSize": "1180px"
+      "wideSize": "1320px"
     },
     "color": {
       "defaultPalette": false,
@@ -113,6 +113,12 @@
     "typography": {
       "defaultFontSizes": false,
       "fluid": true,
+      "fontStyle": true,
+      "fontWeight": true,
+      "letterSpacing": true,
+      "lineHeight": true,
+      "textDecoration": true,
+      "textTransform": true,
       "fontFamilies": [
         {
           "fontFamily": "Roboto, Arial, sans-serif",
@@ -162,7 +168,7 @@
         "tablet": "768px"
       },
       "layout": {
-        "container": "1180px"
+        "container": "1320px"
       },
       "radius": {
         "card": "2rem",

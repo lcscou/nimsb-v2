@@ -191,7 +191,7 @@ function nimsb_render_hero_block(array $attributes, string $content = '', WP_Blo
 	}
 
 	$html = sprintf(
-		'<section %1$s><div class="nimsb-hero__carousel" id="%2$s" data-nimsb-carousel>%3$s<div class="nimsb-hero__container"><div class="nimsb-hero__indicators">%4$s</div><div class="nimsb-hero__inner">%5$s</div>%6$s</div></div></section>',
+		'<section %1$s><div class="nimsb-hero__carousel" id="%2$s" data-nimsb-carousel>%3$s<div class="nimsb-hero__container container"><div class="nimsb-hero__indicators">%4$s</div><div class="nimsb-hero__inner">%5$s</div>%6$s</div></div></section>',
 		get_block_wrapper_attributes(array(
 			'class' => implode(' ', $classes),
 		)) . $style,

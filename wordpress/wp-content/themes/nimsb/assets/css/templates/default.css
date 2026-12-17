@@ -1,4 +1,21 @@
 .nimsb-template-default {
+	width: 100%;
+	padding-block: 0;
+}
+
+.nimsb-page-banner {
+	height: 300px;
+}
+
+.nimsb-page-banner .wp-block-cover__inner-container {
+	width: 100%;
+}
+
+.nimsb-page-banner .nimsb-page-title.has-white-color {
+	color: var(--wp--preset--color--white) !important;
+}
+
+.nimsb-template-default__content {
 	padding-block: var(--wp--preset--spacing--70);
 }
 

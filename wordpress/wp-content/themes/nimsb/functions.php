@@ -2,6 +2,7 @@
 
 require_once get_template_directory() . '/inc/footer-blocks.php';
 require_once get_template_directory() . '/inc/hero-block.php';
+require_once get_template_directory() . '/inc/page-title-block.php';
 
 function nimsb_theme_setup(): void
 {

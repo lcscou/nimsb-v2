@@ -46,9 +46,7 @@
 	z-index: 1;
 	box-sizing: border-box;
 	display: grid;
-	width: min(1180px, calc(100% - 3rem));
-	margin: 0 auto;
-	padding: clamp(3rem, 8vh, 6rem) 0;
+	padding-block: clamp(3rem, 8vh, 6rem);
 	grid-template-rows: 1fr auto;
 	align-items: center;
 }
@@ -209,8 +207,7 @@
 	}
 
 	.nimsb-hero__container {
-		width: min(100% - 2rem, 1180px);
-		padding: 2rem 0 4.5rem;
+		padding-block: 2rem 4.5rem;
 	}
 
 	.nimsb-hero__inner {

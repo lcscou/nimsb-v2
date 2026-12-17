@@ -1,8 +1,20 @@
 <!-- wp:template-part {"slug":"header","theme":"nimsb"} /-->
-<!-- wp:group {"tagName":"main","className":"nimsb-template-default","layout":{"type":"constrained","contentSize":"760px","wideSize":"1180px"}} -->
+<!-- wp:group {"tagName":"main","className":"nimsb-template-default","layout":{"type":"default"}} -->
 <main class="wp-block-group nimsb-template-default">
-	<!-- wp:post-title {"level":1,"align":"wide"} /-->
-	<!-- wp:post-content {"layout":{"type":"constrained","contentSize":"760px","wideSize":"1180px"}} /-->
+	<!-- wp:cover {"useFeaturedImage":true,"dimRatio":50,"overlayColor":"primary-dark","minHeight":300,"minHeightUnit":"px","align":"full","className":"nimsb-page-banner","backgroundColor":"primary","style":{"spacing":{"margin":{"top":"100px"}}}} -->
+	<div class="wp-block-cover alignfull nimsb-page-banner has-background-dim-50 has-background-dim has-primary-background-color has-background" style="margin-top:100px;min-height:300px"><span aria-hidden="true" class="wp-block-cover__background has-primary-dark-background-color has-background-dim"></span><div class="wp-block-cover__inner-container">
+		<!-- wp:group {"className":"container nimsb-page-banner__container","layout":{"type":"default"}} -->
+		<div class="wp-block-group container nimsb-page-banner__container">
+			<!-- wp:nimsb/page-title {"textAlign":"left","textColor":"white","fontSize":"x-large","andColor":"#00D1D4"} /-->
+		</div>
+		<!-- /wp:group -->
+	</div></div>
+	<!-- /wp:cover -->
+	<!-- wp:group {"className":"nimsb-template-default__content container","layout":{"type":"default"}} -->
+	<div class="wp-block-group nimsb-template-default__content container">
+		<!-- wp:post-content {"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} /-->
+	</div>
+	<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","theme":"nimsb","tagName":"footer"} /-->
