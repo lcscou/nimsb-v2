@@ -1,0 +1,57 @@
+<!-- wp:template-part {"slug":"header","theme":"nimsb"} /-->
+<!-- wp:group {"tagName":"main","className":"nimsb-archive-news","layout":{"type":"default"}} -->
+<main class="wp-block-group nimsb-archive-news">
+	<!-- wp:group {"tagName":"section","className":"nimsb-news-archive","layout":{"type":"default"}} -->
+	<section class="wp-block-group nimsb-news-archive">
+		<!-- wp:group {"className":"container nimsb-news-archive__container","layout":{"type":"default"}} -->
+		<div class="wp-block-group container nimsb-news-archive__container">
+			<!-- wp:group {"className":"nimsb-news-archive__header","layout":{"type":"default"}} -->
+			<div class="wp-block-group nimsb-news-archive__header">
+				<!-- wp:heading {"level":1,"className":"nimsb-news-archive__title"} -->
+				<h1 class="wp-block-heading nimsb-news-archive__title">News and Events</h1>
+				<!-- /wp:heading -->
+			</div>
+			<!-- /wp:group -->
+			<!-- wp:query {"queryId":0,"query":{"perPage":9,"pages":0,"offset":0,"postType":"news","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"className":"nimsb-news-archive__query","layout":{"type":"default"}} -->
+			<div class="wp-block-query nimsb-news-archive__query">
+				<!-- wp:post-template {"className":"nimsb-news-archive__grid","layout":{"type":"default"}} -->
+				<!-- wp:group {"tagName":"article","className":"nimsb-news-card","layout":{"type":"default"}} -->
+				<article class="wp-block-group nimsb-news-card">
+					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1","scale":"cover","sizeSlug":"nimsb_news_card","className":"nimsb-news-card__media"} /-->
+					<!-- wp:group {"className":"nimsb-news-card__content","layout":{"type":"default"}} -->
+					<div class="wp-block-group nimsb-news-card__content">
+						<!-- wp:group {"className":"nimsb-news-card__header","layout":{"type":"default"}} -->
+						<div class="wp-block-group nimsb-news-card__header">
+							<!-- wp:nimsb/news-date /-->
+							<!-- wp:group {"className":"nimsb-news-card__text","layout":{"type":"default"}} -->
+							<div class="wp-block-group nimsb-news-card__text">
+								<!-- wp:post-title {"level":2,"isLink":true,"className":"nimsb-news-card__title"} /-->
+							</div>
+							<!-- /wp:group -->
+						</div>
+						<!-- /wp:group -->
+						<!-- wp:post-excerpt {"excerptLength":26,"className":"nimsb-news-card__excerpt"} /-->
+					</div>
+					<!-- /wp:group -->
+				</article>
+				<!-- /wp:group -->
+				<!-- /wp:post-template -->
+				<!-- wp:query-pagination {"paginationArrow":"none","className":"nimsb-news-archive__pagination","layout":{"type":"flex","justifyContent":"left"}} -->
+				<!-- wp:query-pagination-previous {"label":"Prev"} /-->
+				<!-- wp:query-pagination-numbers {"midSize":1} /-->
+				<!-- wp:query-pagination-next {"label":"Next"} /-->
+				<!-- /wp:query-pagination -->
+				<!-- wp:query-no-results -->
+				<!-- wp:paragraph {"className":"nimsb-news-archive__empty"} -->
+				<p class="nimsb-news-archive__empty">There are no news posts available right now.</p>
+				<!-- /wp:paragraph -->
+				<!-- /wp:query-no-results -->
+			</div>
+			<!-- /wp:query -->
+		</div>
+		<!-- /wp:group -->
+	</section>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","theme":"nimsb","tagName":"footer"} /-->
