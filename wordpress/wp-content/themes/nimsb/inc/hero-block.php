@@ -199,26 +199,21 @@ function nimsb_render_hero_block(array $attributes, string $content = '', WP_Blo
 		$slides = '<div class="nimsb-hero__empty"><p>' . esc_html__('No published news items found.', 'nimsb') . '</p></div>';
 	}
 
-	if (count($posts) < 2) {
-		$indicators = '';
-	}
-	$controls = '';
-	if (count($posts) > 1 || ($background_type === 'video' && $background_video !== '')) {
-		$controls = sprintf(
-			'<button class="nimsb-hero__pause" type="button" data-nimsb-pause data-pause-label="%1$s" data-play-label="%2$s" aria-label="%1$s" hidden><span aria-hidden="true">Ⅱ</span></button>',
-			esc_attr__('Pause animation', 'nimsb'),
-			esc_attr__('Play animation', 'nimsb')
+	$indicators_markup = '';
+	if (count($posts) > 1) {
+		$indicators_markup = sprintf(
+			'<div class="nimsb-hero__indicators">%s</div>',
+			$indicators
 		);
 	}
 
 	$html = sprintf(
-		'<section %1$s aria-label="%7$s"><div class="nimsb-hero__carousel" id="%2$s" data-nimsb-carousel>%3$s<div class="nimsb-hero__container container"><div class="nimsb-hero__inner">%5$s</div><div class="nimsb-hero__indicators">%4$s%6$s</div></div></div></section>',
+		'<section %1$s aria-label="%6$s"><div class="nimsb-hero__carousel" id="%2$s" data-nimsb-carousel>%3$s<div class="nimsb-hero__container container"><div class="nimsb-hero__inner">%5$s</div>%4$s</div></div></section>',
 		get_block_wrapper_attributes($wrapper_attributes),
 		esc_attr($carousel_id),
 		$background,
-		$indicators,
+		$indicators_markup,
 		$slides,
-		$controls,
 		esc_attr__('Highlights', 'nimsb')
 	);
 

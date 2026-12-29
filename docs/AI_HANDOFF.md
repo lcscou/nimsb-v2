@@ -1,0 +1,288 @@
+# AI Handoff - NIMSB Website Rebuild
+
+**Atualizado em:** 2026-12-29
+**Branch observada:** `main`
+**Escopo:** contexto confirmado no codigo, documentacao, historico Git e
+sessoes de desenvolvimento disponiveis. A presenca de um arquivo nao comprova
+que ele esteja ativo no WordPress, nem que esteja em producao.
+
+## 1. Resumo para continuidade
+
+O repositorio contem uma instalacao WordPress com o tema legado `unl` e uma
+implementacao FSE paralela `nimsb`, alem do plugin `nimsb-blocks`. O objetivo
+declarado e refazer nimsb.unl.pt mantendo o legado intacto e migrar conteudo
+deliberadamente. A migracao integral e a paridade com producao **nao estao
+confirmadas**.
+
+O codigo novo cobre tokens e templates do Block Theme, partes de header/footer,
+blocos do tema e a infraestrutura de desenvolvimento; o plugin possui um bloco
+Section e um bundle compartilhado de Swiper. Ha JSONs SCF para campos, CPTs e
+taxonomia. Estes sao fatos sobre os arquivos presentes; nao foi feita nesta
+atualizacao uma verificacao do site rodando nem do estado de ativacao dos
+plugins.
+
+O ultimo trabalho de implementacao registrado foi a revisao do Hero em
+29/12/2026 (`1a12875`), apos ajustes de Docker e deploy (`8a465a8`). O pedido
+mais recente do historico foi documentar o contexto. Antes dessa documentacao,
+`git status` estava limpo; as alteracoes atuais desta tarefa sao somente estes
+arquivos de handoff/instrucoes.
+
+## 2. Arquitetura e estado visto nos arquivos
+
+| Area | Evidencia atual | Limite do que se pode afirmar |
+| --- | --- | --- |
+| Tema legado | `wordpress/wp-content/themes/unl/`, tema classico derivado de Underscores | Deve ser preservado. `PROJECT_AUDIT.md` de 10/12 descreve ACF Pro e CPTs no tema legado; nao transfira esses fatos automaticamente para o tema novo. |
+| Novo tema | `wordpress/wp-content/themes/nimsb/`, `theme.json` v3, templates/parts HTML, CSS e JS | O tema e implementado no repositorio; tema ativo na instancia local/servidor nao confirmado. |
+| Blocos do tema | PHP/JS para `nimsb/hero`, `nimsb/page-title` e blocos de footer | Implementacao existente; teste funcional independente nao executado nesta entrega. |
+| Plugin | `nimsb-blocks` registra `nimsb/section` a partir de `build/section` e registra Swiper compartilhado | `build/` e ignorado pelo Git; precisa ser gerado para o bind mount local. O plugin estar instalado/ativo em cada ambiente nao foi confirmado. |
+| CPTs SCF | JSONs para `projects`, `research-groups`, `teams`, `technology-platforms`, `associate-partners`, `clippings` e `news` | Definicoes Local JSON presentes. Isso nao prova que os tipos estejam sincronizados/ativos no banco. |
+| Taxonomia | `research-areas` definida no JSON e associada a `technology-platform` | Uma conversa especificou que somente Technology Platforms deve ter essa taxonomia. A descricao no JSON diz que seria compartilhada por mais tipos; alinhar a descricao/documentacao com a decisao. |
+| Campos e opcoes | `group_6b1a9d17cf250.json`, JSON da options page e grupos `acf-json/`; footer le `footer` da options page | Definicoes presentes. SCF precisa estar ativo e os JSONs gravaveis/sincronizados. |
+| Templates | 404, index, archive, search, single e templates de page (narrow, wide, full-width, hero, sidebars, blank) | `functions.php` tambem registra templates para paginas; templates salvos no banco podem sobrepor os arquivos. |
+| Infraestrutura | Compose local/producao, Dockerfile, MySQL, Redis, WP-CLI, Xdebug e BrowserSync opcionais | Arquivos de configuracao presentes; estado do servidor remoto nao verificado. |
+| Deploy | GitHub Actions em push para `main`, com rsync do diretorio do tema `nimsb` | Nao publica o plugin nem executa atualizacao do core/banco. Ver alerta de divergencia abaixo. |
+
+### Tokens, layout e componentes estabelecidos
+
+- `theme.json`: paleta propria desativando paletas/gradientes padrao; cores
+  incluem primary `#0047D4`, primary-dark `#0039B4`, secondary `#5462E6`,
+  accent `#00D1D4`, accent-bright `#00FFE8`, lilac `#DDB5FA`, texto
+  `#101820`, muted `#6A7280`, white, surface `#F4F8FC` e border `#C9D0D5`.
+- Tipografia: Roboto para corpo e `Video Light` para display; a fonte esta
+  versionada em `assets/fonts/Video-Light.ttf`. A auditoria inicial aponta que
+  licenca/familia exata da fonte de marca e dependencia Typekit ainda precisam
+  de confirmacao.
+- Espacamento definido em escala no `theme.json`; layout de conteudo 760px e
+  wide/container 1320px. `global.css` implementa `.container` em breakpoints,
+  `.container-fluid` a 100%, `.container-narrow` a 760px e gutters laterais de
+  0.75rem.
+- O CSS do tema e dividido em `assets/css/global`, `blocks`, `components` e
+  `templates`. `assets/css/theme.css` define a cascata de frontend e
+  `functions.php` enumera estilos para o editor, que aplica escopo aos seletores.
+  Ao criar/reordenar um arquivo, atualizar ambas as listas na mesma ordem.
+- O Header foi especificado como fixo, azul escuro, logo a esquerda, menu ao
+  centro e busca a direita. O menu pretendido e um mega-menu com ate tres niveis
+  e colunas/labels. Header e footer sao parts HTML, complementados por CSS e
+  blocos dinamicos.
+- O template de pagina com Hero/banner foi especificado com imagem destacada
+  como fundo (cor primaria quando ausente), titulo editavel, altura original
+  de 300px e controles de estilo incluindo formatacao de trechos. Verificar
+  implementacao atual antes de alterar: requisitos evoluiram ao longo das
+  sessoes e o template atual e dinamico.
+- A estrutura `nimsb/hero` exibe noticias recentes ou selecao manual, fundo de
+  imagem/video e carrossel. **Read more tem que reutilizar o botao core/padrao
+  do tema** para que mudancas no componente sejam refletidas no Hero.
+- Priorize blocos core quando adequados. O bloco Section customizado suporta
+  alinhamento wide/full, anchor, cores, gradientes e espacamento; nao replique
+  controles nativos sem uma necessidade de UX comprovada.
+
+## 3. Stack, versoes e comandos
+
+Versoes abaixo foram lidas dos arquivos rastreados, exceto quando identificadas
+como observacao da workspace. Tags mutaveis e plugins instalados nao equivalem a
+uma trava de versao de dependencia.
+
+| Dependencia | Versao / certeza |
+| --- | --- |
+| WordPress core | 7.2 no `wp-includes/version.php` e tag Compose `wordpress:7.2-php8.5-apache`; versao efetiva no remoto nao confirmada. |
+| PHP | 8.5 indicado pela tag da imagem; runtime efetivo remoto nao confirmado. |
+| Node | Dockerfile compila o plugin em `node:22-alpine`. Shell consultado nesta workspace reportou Node 26.13.1; essa nao e a versao definida para o build de imagem. |
+| Docker Compose | `!override` requer 2.24.4+ segundo README; nao ha pin no repo. CLI consultada nesta workspace reportou 5.7.0. |
+| SCF | A integracao configura Local JSON e avisa quando SCF nao esta ativo. A copia instalada localmente reporta 6.9.11, mas o plugin e ignorado pelo Git e nao ha pin no repositorio; producao **a confirmar**. |
+| ACF Pro | Diretorio tambem existe na instalacao local ignorada. Ativacao e compatibilidade com SCF **a confirmar**; nao usar ambos juntos sem teste. |
+| Banco/cache | Compose usa `mysql:8.0` e `redis:alpine`; a tag Redis nao fixa versao exata. |
+| `nimsb-blocks` | `@wordpress/scripts` 32.6.0, TypeScript 5.9.3, Swiper 14.5.0, `lucide-react`/`lucide-static` 1.94.0 no lockfile. PHP do plugin declara minimo 7.4 e WordPress minimo 6.6. |
+| BrowserSync | 3.0.4 no lockfile; container usa Node 22. |
+| WP-CLI | Servico usa imagem `wordpress:cli` sem tag/pin explicito. |
+
+Comandos principais na raiz:
+
+```sh
+# Ambiente local; o override e carregado automaticamente.
+docker compose up -d --build
+
+# Plugin Gutenberg: instalar, build e watch.
+cd wordpress/wp-content/plugins/nimsb-blocks
+npm ci
+npm run build
+npm run start
+
+# Verificacoes do plugin.
+npm run lint:js
+npm run lint:css
+npm run typecheck
+
+# WP-CLI, executado como servico Compose.
+docker compose run --rm wpcli core version
+docker compose run --rm wpcli plugin list
+docker compose run --rm wpcli theme list
+
+# BrowserSync opcional; carregar o profile antes de abrir localhost:3000.
+docker compose --profile browser-sync up -d --build
+
+# Producao Compose (nao confundir com o workflow de rsync).
+docker compose -p nimsb-prod --env-file .env.production \
+  -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build
+```
+
+O override local configura Xdebug na porta 9003 e phpMyAdmin; Mailhog usa o
+profile `mailhog`. BrowserSync observa arquivos de tema e o `build/` do plugin,
+nao mudancas gravadas no banco pelo Editor do Site. O servidor exige HTTPS via
+proxy TLS conforme `DEPLOY.md`.
+
+### Testes e validacao existentes
+
+- Scripts do plugin: build, lint JS, lint CSS e TypeScript `--noEmit`; nao ha
+  script `test` nem suite de unit/integration tests configurada.
+- Novo tema: nao foi encontrada suite de testes PHP especifica. O codigo novo
+  de PHP deve ser validado manualmente ou com ferramentas explicitas se
+  instaladas; nao afirme que PHPCS cobre o tema novo.
+- O tema legado `unl` possui scripts `composer run lint:wpcs`,
+  `composer run lint:php`, `npm run lint:scss` e `npm run lint:js`. Sao
+  configuracoes do tema legado, nao do novo tema.
+- Nao foi executado build/lint nesta entrega, que altera somente documentacao.
+
+## 4. Decisoes e contexto historico
+
+### Decisoes registradas
+
+1. **Dois temas coexistem:** manter `unl` e desenvolver o FSE em `nimsb`, sem
+   substituicao implicita. Isso reduz risco para o site existente enquanto a
+   nova estrutura e implementada.
+2. **Responsabilidades separadas:** apresentacao, templates, integracoes de
+   tema e blocos ligados ao tema ficam em `nimsb`; bloco generico/compartilhado
+   e bundle partilhado ficam em `nimsb-blocks`. Aproveitar blocos core primeiro.
+3. **SCF Local JSON:** campos e definicoes de post types/taxonomia no tema
+   versionados em `acf-json/`, para que a configuracao nao exista apenas no
+   banco. Nao desativar Local JSON. Ha avisos no admin para plugin ausente,
+   JSON desabilitado, pasta sem escrita e limitacao de multisite.
+4. **Taxonomia Research Areas:** pedido posterior esclareceu que somente
+   Technology Platforms recebe a taxonomia, embora a descricao JSON esteja
+   mais ampla. Confirmar e resolver essa divergencia conscientemente.
+5. **Estilos reutilizaveis:** tokens e presets no `theme.json`; CSS dividido em
+   arquivos por papel e importado num entrypoint. Manter cascata do editor e
+   frontend.
+6. **Hero Read more:** nao criar uma variante independente; gerar/reutilizar o
+   bloco Button padrao para consistencia visual, inclusive quando o estilo
+   padrao mudar.
+7. **Conteudo e sites:** a auditoria de 10/12 e uma linha de base inicial do
+   legado, nao um inventario validado do novo tema nem prova de migracao.
+
+### Linha do tempo resumida
+
+Datas e commits sao aproximados quanto a sequencia das conversas; mensagens
+foram resumidas para nao depender do historico do chat.
+
+| Data | Acoes/decisoes registradas | Evidencia |
+| --- | --- | --- |
+| 2026-12-10 | Auditoria inicial do site/tema legado, identidade visual, navegacao e conteudo; inicio do tema `nimsb`, tokens e estrutura base. Em seguida foram pedidos header fixo, controle de radius, integracao SCF/Local JSON, footer e padrao do botao. | `PROJECT_AUDIT.md`; commit `e22b446`; sessao de descoberta. |
+| 2026-12-16 | Objetivo e separacao legado/novo reafirmados. JSONs SCF para Projects, Teams, Technology Platforms, Research Groups, News, Clippings e Associate Partners; foi corrigido que somente Technology Platforms teria Research Areas. Iniciada a implementacao do Hero. | `d7eb072`, `8745c88`, `c6c149b`; sessoes de CPT e Hero. |
+| 2026-12-17 | Templates de pagina e sidebars; Swiper; refatoracao de CSS em arquivos; BrowserSync; mega-menu de ate tres niveis; suporte Lucide; titulo/banner dinamico com controles de estilo e formatacao selecionada; layout de containers. Xdebug/Dev Container ajustado para validacao PHP no editor. | `dcf2906`, `559d78a`, `6c2d1e2`, `275c59e`, `ff7eb56`, `d02ec32`. |
+| 2026-12-17 | Foi pedido atualizar WordPress para 7.x sem perder dados; a arvore atual e os arquivos de configuracao agora indicam 7.2/PHP 8.5. Isso nao certifica que todos os ambientes foram atualizados sem perda; seguir backup/migracao documentados. | sessao de atualizacao; `wordpress/wp-includes/version.php`, `docker-compose.yaml`. |
+| 2026-12-29 | Ajustes do Docker/ambiente e workflow; README passou a descrever build do plugin e operacao. Revisao do Hero em busca de fidelidade ao original, selecao de imagem/video e noticias, recorte de Read more e reducao de movimento. | `8a465a8` e `1a12875`; sessao Hero. |
+| 2026-12-29 | Criados os documentos neutros para agentes, o handoff tecnico/historico e o adaptador do Copilot. Nenhum arquivo da aplicacao foi alterado. | `AGENTS.md`, `docs/AI_HANDOFF.md`, `.github/copilot-instructions.md`; comparacao com README, PROJECT_AUDIT, DEPLOY, Compose, tema/plugin, workflow, Git e sessoes locais. |
+
+Na sessao do Hero, a resposta registrada relata que selecao/busca/ordenacao,
+responsividade e pausa foram validadas; o video WebM nao reproduziu no navegador
+de teste. Sao resultados daquela sessao, nao uma validacao repetida aqui.
+
+## 5. Problemas, riscos e pontos a confirmar
+
+### Deploy e ambientes
+
+- **Divergencia de destino/tema ativo:** `DEPLOY.md` descreve uma instalacao
+  limpa e termina orientando ativar `unl`; `.github/workflows/deploy.yml` roda
+  em push a `main` e sincroniza apenas `themes/nimsb/`. README diz que o site
+  atual nao e ativado nem substituido automaticamente. Confirmar qual ambiente
+  representa o site real, qual tema deve estar ativo e qual processo de deploy e
+  oficial antes de alterar/operar producao.
+- **Plugin pode nao acompanhar o tema:** o workflow nao publica
+  `nimsb-blocks`. O Dockerfile compila o plugin, mas `docker-compose.prod.yaml`
+  monta a pasta `wordpress/wp-content/plugins` do host sobre a pasta da imagem;
+  como `build/` e ignorado pelo Git, esse mount pode esconder os arquivos
+  compilados. Testar build/ativacao do bloco numa instalacao limpa de producao
+  ou corrigir o fluxo somente apos decidir qual e o deploy oficial.
+- O workflow usa rsync com `--delete`; conferir rigorosamente destino e
+  conteudo sincronizado. A configuracao SSH tambem desabilita
+  `StrictHostKeyChecking`; avaliar a verificacao de host antes de considerar
+  esse workflow adequado para producao.
+- `DEPLOY.md` trata de instalacao limpa; nao e procedimento de migracao do banco
+  existente. Antes de atualizar servidor, fazer backup verificavel do banco e
+  dados persistentes, fora do repositorio; preservar `db_data`. Nunca usar
+  `docker compose down -v`.
+
+### SCF, ACF e permissao
+
+- A workspace examinada possui diretorios de SCF 6.9.11 e ACF Pro, ambos
+  ignorados pelo Git. O estado de ativacao nao foi consultado; compatibilidade
+  e plugin efetivamente ativo ficam **a confirmar**.
+- O repositorio nao fixa a versao do SCF nem instala esse plugin no Dockerfile.
+  Confirmar como SCF chega a cada ambiente e manter versoes compativeis com
+  WordPress/PHP em todos eles.
+- No momento da inspecao, `acf-json/` tinha modo `2775`, owner `root:www-data`,
+  e JSONs `664`, owner `root:www-data`. Isso aparenta permitir escrita ao
+  grupo, mas nao prova as permissoes efetivas de todos os usuarios ou do mount
+  de producao. Confirmar no processo PHP/servidor. `fix-permissions.sh` altera
+  ownership/permissoes; entenda seu efeito antes de executa-lo.
+- `docker-compose.prod.yaml` persiste a pasta `acf-json` por bind mount e
+  `DEPLOY.md` pede que JSONs sejam versionados e levados junto ao deploy.
+
+### Diferencas entre fonte, banco e auditoria
+
+- O Editor do Site pode salvar templates/estilos no banco e sobrepor os
+  arquivos. Antes de editar, identificar a origem efetiva e evitar sobrescrever
+  alteracoes editoriais.
+- `PROJECT_AUDIT.md` (10/12) descreve a instalacao/tema `unl`, incluindo ACF
+  Pro, conteudo, cores e URLs observados no site legado. README atual descreve
+  a arquitetura `nimsb` e WordPress 7.2. Use a auditoria como referencia
+  historica, nao como estado atual; confirmar todos os detalhes visuais e de
+  conteudo no ambiente de referencia.
+- O texto de `research-areas` no JSON diz que a taxonomia e partilhada com
+  varios tipos, mas `object_type` atual lista apenas `technology-platform`.
+- A versao Video Light e licencas/fontes do site antigo e Typekit permanecem
+  pendentes de confirmacao segundo a auditoria.
+- O `CRONOGRAMA.MD` esta vazio na arvore observada; nao ha backlog de produto
+  formal mantido nesse arquivo.
+
+## 6. Backlog priorizado
+
+1. **P0 - Resolver deploy/ambiente:** confirmar URL/servidor representado,
+   tema ativo desejado, fluxo oficial (Compose ou Actions), e como o plugin
+   compilado deve ser entregue. Testar num ambiente limpo antes de publicar.
+2. **P1 - Confirmar SCF:** verificar plugins ativos, versoes efetivas em local e
+   producao, compatibilidade SCF/ACF, sincronizacao Local JSON e permissoes nos
+   mounts. Nao inferir estado pela existencia de diretorios.
+3. **P1 - Confirmar e corrigir a descricao de Research Areas** para refletir
+   que a associacao atual/pedida e somente Technology Platforms.
+4. **P1 - Validacao funcional do Hero:** reproduzir o WebM em navegadores alvo;
+   conferir opcoes image/video, latest/manual, lista vazia, ordenacao, links,
+   controles de pause/play, navegacao por teclado, `inert` dos slides inativos
+   e `prefers-reduced-motion`.
+5. **P1 - Validacao editorial/acessibilidade:** testar templates do tema novo e
+   bloqueios causados por templates salvos no banco; revisar cabecalho/menu em
+   mobile, teclado, foco, contraste, titulos, imagens e nomes acessiveis.
+6. **P2 - Planejar migracao de conteudo:** inventariar tipos, taxonomias,
+   campos, menus, URLs/redirects e midia do legado; mapear conteudo e medir
+   paridade. Nao assumir que os CPTs JSON significam migracao de conteudo.
+7. **P2 - Confirmar fontes/licencas e estado real de producao**, incluindo
+   versoes WordPress/PHP/SCF e o processo de backup/restore. Preparar testes de
+   regressao quando o escopo funcional estiver definido.
+
+**Ultimo trabalho em andamento no historico:** ajuste do bloco Hero para se
+aproximar do Hero do site legado; a sessao terminou com observacoes de
+validacao, incluindo WebM sem reproducao no navegador de teste. Nao ha mudancas
+de aplicacao pendentes ou em andamento registradas no `git status` pre-edicao
+desta documentacao.
+
+## 7. Modelo de atualizacao de handoff
+
+Acrescente uma entrada nova no topo desta secao a cada entrega relevante.
+Registre apenas fatos e verificacoes realmente observados; use `a confirmar`
+para incertezas.
+
+| Data | Agente/Modelo | O que foi feito | Arquivos alterados | Decisoes novas | Verificacoes feitas | Pendencias/proximos passos |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-29 | Antigravity / Gemini Helium | Removido o botao play/pause do markup/CSS do bloco Hero e refinados os indicadores (centralizados, sem border/outline, estilo pill no slide ativo) | `wordpress/wp-content/themes/nimsb/inc/hero-block.php`, `wordpress/wp-content/themes/nimsb/assets/css/blocks/hero.css`, `docs/AI_HANDOFF.md` | Hero sem botao manual de play/pause (mantendo pausa por `prefers-reduced-motion`, hover, foco e `visibilitychange`); indicadores em pill `#00ffe5` sem border/outline | Revisao estatica e `git diff`; `assets/js/hero.js` nao foi editado por permissao (`nobody:nogroup`), mas trata `pauseButton` ausente com guarda; verificacao visual/sintaxe PHP no WordPress nao executada | Ajustar permissoes se desejar remover codigo morto de `pauseButton` em `assets/js/hero.js`; avaliar impacto WCAG 2.2.2 e 2.4.7; manter validacao WebM do Hero pendente |
+| 2026-12-29 | Antigravity / Gemini Helium | Removido o bloco `core/post-title` do template `page-full-width` e a regra CSS correspondente agora sem uso | `wordpress/wp-content/themes/nimsb/templates/page-full-width.html`, `wordpress/wp-content/themes/nimsb/assets/css/templates/full-width.css`, `docs/AI_HANDOFF.md` | `page-full-width` renderiza apenas header, `<main>` com `post-content` e footer; o `h1` deve ser incluido no conteudo da pagina | Revisao estatica e `git diff`; verificacao visual no WordPress nao executada (sem `docker`/`php` neste shell) | Confirmar no Editor do Site se ha copia salva no banco sobrepondo `page-full-width`; manter P0 (deploy) e P1 (SCF/research-areas/Hero) pendentes |
+| AAAA-MM-DD | a informar | resumo objetivo | caminhos relativos | decisao ou `nenhuma` | comandos/resultados ou `nao executado` | item e dono, se conhecido |
+

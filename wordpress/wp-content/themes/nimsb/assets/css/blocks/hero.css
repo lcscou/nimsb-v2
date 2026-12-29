@@ -15,7 +15,7 @@
 	position: relative;
 	display: grid;
 	align-items: center;
-	min-height: max(640px, calc(100svh - 100px));
+	min-height: calc(100dvh - 56px);
 	padding-block: 96px 128px;
 	box-sizing: border-box;
 }
@@ -142,47 +142,41 @@
 	white-space: nowrap;
 }
 
-.nimsb-hero__indicators button:focus-visible {
-	outline: 3px solid #00ffe5;
-	outline-offset: 3px;
-}
-
 .nimsb-hero__indicators {
 	position: absolute;
 	top: calc(100% + clamp(32px, 8vh, 82px));
-	left: var(--bs-gutter-x, 0.75rem);
+	inset-inline: 0;
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	justify-content: center;
+	gap: 10px;
 }
 
-.nimsb-hero__indicators button:not(.nimsb-hero__pause) {
-	width: 12px;
-	height: 12px;
+.nimsb-hero__indicators button {
+	width: 10px;
+	height: 10px;
 	padding: 0;
-	border: 1px solid #fff;
-	border-radius: 50%;
-	background: #fff;
+	border: 0;
+	outline: none;
+	border-radius: 999px;
+	background: rgb(255 255 255 / 45%);
 	cursor: pointer;
+	transition: width 250ms ease, background-color 250ms ease, transform 200ms ease;
+}
+
+.nimsb-hero__indicators button:hover {
+	background: rgb(255 255 255 / 80%);
+}
+
+.nimsb-hero__indicators button:focus-visible {
+	outline: none;
+	background: #fff;
+	transform: scale(1.2);
 }
 
 .nimsb-hero__indicators button.active {
+	width: 28px;
 	background: #00ffe5;
-}
-
-.nimsb-hero__pause {
-	min-width: 32px;
-	min-height: 32px;
-	padding: 0;
-	border: 1px solid #fff;
-	border-radius: 50%;
-	background: #0047d4;
-	color: #fff;
-	cursor: pointer;
-}
-
-.nimsb-hero__pause[hidden] {
-	display: none;
 }
 
 .nimsb-hero__empty {
@@ -213,7 +207,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.nimsb-hero__inner > .carousel-item {
+	.nimsb-hero__inner > .carousel-item,
+	.nimsb-hero__indicators button {
 		transition: none;
 	}
 }

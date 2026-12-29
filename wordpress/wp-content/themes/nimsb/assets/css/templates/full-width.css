@@ -3,7 +3,3 @@
 	max-width: none;
 }
 
-.nimsb-template-full-width > .wp-block-post-title {
-	padding-block: var(--wp--preset--spacing--70) var(--wp--preset--spacing--40);
-}
-
