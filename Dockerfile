@@ -1,4 +1,4 @@
-ARG WORDPRESS_IMAGE=wordpress:6-php8.5-apache
+ARG WORDPRESS_IMAGE=wordpress:7.2-php8.5-apache
 
 FROM node:22-alpine AS nimsb-blocks-build
 WORKDIR /build

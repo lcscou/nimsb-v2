@@ -111,22 +111,30 @@ O WordPress guarda a URL do site no banco. Se o instalador foi aberto por `http:
 
 ## 6. Operacao
 
-O `.env.production.example` define `WORDPRESS_IMAGE=wordpress:6-php8.5-apache`, usando PHP 8.5. Se o `.env.production` ja existir, atualize nele `WORDPRESS_IMAGE` para essa tag antes de reconstruir. No ambiente local, confira tambem se `WORDPRESS_IMAGE` no `.env` usa uma tag com `php8.5`.
+O `.env.production.example` define `WORDPRESS_IMAGE=wordpress:7.2-php8.5-apache`, usando PHP 8.5. Se o `.env.production` ja existir, atualize nele `WORDPRESS_IMAGE` para essa tag antes de reconstruir. No ambiente local, confira tambem o `WORDPRESS_IMAGE` no `.env`.
 
-```sh
-# atualizar
-cd /opt/nimsb && git pull
+Antes de atualizar, faca um backup verificavel do banco e das pastas persistentes `wordpress/wp-content/uploads`, `wordpress/wp-content/plugins` e `wordpress/wp-content/themes/nimsb/acf-json`. Guarde-os em local seguro, fora do repositorio. Planeje uma janela de manutencao e teste a restauracao. Execute o backup abaixo no Bash; `pipefail` garante que uma falha no dump nao passe despercebida.
+
+```bash
+# backup do banco
+cd /opt/nimsb
+set -eo pipefail
+umask 077
 sudo docker compose -p nimsb-prod --env-file .env.production \
-  -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build
+  -f docker-compose.yaml -f docker-compose.prod.yaml \
+  exec -T db sh -c 'exec mysqldump --single-transaction --quick --routines --triggers -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' | gzip > "$HOME/nimsb-db-before-7.2.sql.gz"
+gzip -t "$HOME/nimsb-db-before-7.2.sql.gz"
+
+# atualizar, preservando o volume db_data
+git pull
+sudo docker compose -p nimsb-prod --env-file .env.production \
+  -f docker-compose.yaml -f docker-compose.prod.yaml up -d --build wordpress
 
 # logs
 sudo docker compose -p nimsb-prod --env-file .env.production \
   -f docker-compose.yaml -f docker-compose.prod.yaml logs -f wordpress
-
-# backup do banco
-sudo docker compose -p nimsb-prod --env-file .env.production \
-  -f docker-compose.yaml -f docker-compose.prod.yaml \
-  exec -T db sh -c 'exec mysqldump --single-transaction -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' | gzip > db-$(date +%F).sql.gz
 ```
+
+Depois, acesse o painel e conclua a atualizacao do banco se solicitada; verifique o site e os plugins. Em caso de falha, restaure juntos o banco e os arquivos do backup, usando a imagem anterior. O workflow `.github/workflows/deploy.yml` publica apenas o tema via rsync e nao atualiza o WordPress no servidor remoto.
 
 Como os salts sao gerados dentro do container, recriar o container do WordPress (ex.: ao atualizar) encerra as sessoes de login ativas. Os dados nao sao afetados.
