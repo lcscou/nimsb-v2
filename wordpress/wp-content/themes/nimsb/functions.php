@@ -3,10 +3,13 @@
 require_once get_template_directory() . '/inc/footer-blocks.php';
 require_once get_template_directory() . '/inc/hero-block.php';
 require_once get_template_directory() . '/inc/page-title-block.php';
+require_once get_template_directory() . '/inc/card-block.php';
+require_once get_template_directory() . '/inc/lottie-icon-block.php';
 
 function nimsb_theme_setup(): void
 {
 	load_theme_textdomain('nimsb', get_template_directory() . '/languages');
+	remove_theme_support('core-block-patterns');
 	add_theme_support('editor-styles');
 	// The editor scopes each stylesheet; imported rules would bypass that processing.
 	add_editor_style(array(
@@ -22,6 +25,7 @@ function nimsb_theme_setup(): void
 		'assets/css/blocks/navigation.css',
 		'assets/css/global/reduced-motion.css',
 		'assets/css/blocks/hero.css',
+		'assets/css/blocks/lottie-icon.css',
 		'assets/css/templates/shared.css',
 		'assets/css/templates/default.css',
 		'assets/css/templates/wide.css',
@@ -41,6 +45,7 @@ function nimsb_theme_setup(): void
 	);
 }
 add_action('after_setup_theme', 'nimsb_theme_setup');
+add_filter('should_load_remote_block_patterns', '__return_false');
 
 function nimsb_scf_json_path(): string
 {
