@@ -6,6 +6,7 @@ require_once get_template_directory() . '/inc/page-title-block.php';
 require_once get_template_directory() . '/inc/card-block.php';
 require_once get_template_directory() . '/inc/lottie-icon-block.php';
 require_once get_template_directory() . '/inc/news-archive.php';
+require_once get_template_directory() . '/inc/news-single.php';
 
 function nimsb_theme_setup(): void
 {
@@ -35,6 +36,7 @@ function nimsb_theme_setup(): void
 		'assets/css/templates/hero.css',
 		'assets/css/templates/sidebar.css',
 		'assets/css/templates/archive-news.css',
+		'assets/css/templates/single-news.css',
 	));
 	add_theme_support(
 		'custom-logo',
