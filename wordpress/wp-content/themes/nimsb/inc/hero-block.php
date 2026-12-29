@@ -12,6 +12,8 @@ function nimsb_hero_register_block(): void
 			'wp-element',
 			'wp-i18n',
 			'wp-data',
+			'wp-api-fetch',
+			'wp-html-entities',
 			'wp-server-side-render',
 		),
 		wp_get_theme()->get('Version'),
@@ -48,6 +50,10 @@ function nimsb_hero_register_block(): void
 				'items'   => array('type' => 'number'),
 				'default' => array(),
 			),
+			'postSource' => array(
+				'type' => 'string',
+				'enum' => array('latest', 'manual'),
+			),
 		),
 		'render_callback' => 'nimsb_render_hero_block',
 		'supports'        => array(
@@ -61,8 +67,12 @@ add_action('init', 'nimsb_hero_register_block');
 function nimsb_hero_posts(array $attributes): array
 {
 	$post_ids = array_values(array_filter(array_map('absint', $attributes['postIds'] ?? array())));
+	$source = $attributes['postSource'] ?? ($post_ids ? 'manual' : 'latest');
 
-	if ($post_ids) {
+	if ($source === 'manual') {
+		if (!$post_ids) {
+			return array();
+		}
 		$posts = get_posts(array(
 			'post_type'           => 'news',
 			'post__in'            => $post_ids,
@@ -112,9 +122,9 @@ function nimsb_render_hero_block(array $attributes, string $content = '', WP_Blo
 		? 'nimsb-hero--video-background'
 		: 'nimsb-hero--image-background';
 
-	$style = '';
+	$wrapper_attributes = array('class' => implode(' ', $classes));
 	if ($background_type === 'image' && $background_image !== '') {
-		$style = ' style="background-image:url(' . esc_attr($background_image) . ')"';
+		$wrapper_attributes['style'] = 'background-image:url("' . $background_image . '")';
 	}
 
 	$background = '';
@@ -145,31 +155,42 @@ function nimsb_render_hero_block(array $attributes, string $content = '', WP_Blo
 			)
 		);
 
-		$slides .= '<div class="' . esc_attr($class) . '">';
+		$slides .= '<article class="' . esc_attr($class) . '"' . ($is_active ? '' : ' inert aria-hidden="true"') . '>';
 		$slides .= '<div class="nimsb-hero__slide-inner">';
-		$slides .= '<article class="nimsb-hero__content-card">';
+		$slides .= '<div class="nimsb-hero__content-card">';
 		$slides .= '<h2 class="nimsb-hero__title">' . esc_html($title) . '</h2>';
-		$slides .= '</article>';
+		if (has_excerpt($post)) {
+			$slides .= '<div class="nimsb-hero__text">' . wp_kses_post(wpautop(get_the_excerpt($post))) . '</div>';
+		}
+		$slides .= '</div>';
 		$slides .= '<div class="nimsb-hero__featured">';
+		$slides .= '<div class="nimsb-hero__media">';
 		if ($featured) {
 			$slides .= $featured;
 		}
-		$slides .= '<div class="nimsb-hero__button-wrapper">';
-		$slides .= sprintf(
-			'<a class="nimsb-hero__button" href="%1$s">%2$s <span aria-hidden="true">›</span></a>',
+		$slides .= '</div>';
+		$button_markup = sprintf(
+			'<div class="wp-block-button has-chevron-right nimsb-hero__button-wrapper"><a class="wp-block-button__link wp-element-button" href="%1$s" aria-label="%3$s">%2$s</a></div>',
 			esc_url($url),
-			esc_html__('Read more', 'nimsb')
+			esc_html__('Read more', 'nimsb'),
+			esc_attr(sprintf(__('Read more: %s', 'nimsb'), $title))
 		);
+		$slides .= render_block(array(
+			'blockName'    => 'core/button',
+			'attrs'        => array('className' => 'has-chevron-right nimsb-hero__button-wrapper'),
+			'innerBlocks'  => array(),
+			'innerHTML'    => $button_markup,
+			'innerContent' => array($button_markup),
+		));
 		$slides .= '</div>';
 		$slides .= '</div>';
-		$slides .= '</div>';
-		$slides .= '</div>';
+		$slides .= '</article>';
 
 		$indicators .= sprintf(
-			'<button type="button" data-nimsb-slide-to="%1$d" class="%2$s" aria-label="%3$s %1$d"%4$s></button>',
+			'<button type="button" data-nimsb-slide-to="%1$d" class="%2$s" aria-label="%3$s"%4$s></button>',
 			$index,
 			$is_active ? 'active' : '',
-			esc_attr__('Slide', 'nimsb'),
+			esc_attr(sprintf(__('Slide %d', 'nimsb'), $index + 1)),
 			$is_active ? ' aria-current="true"' : ''
 		);
 	}
@@ -178,28 +199,27 @@ function nimsb_render_hero_block(array $attributes, string $content = '', WP_Blo
 		$slides = '<div class="nimsb-hero__empty"><p>' . esc_html__('No published news items found.', 'nimsb') . '</p></div>';
 	}
 
+	if (count($posts) < 2) {
+		$indicators = '';
+	}
 	$controls = '';
-	if ($has_slides && count($posts) > 1) {
+	if (count($posts) > 1 || ($background_type === 'video' && $background_video !== '')) {
 		$controls = sprintf(
-			'<button class="nimsb-hero__control nimsb-hero__control--prev" type="button" data-nimsb-slide="prev" aria-label="%1$s"><span aria-hidden="true">‹</span></button>',
-			esc_attr__('Previous slide', 'nimsb')
-		);
-		$controls .= sprintf(
-			'<button class="nimsb-hero__control nimsb-hero__control--next" type="button" data-nimsb-slide="next" aria-label="%1$s"><span aria-hidden="true">›</span></button>',
-			esc_attr__('Next slide', 'nimsb')
+			'<button class="nimsb-hero__pause" type="button" data-nimsb-pause data-pause-label="%1$s" data-play-label="%2$s" aria-label="%1$s" hidden><span aria-hidden="true">Ⅱ</span></button>',
+			esc_attr__('Pause animation', 'nimsb'),
+			esc_attr__('Play animation', 'nimsb')
 		);
 	}
 
 	$html = sprintf(
-		'<section %1$s><div class="nimsb-hero__carousel" id="%2$s" data-nimsb-carousel>%3$s<div class="nimsb-hero__container container"><div class="nimsb-hero__indicators">%4$s</div><div class="nimsb-hero__inner">%5$s</div>%6$s</div></div></section>',
-		get_block_wrapper_attributes(array(
-			'class' => implode(' ', $classes),
-		)) . $style,
+		'<section %1$s aria-label="%7$s"><div class="nimsb-hero__carousel" id="%2$s" data-nimsb-carousel>%3$s<div class="nimsb-hero__container container"><div class="nimsb-hero__inner">%5$s</div><div class="nimsb-hero__indicators">%4$s%6$s</div></div></div></section>',
+		get_block_wrapper_attributes($wrapper_attributes),
 		esc_attr($carousel_id),
 		$background,
 		$indicators,
 		$slides,
-		$controls
+		$controls,
+		esc_attr__('Highlights', 'nimsb')
 	);
 
 	return $html;

@@ -84,6 +84,12 @@ O BrowserSync observa arquivos, nao alteracoes feitas no banco pelo editor do si
 
 Os estilos do tema ficam em `wordpress/wp-content/themes/nimsb/assets/css/`, separados entre globais, blocos, componentes e templates. O arquivo `theme.css` importa os estilos do site em ordem; ao adicionar ou reordenar arquivos, atualize tambem a lista de `add_editor_style()` em `functions.php`, para manter os mesmos estilos e a mesma cascata no editor.
 
+#### Bloco Hero
+
+No bloco **Hero**, escolha uma imagem ou video da biblioteca como fundo. Em **News**, use as tres noticias publicadas mais recentes ou escolha noticias manualmente pela lista pesquisavel; use as setas para definir a ordem. Uma selecao manual vazia nao exibe noticias. Cada slide usa o titulo, a imagem destacada e, quando informado, o resumo da noticia. Noticias nao publicadas deixam de aparecer no site.
+
+O link de cada slide usa o botao padrao do WordPress com o chevron do tema; o recorte acompanha o tamanho do botao. O video e o carrossel podem ser pausados pelo controle junto aos indicadores. A reproducao automatica fica desativada quando o visitante prefere movimento reduzido.
+
 #### Campos personalizados (SCF)
 
 Instale e ative o plugin [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/). O tema exibe um aviso administrativo quando o SCF nao esta ativo. Advanced Custom Fields e SCF nao devem ser ativados juntos sem antes verificar a compatibilidade.
