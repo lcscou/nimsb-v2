@@ -11,6 +11,7 @@
 @import url("global/reduced-motion.css");
 @import url("blocks/hero.css");
 @import url("blocks/lottie-icon.css");
+@import url("blocks/team-members.css");
 @import url("templates/shared.css");
 @import url("templates/default.css");
 @import url("templates/wide.css");
