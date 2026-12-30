@@ -342,7 +342,7 @@ function nimsb_enqueue_page_title_editor(): void
 	wp_enqueue_script(
 		'nimsb-page-title-settings',
 		get_theme_file_uri('assets/js/page-title-settings.js'),
-		array('nimsb-page-title-block', 'wp-components', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-plugins'),
+		array('nimsb-page-title-block', 'wp-components', 'wp-data', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-plugins'),
 		filemtime(get_theme_file_path('assets/js/page-title-settings.js')),
 		true
 	);

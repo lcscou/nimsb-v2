@@ -3,6 +3,7 @@
 require_once get_template_directory() . '/inc/footer-blocks.php';
 require_once get_template_directory() . '/inc/hero-block.php';
 require_once get_template_directory() . '/inc/page-title-block.php';
+require_once get_template_directory() . '/inc/page-layout.php';
 require_once get_template_directory() . '/inc/card-block.php';
 require_once get_template_directory() . '/inc/lottie-icon-block.php';
 require_once get_template_directory() . '/inc/team-members-block.php';
@@ -35,11 +36,6 @@ function nimsb_theme_setup(): void
 		'assets/css/blocks/associate-partners.css',
 		'assets/css/templates/shared.css',
 		'assets/css/templates/default.css',
-		'assets/css/templates/wide.css',
-		'assets/css/templates/narrow.css',
-		'assets/css/templates/full-width.css',
-		'assets/css/templates/hero.css',
-		'assets/css/templates/sidebar.css',
 		'assets/css/templates/archive-news.css',
 		'assets/css/templates/single-news.css',
 	));
@@ -214,67 +210,6 @@ function nimsb_enqueue_theme_styles(): void
 	);
 }
 add_action('wp_enqueue_scripts', 'nimsb_enqueue_theme_styles');
-
-function nimsb_register_page_templates(): void
-{
-	if (!function_exists('wp_register_block_template')) {
-		return;
-	}
-
-	$templates = array(
-		'nimsb//page-full-width' => array(
-			'title'       => __('Full Width', 'nimsb'),
-			'description' => __('Full viewport page layout without a content width limit.', 'nimsb'),
-			'file'        => 'page-full-width.html',
-		),
-		'nimsb//page-wide' => array(
-			'title'       => __('Wide', 'nimsb'),
-			'description' => __('Wide container layout for grids and galleries.', 'nimsb'),
-			'file'        => 'page-wide.html',
-		),
-		'nimsb//page-narrow' => array(
-			'title'       => __('Narrow', 'nimsb'),
-			'description' => __('Narrow text-focused container layout.', 'nimsb'),
-			'file'        => 'page-narrow.html',
-		),
-		'nimsb//page-hero' => array(
-			'title'       => __('Hero', 'nimsb'),
-			'description' => __('Page with a featured image hero and configurable content width.', 'nimsb'),
-			'file'        => 'page-hero.html',
-		),
-		'nimsb//page-sidebar' => array(
-			'title'       => __('Sidebar Left', 'nimsb'),
-			'description' => __('Page layout with a left sidebar.', 'nimsb'),
-			'file'        => 'page-sidebar.html',
-		),
-		'nimsb//page-sidebar-right' => array(
-			'title'       => __('Sidebar Right', 'nimsb'),
-			'description' => __('Page layout with a right sidebar.', 'nimsb'),
-			'file'        => 'page-sidebar-right.html',
-		),
-		'nimsb//page-blank' => array(
-			'title'       => __('Blank', 'nimsb'),
-			'description' => __('Standalone page without global header or footer.', 'nimsb'),
-			'file'        => 'page-blank.html',
-		),
-	);
-
-	foreach ($templates as $slug => $template) {
-		$path = get_theme_file_path('templates/' . $template['file']);
-		$content = is_readable($path) ? file_get_contents($path) : '';
-
-		wp_register_block_template(
-			$slug,
-			array(
-				'title'       => $template['title'],
-				'description' => $template['description'],
-				'content'     => $content,
-				'post_types'  => array('page'),
-			)
-		);
-	}
-}
-add_action('init', 'nimsb_register_page_templates', 20);
 
 add_action( 'init', function () {
     foreach ( array( 'post', 'page' ) as $post_type ) {

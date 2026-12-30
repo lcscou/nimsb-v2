@@ -25,6 +25,7 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 | `nimsb/section` | plugin | `src/section/index.tsx`, `block.json` | build em `build/section/` | `src/section/style.scss` |
 
 **Extensoes de blocos core no tema:**
+- `nimsb/page-title` + layout de pagina: `inc/page-title-block.php`, `inc/page-layout.php`, `assets/js/{page-title-block,page-title-settings,page-layout-settings}.js` (controles por pagina para exibir/ocultar Title Banner, altura do banner, largura `container`/`full`/`narrow`, offset do header fixo e padding/margin do conteudo).
 - `core/navigation-submenu` & `core/navigation-link`: `inc/navigation-enhancements.php` + `assets/js/navigation-editor.js` (itens sem link, titulos de coluna, estilo por item).
 - `core/button`: `assets/js/button-editor.js` + `assets/css/blocks/button.css`.
 - `core/video`: suporte a `border.radius` em `functions.php`.
@@ -51,8 +52,7 @@ Todos os CPTs tem `show_in_rest: true`.
 ## 3. Templates e parts
 
 - **Parts (`parts/`):** `header.html`, `footer.html`
-- **Templates gerais (`templates/`):** `index.html`, `archive.html`, `single.html`, `search.html`, `404.html`, `page.html`
-- **Templates de pagina registrados em `functions.php`:** `page-full-width.html`, `page-wide.html`, `page-narrow.html`, `page-hero.html`, `page-sidebar.html`, `page-sidebar-right.html`, `page-blank.html`
+- **Templates gerais (`templates/`):** `index.html`, `archive.html`, `single.html`, `search.html`, `404.html`, `page.html` (template unificado de paginas com painel `Page layout` por pagina)
 - **Templates de CPT:** `archive-news.html`, `single-news.html`
 
 ## 4. Tokens principais (`theme.json`)
@@ -66,4 +66,4 @@ Todos os CPTs tem `show_in_rest: true`.
 
 ## 5. Cascata de CSS
 
-- Fonte de verdade: `assets/css/theme.css` (24 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
+- Fonte de verdade: `assets/css/theme.css` (19 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.

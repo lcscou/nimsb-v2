@@ -1,8 +1,4 @@
-.nimsb-template-default,
-.nimsb-template-wide,
-.nimsb-template-narrow,
-.nimsb-template-hero-content,
-.nimsb-template-sidebar {
+.nimsb-template-default {
 	box-sizing: border-box;
 	margin-inline: auto;
 }
