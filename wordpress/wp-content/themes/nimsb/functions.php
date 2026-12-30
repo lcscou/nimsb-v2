@@ -10,6 +10,7 @@ require_once get_template_directory() . '/inc/team-members-block.php';
 require_once get_template_directory() . '/inc/associate-partners-block.php';
 require_once get_template_directory() . '/inc/research-groups.php';
 require_once get_template_directory() . '/inc/research-group-single.php';
+require_once get_template_directory() . '/inc/research-group-know-better.php';
 require_once get_template_directory() . '/inc/block-styles.php';
 require_once get_template_directory() . '/inc/accordion-controls-block.php';
 require_once get_template_directory() . '/inc/news-archive.php';
@@ -48,6 +49,7 @@ function nimsb_theme_setup(): void
 		'assets/css/templates/single-news.css',
 		'assets/css/templates/archive-research-groups.css',
 		'assets/css/templates/single-research-groups.css',
+		'assets/css/templates/single-research-groups-know-better.css',
 	));
 	add_theme_support(
 		'custom-logo',

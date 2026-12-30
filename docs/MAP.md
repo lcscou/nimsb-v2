@@ -22,6 +22,7 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 | `nimsb/associate-partners` | tema | `inc/associate-partners-block.php` | `assets/js/associate-partners-block.js` | `assets/css/blocks/associate-partners.css` |
 | `nimsb/research-group-card`, `nimsb/research-groups` | tema | `inc/research-groups.php` | `assets/js/research-group-card-block.js`, `assets/js/research-groups-block.js`, `assets/js/research-groups.js` | `assets/css/blocks/research-group-card.css`, `assets/css/templates/archive-research-groups.css` |
 | `nimsb/research-group-{header,about,team,publications}` | tema | `inc/research-group-single.php` | `assets/js/research-group-single-blocks.js`, `assets/js/team-members.js` | `assets/css/templates/single-research-groups.css`, `assets/css/blocks/team-members.css` |
+| `nimsb/research-group-know-better-{header,details,projects}` | tema | `inc/research-group-know-better.php` | `assets/js/research-group-know-better-blocks.js` | `assets/css/templates/single-research-groups-know-better.css` |
 | `nimsb/footer-logos`, `nimsb/footer-social`, `nimsb/footer-copyright` | tema | `inc/footer-blocks.php` | `assets/js/footer-blocks.js` | `assets/css/blocks/footer-{logos,social,copyright}.css` |
 | `nimsb/news-date` (`inserter: false`) | tema | `inc/news-archive.php` | `assets/js/news-date-block.js` | `assets/css/templates/archive-news.css` |
 | `nimsb/news-back-link`, `nimsb/news-related` | tema | `inc/news-single.php` | `assets/js/news-single-blocks.js`, `assets/js/news-related-slider.js` | `assets/css/templates/single-news.css` |
@@ -60,7 +61,7 @@ Todos os CPTs tem `show_in_rest: true`.
 
 - **Parts (`parts/`):** `header.html`, `footer.html`
 - **Templates gerais (`templates/`):** `index.html`, `archive.html`, `single.html`, `search.html`, `404.html`, `page.html` (template unificado de paginas com painel `Page layout` por pagina)
-- **Templates de CPT:** `archive-news.html`, `single-news.html`, `archive-research-groups.html`, `single-research-groups.html`
+- **Templates de CPT:** `archive-news.html`, `single-news.html`, `archive-research-groups.html`, `single-research-groups.html`, `single-research-groups-know-better.html` (sub-rota `/research-groups/{slug}/know-better-our-research/`)
 
 ## 4. Tokens principais (`theme.json`)
 
@@ -73,4 +74,4 @@ Todos os CPTs tem `show_in_rest: true`.
 
 ## 5. Cascata de CSS
 
-- Fonte de verdade: `assets/css/theme.css` (25 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
+- Fonte de verdade: `assets/css/theme.css` (26 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.

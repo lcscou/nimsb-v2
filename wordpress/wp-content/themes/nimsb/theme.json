@@ -1,6 +1,15 @@
 {
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
+  "customTemplates": [
+    {
+      "name": "single-research-groups-know-better",
+      "title": "Research Group — Know Better Our Research",
+      "postTypes": [
+        "research-groups"
+      ]
+    }
+  ],
   "settings": {
     "appearanceTools": true,
     "useRootPaddingAwareAlignments": true,
