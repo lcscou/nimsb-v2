@@ -94,7 +94,7 @@
 	function openModal( dialog, trigger ) {
 		bindModalLifecycle( dialog );
 
-		var wrapper = dialog.closest( '.nimsb-team-members' );
+		var wrapper = dialog.closest( '[data-nimsb-team-patterns]' ) || dialog.closest( '.nimsb-team-members' );
 		var patternImg = dialog.querySelector( '.nimsb-team-modal__pattern' );
 		if ( patternImg ) {
 			var patterns = parsePatterns( wrapper );
