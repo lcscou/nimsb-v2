@@ -6,6 +6,7 @@ require_once get_template_directory() . '/inc/page-title-block.php';
 require_once get_template_directory() . '/inc/card-block.php';
 require_once get_template_directory() . '/inc/lottie-icon-block.php';
 require_once get_template_directory() . '/inc/team-members-block.php';
+require_once get_template_directory() . '/inc/associate-partners-block.php';
 require_once get_template_directory() . '/inc/news-archive.php';
 require_once get_template_directory() . '/inc/news-single.php';
 
@@ -30,6 +31,7 @@ function nimsb_theme_setup(): void
 		'assets/css/blocks/hero.css',
 		'assets/css/blocks/lottie-icon.css',
 		'assets/css/blocks/team-members.css',
+		'assets/css/blocks/associate-partners.css',
 		'assets/css/templates/shared.css',
 		'assets/css/templates/default.css',
 		'assets/css/templates/wide.css',

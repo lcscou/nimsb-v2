@@ -1,0 +1,154 @@
+/* Associate Partners block */
+
+.wp-block-nimsb-associate-partners.nimsb-associate-partners,
+.nimsb-associate-partners {
+	--nimsb-partner-cols: 4;
+	--nimsb-partner-radius: 30px;
+	--nimsb-partner-box-bg: #1b50cc;
+	--nimsb-partner-border: var(--wp--preset--color--white, #ffffff);
+	--nimsb-partner-title-bg: #f3f3f3;
+	--nimsb-partner-title-color: var(--wp--preset--color--primary, #0047d4);
+	--nimsb-partner-hover-border: var(--wp--preset--color--accent-bright, #00ffe8);
+	--nimsb-partner-hover-title-bg: var(--nimsb-partner-title-bg);
+	--nimsb-partner-hover-title-color: var(--nimsb-partner-title-color);
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.nimsb-associate-partners__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--nimsb-partner-cols, 4), minmax(0, 1fr));
+	gap: 1.5rem;
+	align-items: stretch;
+}
+
+.nimsb-associate-partners__item {
+	display: flex;
+	min-width: 0;
+}
+
+.nimsb-partner-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 100%;
+	height: 100%;
+	text-decoration: none;
+	color: inherit;
+	box-sizing: border-box;
+}
+
+.nimsb-partner-card__figure {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	padding: 1rem;
+	border: 1px solid var(--nimsb-partner-border);
+	border-radius: var(--nimsb-partner-radius, 30px);
+	background-color: var(--nimsb-partner-box-bg);
+	overflow: hidden;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.nimsb-partner-card__logo {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	border-radius: 0;
+	transition: transform 0.25s ease;
+}
+
+.nimsb-associate-partners.is-grayscale .nimsb-partner-card__logo {
+	filter: grayscale(1);
+}
+
+.nimsb-partner-card__title {
+	margin: 0;
+	padding: 1rem 0.75rem;
+	border-radius: 9999px;
+	background-color: var(--nimsb-partner-title-bg);
+	color: var(--nimsb-partner-title-color);
+	font-family: var(--wp--preset--font-family--body, Roboto, Arial, sans-serif);
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.3;
+	letter-spacing: 0.08em;
+	text-align: center;
+	text-transform: none;
+	overflow-wrap: break-word;
+	box-sizing: border-box;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nimsb-associate-partners.is-title-uppercase .nimsb-partner-card__title {
+	text-transform: uppercase;
+}
+
+/* Interactive linked cards */
+a.nimsb-partner-card {
+	cursor: pointer;
+}
+
+a.nimsb-partner-card:hover .nimsb-partner-card__figure,
+a.nimsb-partner-card:focus-visible .nimsb-partner-card__figure {
+	border-color: var(--nimsb-partner-hover-border);
+}
+
+a.nimsb-partner-card:hover .nimsb-partner-card__logo,
+a.nimsb-partner-card:focus-visible .nimsb-partner-card__logo {
+	transform: scale(1.04);
+}
+
+a.nimsb-partner-card:hover .nimsb-partner-card__title,
+a.nimsb-partner-card:focus-visible .nimsb-partner-card__title {
+	background-color: var(--nimsb-partner-hover-title-bg);
+	color: var(--nimsb-partner-hover-title-color);
+}
+
+a.nimsb-partner-card:focus-visible {
+	outline: 3px solid var(--nimsb-partner-hover-border);
+	outline-offset: 4px;
+	border-radius: var(--nimsb-partner-radius, 30px);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+	.nimsb-associate-partners--cols-4 .nimsb-associate-partners__grid,
+	.nimsb-associate-partners--cols-5 .nimsb-associate-partners__grid,
+	.nimsb-associate-partners--cols-6 .nimsb-associate-partners__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.nimsb-associate-partners:not(.nimsb-associate-partners--cols-1) .nimsb-associate-partners__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 420px) {
+	.nimsb-associate-partners:not(.nimsb-associate-partners--cols-1) .nimsb-associate-partners__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nimsb-partner-card__figure,
+	.nimsb-partner-card__logo,
+	.nimsb-partner-card__title {
+		transition: none;
+	}
+
+	a.nimsb-partner-card:hover .nimsb-partner-card__logo,
+	a.nimsb-partner-card:focus-visible .nimsb-partner-card__logo {
+		transform: none;
+	}
+}
