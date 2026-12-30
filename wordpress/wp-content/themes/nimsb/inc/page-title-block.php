@@ -140,6 +140,7 @@ function nimsb_register_page_title_block(): void
 
 	register_block_type('nimsb/page-title', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-page-title-block',
 		'uses_context'    => array('postId', 'postType'),
 		'render_callback' => 'nimsb_render_page_title_block',

@@ -8,7 +8,7 @@
 			apiVersion: 3,
 			title: block[ 1 ],
 			icon: block[ 2 ],
-			category: 'widgets',
+			category: 'nimsb-layout',
 			supports: block[ 0 ] === 'nimsb/footer-copyright' ? {
 				html: false,
 				color: { text: true, background: true },

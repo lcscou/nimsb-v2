@@ -100,7 +100,10 @@ entre esse workflow e `DEPLOY.md`.
 - Preserve o formato WordPress dos templates/parts (`templates/*.html`,
   `parts/*.html`) e o uso de PHP para integracoes dinamicas do tema. Prefira
   blocos core quando satisfazem o caso; crie blocos NIMSB para comportamento ou
-  edicao que os blocos core nao oferecem.
+  edicao que os blocos core nao oferecem. Todos os blocos customizados do tema
+  `nimsb` devem ser registrados na categoria `nimsb-layout` (`NIMSB Layout`,
+  posicionada no topo do inserter via `block_categories_all` em `functions.php`),
+  tanto em PHP (`register_block_type`) quanto em JS (`registerBlockType`).
 - Siga os prefixos existentes (`nimsb_` em PHP, `nimsb/` em blocos e
   `nimsb-` em classes/handles), nomes de arquivo em kebab-case e text domains
   `nimsb` / `nimsb-blocks`. Identificadores e codigo em ingles; a interface do

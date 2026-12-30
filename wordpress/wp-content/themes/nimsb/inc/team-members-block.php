@@ -227,6 +227,7 @@ function nimsb_team_members_register_block(): void
 
 	register_block_type('nimsb/team-members', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-team-members-editor',
 		'attributes'      => array(
 			'source' => array(

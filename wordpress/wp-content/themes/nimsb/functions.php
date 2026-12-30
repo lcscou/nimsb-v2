@@ -55,6 +55,30 @@ function nimsb_theme_setup(): void
 add_action('after_setup_theme', 'nimsb_theme_setup');
 add_filter('should_load_remote_block_patterns', '__return_false');
 
+function nimsb_register_block_category(array $categories): array
+{
+	$filtered = array_values(
+		array_filter(
+			$categories,
+			static function (array $category): bool {
+				return ($category['slug'] ?? '') !== 'nimsb-layout';
+			}
+		)
+	);
+
+	array_unshift(
+		$filtered,
+		array(
+			'slug'  => 'nimsb-layout',
+			'title' => __('NIMSB Layout', 'nimsb'),
+			'icon'  => null,
+		)
+	);
+
+	return $filtered;
+}
+add_filter('block_categories_all', 'nimsb_register_block_category', 20);
+
 function nimsb_scf_json_path(): string
 {
 	return get_template_directory() . '/acf-json';
@@ -131,6 +155,33 @@ function nimsb_add_video_border_radius_support(array $args, string $block_name):
 	return $args;
 }
 add_filter('register_block_type_args', 'nimsb_add_video_border_radius_support', 10, 2);
+
+function nimsb_expose_heading_typography_controls(array $args, string $block_name): array
+{
+	if (!in_array($block_name, array('core/heading', 'core/post-title', 'core/query-title'), true)) {
+		return $args;
+	}
+
+	if (!isset($args['supports']['typography']) || !is_array($args['supports']['typography'])) {
+		return $args;
+	}
+
+	$default_controls = $args['supports']['typography']['__experimentalDefaultControls'] ?? array();
+	if (!is_array($default_controls)) {
+		$default_controls = array();
+	}
+
+	$args['supports']['typography']['__experimentalDefaultControls'] = array_merge(
+		$default_controls,
+		array(
+			'letterSpacing' => true,
+			'textTransform' => true,
+		)
+	);
+
+	return $args;
+}
+add_filter('register_block_type_args', 'nimsb_expose_heading_typography_controls', 10, 2);
 
 function nimsb_enqueue_button_editor(): void
 {

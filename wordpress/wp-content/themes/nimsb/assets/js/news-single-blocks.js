@@ -28,7 +28,7 @@
 		title: __( 'Back to News Link', 'nimsb' ),
 		description: __( 'Displays a pill link back to the News archive.', 'nimsb' ),
 		icon: 'arrow-left-alt2',
-		category: 'theme',
+		category: 'nimsb-layout',
 		attributes: {
 			label: {
 				type: 'string',
@@ -87,7 +87,7 @@
 		title: __( 'Related News', 'nimsb' ),
 		description: __( 'Displays recent related news items in a responsive slider.', 'nimsb' ),
 		icon: 'grid-view',
-		category: 'theme',
+		category: 'nimsb-layout',
 		usesContext: [ 'postId', 'postType' ],
 		attributes: {
 			label: {

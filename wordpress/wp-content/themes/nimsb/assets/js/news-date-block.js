@@ -7,7 +7,7 @@
 		title: __( 'News Date Badge', 'nimsb' ),
 		description: __( 'Displays the news publication day, month, and year as a vertical badge.', 'nimsb' ),
 		icon: 'calendar-alt',
-		category: 'theme',
+		category: 'nimsb-layout',
 		usesContext: [ 'postId', 'postType' ],
 		supports: {
 			html: false,

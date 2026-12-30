@@ -79,6 +79,7 @@ function nimsb_card_register_block(): void
 
 	register_block_type('nimsb/card', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-card-block-editor',
 		'style'           => 'nimsb-card-block',
 		'editor_style'    => 'nimsb-card-block',

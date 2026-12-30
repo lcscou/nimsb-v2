@@ -73,6 +73,7 @@ function nimsb_associate_partners_register_block(): void
 
 	register_block_type('nimsb/associate-partners', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-associate-partners-editor',
 		'attributes'      => array(
 			'source' => array(

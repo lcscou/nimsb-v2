@@ -211,6 +211,7 @@ function nimsb_register_news_single_blocks(): void
 
 	register_block_type('nimsb/news-back-link', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-news-single-blocks',
 		'attributes'      => array(
 			'label' => array(
@@ -227,6 +228,7 @@ function nimsb_register_news_single_blocks(): void
 
 	register_block_type('nimsb/news-related', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-news-single-blocks',
 		'view_script'     => 'nimsb-news-related-slider',
 		'uses_context'    => array('postId', 'postType'),

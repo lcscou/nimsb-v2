@@ -227,7 +227,7 @@
 		title: __( 'LottieIcon', 'nimsb' ),
 		description: __( 'Framed Lottie (.json or .lottie) icon connected to a rounded label pill and optional link.', 'nimsb' ),
 		icon: 'star-filled',
-		category: 'design',
+		category: 'nimsb-layout',
 		supports: {
 			anchor: true,
 			customClassName: true,

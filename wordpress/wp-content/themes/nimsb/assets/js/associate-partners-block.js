@@ -255,7 +255,7 @@
 		title: __( 'Associate Partners', 'nimsb' ),
 		description: __( 'Display Associate Partner institutions as logo cards with rounded title pills.', 'nimsb' ),
 		icon: 'building',
-		category: 'design',
+		category: 'nimsb-layout',
 		supports: {
 			align: [ 'wide', 'full' ],
 			anchor: true,

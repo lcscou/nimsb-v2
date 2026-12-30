@@ -177,6 +177,7 @@ function nimsb_register_news_date_block(): void
 
 	register_block_type('nimsb/news-date', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-news-date-block',
 		'uses_context'    => array('postId', 'postType'),
 		'render_callback' => 'nimsb_render_news_date_block',

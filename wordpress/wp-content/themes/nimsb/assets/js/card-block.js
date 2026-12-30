@@ -309,7 +309,7 @@
 		title: __( 'Card', 'nimsb' ),
 		description: __( 'Reusable card with selectable visual styles and link options.', 'nimsb' ),
 		icon: 'id-alt',
-		category: 'design',
+		category: 'nimsb-layout',
 		supports: {
 			anchor: true,
 			customClassName: true,

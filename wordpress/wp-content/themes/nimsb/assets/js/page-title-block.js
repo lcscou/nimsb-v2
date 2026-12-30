@@ -131,7 +131,7 @@
 		apiVersion: 3,
 		title: i18n.__( 'Page title', 'nimsb' ),
 		icon: 'heading',
-		category: 'theme',
+		category: 'nimsb-layout',
 		supports: { html: false, inserter: false },
 		edit: function () {
 			var page = data.useSelect( function ( select ) {

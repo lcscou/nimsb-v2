@@ -144,7 +144,7 @@
 		apiVersion: 3,
 		title: __( 'Hero', 'nimsb' ),
 		icon: 'cover-image',
-		category: 'media',
+		category: 'nimsb-layout',
 		supports: { align: [ 'full', 'wide' ], html: false },
 		attributes: {
 			backgroundType: { type: 'string', default: 'video' },

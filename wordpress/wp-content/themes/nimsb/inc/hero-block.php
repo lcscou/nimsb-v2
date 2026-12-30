@@ -23,6 +23,7 @@ function nimsb_hero_register_block(): void
 
 	register_block_type('nimsb/hero', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-hero-block-editor',
 		'attributes'      => array(
 			'backgroundType' => array(

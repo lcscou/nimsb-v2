@@ -272,7 +272,7 @@
 		title: __( 'Team Members', 'nimsb' ),
 		description: __( 'Display members from the Teams post type as cards with a profile modal.', 'nimsb' ),
 		icon: 'groups',
-		category: 'design',
+		category: 'nimsb-layout',
 		supports: {
 			align: [ 'wide', 'full' ],
 			anchor: true,

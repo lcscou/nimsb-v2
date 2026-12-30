@@ -142,6 +142,7 @@ function nimsb_lottie_icon_register_block(): void
 
 	register_block_type('nimsb/lottie-icon', array(
 		'api_version'     => 3,
+		'category'        => 'nimsb-layout',
 		'editor_script'   => 'nimsb-lottie-icon-editor',
 		'attributes'      => array(
 			'src' => array(

@@ -240,7 +240,9 @@
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--display)",
           "fontWeight": "400",
-          "lineHeight": "1.12"
+          "letterSpacing": "2px",
+          "lineHeight": "1.12",
+          "textTransform": "uppercase"
         }
       },
       "link": {

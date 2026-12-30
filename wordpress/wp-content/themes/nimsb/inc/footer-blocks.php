@@ -170,6 +170,7 @@ function nimsb_register_footer_blocks(): void
 
 		register_block_type($name, array(
 			'api_version'     => 3,
+			'category'        => 'nimsb-layout',
 			'editor_script'   => 'nimsb-footer-blocks',
 			'render_callback' => $callback,
 			'supports'        => $supports,
