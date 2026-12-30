@@ -17,6 +17,7 @@
 @import url("blocks/team-members.css");
 @import url("blocks/associate-partners.css");
 @import url("blocks/research-group-card.css");
+@import url("blocks/technology-platform-card.css");
 @import url("templates/shared.css");
 @import url("templates/default.css");
 @import url("templates/archive-news.css");
@@ -24,3 +25,4 @@
 @import url("templates/archive-research-groups.css");
 @import url("templates/single-research-groups.css");
 @import url("templates/single-research-groups-know-better.css");
+@import url("templates/archive-technology-platform.css");

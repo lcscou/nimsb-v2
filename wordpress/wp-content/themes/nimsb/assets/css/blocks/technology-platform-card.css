@@ -1,0 +1,116 @@
+/* Technology Platform Card (`nimsb/technology-platform-card` & list items) */
+
+.nimsb-tp-card {
+	--nimsb-tp-card-min-height: 130px;
+	--nimsb-tp-card-radius: 28px;
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	width: 100%;
+	min-height: 96px;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 30px;
+	background-color: var(--wp--preset--color--primary, #0047d4);
+	color: var(--wp--preset--color--white, #ffffff);
+	text-decoration: none;
+	transition:
+		transform 180ms ease,
+		box-shadow 180ms ease;
+}
+
+.nimsb-tp-card:hover,
+.nimsb-tp-card:focus,
+.nimsb-tp-card:focus-visible {
+	box-shadow: 0 14px 34px rgba(36, 50, 232, 0.24);
+	color: var(--wp--preset--color--white, #ffffff);
+	text-decoration: none;
+	transform: translateY(-2px);
+}
+
+.nimsb-tp-card:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary, #0047d4);
+	outline-offset: 3px;
+}
+
+.nimsb-tp-card__image {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 26%, #000000 62%);
+	-webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 26%, #000000 62%);
+}
+
+.nimsb-tp-card__title {
+	position: relative;
+	z-index: 1;
+	display: block;
+	align-self: center;
+	max-width: 280px;
+	padding: 1.25rem 2rem;
+	color: var(--wp--preset--color--white, #ffffff);
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	font-size: 1.05rem;
+	font-weight: 500;
+	letter-spacing: 0.2em;
+	line-height: 1.28;
+	text-transform: uppercase;
+}
+
+.nimsb-tp-card--placeholder {
+	align-items: center;
+	justify-content: center;
+	border: 1px dashed rgba(0, 71, 212, 0.45);
+	background-color: var(--wp--preset--color--surface, #f4f8fc);
+	color: var(--wp--preset--color--primary, #0047d4);
+	padding: 1.5rem;
+	text-align: center;
+}
+
+.nimsb-tp-card--placeholder:hover,
+.nimsb-tp-card--placeholder:focus {
+	box-shadow: none;
+	color: var(--wp--preset--color--primary, #0047d4);
+	transform: none;
+}
+
+.nimsb-tp-card__empty-preview {
+	font-family: var(--wp--preset--font-family--body, Roboto, Arial, sans-serif);
+	font-size: 0.925rem;
+	line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+	.nimsb-tp-card {
+		min-height: var(--nimsb-tp-card-min-height, 130px);
+		border-radius: var(--nimsb-tp-card-radius, 28px);
+	}
+
+	.nimsb-tp-card__title {
+		max-width: 300px;
+		padding-left: 2rem;
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.nimsb-tp-card {
+		min-height: 110px;
+		border-radius: 22px;
+	}
+
+	.nimsb-tp-card__image {
+		mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 42%, #000000 78%);
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 42%, #000000 78%);
+	}
+
+	.nimsb-tp-card__title {
+		max-width: 230px;
+		padding: 1rem 1.25rem;
+		font-size: 0.95rem;
+	}
+}

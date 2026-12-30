@@ -1,0 +1,74 @@
+/* Technology Platforms Archive (`templates/archive-technology-platform.html`) & List block */
+
+.nimsb-archive-technology-platform {
+	width: 100%;
+	margin: 0;
+	padding-block: 0;
+	background-color: var(--wp--preset--color--white, #ffffff);
+}
+
+.nimsb-tech-platforms-archive {
+	margin: 0;
+	padding-bottom: 4rem;
+	background-color: var(--wp--preset--color--white, #ffffff);
+	color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.nimsb-tech-platforms-archive__container > * {
+	margin-block-start: 0;
+}
+
+.nimsb-tech-platforms-archive__intro {
+	margin-block: 3rem;
+	color: var(--wp--preset--color--primary, #0047d4);
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+.nimsb-tech-platforms-archive__intro > *:first-child {
+	margin-top: 0;
+}
+
+.nimsb-tech-platforms-archive__intro > *:last-child {
+	margin-bottom: 0;
+}
+
+.nimsb-tech-platforms-archive__bottom {
+	margin-top: 0;
+	color: var(--wp--preset--color--primary, #0047d4);
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+.nimsb-tech-platforms-archive__bottom > *:first-child {
+	margin-top: 0;
+}
+
+.nimsb-tech-platforms-archive__bottom > *:last-child {
+	margin-bottom: 0;
+}
+
+.nimsb-tech-platforms {
+	width: 100%;
+}
+
+.nimsb-tech-platforms__list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	margin: 1rem 0 3rem;
+}
+
+.nimsb-tech-platforms__empty {
+	margin: 1rem 0 3rem;
+	color: var(--wp--preset--color--primary, #0047d4);
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+	.nimsb-tech-platforms__list {
+		gap: 1.125rem;
+	}
+}
