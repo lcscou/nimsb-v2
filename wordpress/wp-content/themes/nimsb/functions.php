@@ -8,6 +8,8 @@ require_once get_template_directory() . '/inc/card-block.php';
 require_once get_template_directory() . '/inc/lottie-icon-block.php';
 require_once get_template_directory() . '/inc/team-members-block.php';
 require_once get_template_directory() . '/inc/associate-partners-block.php';
+require_once get_template_directory() . '/inc/block-styles.php';
+require_once get_template_directory() . '/inc/accordion-controls-block.php';
 require_once get_template_directory() . '/inc/news-archive.php';
 require_once get_template_directory() . '/inc/news-single.php';
 require_once get_template_directory() . '/inc/navigation-enhancements.php';
@@ -21,6 +23,9 @@ function nimsb_theme_setup(): void
 	add_editor_style(array(
 		'assets/css/global.css',
 		'assets/css/blocks/button.css',
+		'assets/css/blocks/group.css',
+		'assets/css/blocks/tabs.css',
+		'assets/css/blocks/accordion.css',
 		'assets/css/components/header.css',
 		'assets/css/components/header-navigation.css',
 		'assets/css/components/header-search.css',

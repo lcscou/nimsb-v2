@@ -22,3 +22,32 @@
 	content: "";
 }
 
+/* Hollow pill button style (matches legacy .btn__hollow) */
+.wp-block-button.is-style-nimsb-hollow .wp-block-button__link {
+	background-color: var(--wp--preset--color--white, #ffffff);
+	color: var(--wp--preset--color--primary, #0047d4);
+	border: 1px solid var(--wp--preset--color--primary, #0047d4);
+	border-radius: var(--wp--custom--radius--button, 9999px);
+	padding: 0.6rem 1.1rem;
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	font-size: 0.85rem;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.wp-block-button.is-style-nimsb-hollow .wp-block-button__link:hover,
+.wp-block-button.is-style-nimsb-hollow .wp-block-button__link:focus-visible {
+	background-color: var(--wp--preset--color--primary, #0047d4);
+	color: var(--wp--preset--color--white, #ffffff);
+	border-color: var(--wp--preset--color--primary, #0047d4);
+}
+
+@media (min-width: 768px) {
+	.wp-block-button.is-style-nimsb-hollow .wp-block-button__link {
+		font-size: 0.95rem;
+		padding: 0.55rem 1.15rem;
+	}
+}
+

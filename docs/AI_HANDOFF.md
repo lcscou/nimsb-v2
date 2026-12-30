@@ -14,10 +14,11 @@ Para o historico detalhado de entregas anteriores, consulte
 
 - **Tema novo (`wordpress/wp-content/themes/nimsb/`):** Block Theme FSE com
   `theme.json` v3, 8 templates HTML (template `page.html` unificado com painel
-  `Page layout` por pagina), 2 parts (`header`, `footer`), 19 folhas CSS
-  sincronizadas entre `theme.css` e `add_editor_style()`, 12 blocos customizados
-  na categoria `nimsb-layout`, extensoes de navegacao (mega-menu com itens sem
-  link e titulos de coluna) e Local JSON SCF (`acf-json/`).
+  `Page layout` por pagina), 2 parts (`header`, `footer`), 22 folhas CSS
+  sincronizadas entre `theme.css` e `add_editor_style()`, 13 blocos customizados
+  na categoria `nimsb-layout`, estilos NIMSB para `core/tabs`/`core/accordion`/
+  `core/group`/`core/button`, patterns de Support Units, extensoes de navegacao
+  (mega-menu com itens sem link e titulos de coluna) e Local JSON SCF (`acf-json/`).
 - **Plugin (`wordpress/wp-content/plugins/nimsb-blocks/`):** bloco
   `nimsb/section` + bundle compartilhado de Swiper (`build/` e ignorado no Git e
   precisa ser gerado localmente com `npm ci && npm run build`).
@@ -88,8 +89,8 @@ Para o historico detalhado de entregas anteriores, consulte
 
 | Data | Resumo | Principais arquivos | Verificacao / pendencias |
 | --- | --- | --- | --- |
+| 2026-12-30 | Estrutura de blocos para `/support-units/`: estilos NIMSB default (+ `Plain`) em `core/tabs` e `core/accordion`, `Bordered Box` em `core/group`, `Hollow` em `core/button`, bloco `nimsb/accordion-controls` (`Open/Close all tabs` com escopo por aba) e 3 patterns Support Units (`Standard`, `With Lead Card`, `Tabs Section`) | `inc/{block-styles,accordion-controls-block}.php`, `assets/js/accordion-controls{,-block}.js`, `assets/css/blocks/{button,group,tabs,accordion}.css`, `assets/css/theme.css`, `functions.php` | `node scripts/verify-nimsb.mjs` OK (`js:19 css:22 html:10`); validar visual/interacao no Editor e frontend (`php -l` indisponivel) |
 | 2026-12-30 | Templates de pagina unificados em `templates/page.html` (removidos 7 templates redundantes e 5 CSS); criado painel `Page layout` por pagina (exibir/ocultar banner, altura, `container`/`full`/`narrow`, offset do header fixo, padding/margin do conteudo, fallback p/ templates legados) e corrigido overlay `::before` do Cover | `inc/page-layout.php`, `assets/js/{page-layout-settings,page-title-settings}.js`, `assets/css/{theme,templates/default,templates/shared}.css`, `functions.php` | `node scripts/verify-nimsb.mjs` OK (`js:17 css:19 html:10`); validar no Editor/frontend (e paginas que usavam `page-full-width`) |
 | 2026-12-30 | Title Banner (`templates/page.html`) alinhado a `/our-institute/`: featured image com opacidade `1` (`dimRatio: 0`, `sizeSlug: full` + guarda CSS), defaults sem uppercase forcado (`text-transform: none`, `clamp(..., 2.5rem)`, `letter-spacing: 0.3rem`, `line-height: 1.2`) e controles completos de tipografia/espacamento no `nimsb/page-title` (painel da pagina, inspetor/toolbar e selecao inline) | `templates/page.html`, `assets/css/templates/default.css`, `inc/page-title-block.php`, `assets/js/{page-title-block,page-title-settings}.js` | `node scripts/verify-nimsb.mjs` OK; validar no Editor/frontend (e se ha copia salva de `page` no banco) |
 | 2026-12-30 | Otimizacao de tokens: `AGENTS.md` enxugado, historico arquivado em `AI_CHANGELOG.md`, criado `docs/MAP.md`, `.geminiignore` e `scripts/verify-nimsb.mjs` (sem alterar codigo da aplicacao) | `AGENTS.md`, `docs/AI_HANDOFF.md`, `docs/AI_CHANGELOG.md`, `docs/MAP.md`, `.geminiignore`, `.github/copilot-instructions.md`, `scripts/verify-nimsb.mjs` | `node scripts/verify-nimsb.mjs` executado |
 | 2026-12-30 | Itens de menu sem link (`Submenu (No link)` e `Mega Menu Column Title`) em `core/navigation-submenu`/`link` com controles `group="content"`, estilo por item e reescrita `<button>`/`<span>` | `inc/navigation-enhancements.php`, `assets/js/navigation-editor.js`, `functions.php`, `assets/css/{components/header-navigation,blocks/navigation}.css` | Verificacao estatica Node OK; validar no Editor/frontend |
-| 2026-12-30 | Tipografia padrao de headings em `theme.json` (`letterSpacing: 2px`, `uppercase`) e exposicao dos controles em `core/heading`, `post-title` e `query-title` | `theme.json`, `functions.php` | `JSON.parse` OK; validar sobrescrita/DB no Editor |

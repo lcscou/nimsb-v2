@@ -1,0 +1,51 @@
+/* Core Group block styles & Support Units lead-row column alignment */
+
+.wp-block-group.is-style-nimsb-bordered-box {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 1.5rem;
+	background-color: var(--wp--preset--color--white, #ffffff);
+	color: var(--wp--preset--color--primary, #0047d4);
+	border: 1px solid var(--wp--preset--color--primary, #0047d4);
+	border-radius: var(--wp--custom--radius--card, 2rem);
+}
+
+.wp-block-group.is-style-nimsb-bordered-box > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-group.is-style-nimsb-bordered-box > :last-child {
+	margin-bottom: 0;
+}
+
+.wp-block-group.is-style-nimsb-bordered-box > :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: var(--wp--preset--color--primary, #0047d4);
+	margin-bottom: 0.5em;
+}
+
+.wp-block-group.is-style-nimsb-bordered-box > :where(p):not(.has-text-color) {
+	color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.is-style-nimsb-bordered-box > .nimsb-accordion-controls:last-child,
+.wp-block-group.is-style-nimsb-bordered-box > .wp-block-nimsb-accordion-controls:last-child {
+	margin-top: auto;
+	padding-top: 1rem;
+}
+
+/* Allow bordered boxes inside columns (e.g. Internal & Financial Services) to stretch to match adjacent cards */
+.wp-block-column:has(> .wp-block-group.is-style-nimsb-bordered-box) {
+	display: flex;
+	flex-direction: column;
+}
+
+.wp-block-column > .wp-block-group.is-style-nimsb-bordered-box {
+	flex: 1 1 auto;
+}
+
+.wp-block-columns.nimsb-support-unit-lead-row {
+	gap: 1rem;
+	align-items: stretch;
+}

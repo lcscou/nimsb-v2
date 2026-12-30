@@ -18,6 +18,7 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 | `nimsb/card` | tema | `inc/card-block.php` | `assets/js/card-block.js` | `inc/card-block.css` (temporario) |
 | `nimsb/lottie-icon` | tema | `inc/lottie-icon-block.php` | `assets/js/lottie-icon-block.js`, `assets/js/lottie-icon.js` | `assets/css/blocks/lottie-icon.css` |
 | `nimsb/team-members` | tema | `inc/team-members-block.php` | `assets/js/team-members-block.js`, `assets/js/team-members.js` | `assets/css/blocks/team-members.css` |
+| `nimsb/accordion-controls` | tema | `inc/accordion-controls-block.php` | `assets/js/accordion-controls-block.js`, `assets/js/accordion-controls.js` | `assets/css/blocks/accordion.css` |
 | `nimsb/associate-partners` | tema | `inc/associate-partners-block.php` | `assets/js/associate-partners-block.js` | `assets/css/blocks/associate-partners.css` |
 | `nimsb/footer-logos`, `nimsb/footer-social`, `nimsb/footer-copyright` | tema | `inc/footer-blocks.php` | `assets/js/footer-blocks.js` | `assets/css/blocks/footer-{logos,social,copyright}.css` |
 | `nimsb/news-date` (`inserter: false`) | tema | `inc/news-archive.php` | `assets/js/news-date-block.js` | `assets/css/templates/archive-news.css` |
@@ -27,7 +28,10 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 **Extensoes de blocos core no tema:**
 - `nimsb/page-title` + layout de pagina: `inc/page-title-block.php`, `inc/page-layout.php`, `assets/js/{page-title-block,page-title-settings,page-layout-settings}.js` (controles por pagina para exibir/ocultar Title Banner, altura do banner, largura `container`/`full`/`narrow`, offset do header fixo e padding/margin do conteudo).
 - `core/navigation-submenu` & `core/navigation-link`: `inc/navigation-enhancements.php` + `assets/js/navigation-editor.js` (itens sem link, titulos de coluna, estilo por item).
-- `core/button`: `assets/js/button-editor.js` + `assets/css/blocks/button.css`.
+- `core/button`: `assets/js/button-editor.js` + `assets/css/blocks/button.css` + estilo `Hollow` (`is-style-nimsb-hollow`) em `inc/block-styles.php`.
+- `core/tabs` & `core/accordion`: estilos default NIMSB (`nimsb-cards`, `nimsb-support`) + variante `Plain` (`is-style-plain`) em `inc/block-styles.php`, `assets/css/blocks/{tabs,accordion}.css`.
+- `core/group`: estilo `Bordered Box` (`is-style-nimsb-bordered-box`) em `inc/block-styles.php` + `assets/css/blocks/group.css`.
+- **Patterns do tema (`inc/block-styles.php`, categoria `nimsb`):** `nimsb/support-units-tabs`, `nimsb/support-unit-tab-standard`, `nimsb/support-unit-tab-with-lead`.
 - `core/video`: suporte a `border.radius` em `functions.php`.
 - `core/heading`, `core/post-title`, `core/query-title`: `letterSpacing` e `textTransform` expostos por padrao em `functions.php`.
 - `core/post-featured-image` (no archive de `news`): filtro em `inc/news-archive.php` para fallback SCF `list_image` e placeholder.
@@ -66,4 +70,4 @@ Todos os CPTs tem `show_in_rest: true`.
 
 ## 5. Cascata de CSS
 
-- Fonte de verdade: `assets/css/theme.css` (19 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
+- Fonte de verdade: `assets/css/theme.css` (22 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
