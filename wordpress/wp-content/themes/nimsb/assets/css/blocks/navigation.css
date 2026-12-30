@@ -7,3 +7,38 @@
 	color: var(--wp--preset--color--accent-bright);
 }
 
+:where(.wp-block-navigation .wp-block-navigation__submenu-container > .wp-block-navigation-item) {
+	--nimsb-nav-item-color: initial;
+	--nimsb-nav-item-hover-color: initial;
+	--nimsb-nav-item-font-family: initial;
+	--nimsb-nav-item-font-size: initial;
+	--nimsb-nav-item-font-weight: initial;
+	--nimsb-nav-item-letter-spacing: initial;
+	--nimsb-nav-item-text-transform: initial;
+	--nimsb-nav-item-spacing-bottom: initial;
+}
+
+:where(.wp-block-navigation .nimsb-nav-item__label-only) {
+	cursor: default;
+}
+
+:where(.wp-block-navigation .nimsb-nav-item--no-link > .nimsb-nav-item__label-only + .wp-block-navigation-submenu__toggle) {
+	display: none;
+}
+
+:where(.wp-block-navigation .wp-block-navigation-item.is-nimsb-column-title > .wp-block-navigation-item__content) {
+	font-weight: var(--nimsb-nav-item-font-weight, 800);
+	letter-spacing: var(--nimsb-nav-item-letter-spacing, 0.2em);
+	text-transform: var(--nimsb-nav-item-text-transform, uppercase);
+}
+
+:where(.wp-block-navigation .wp-block-navigation-item.has-nimsb-nav-custom-style > .wp-block-navigation-item__content) {
+	color: var(--nimsb-nav-item-color, currentColor);
+	font-family: var(--nimsb-nav-item-font-family, inherit);
+	font-size: var(--nimsb-nav-item-font-size, inherit);
+	font-weight: var(--nimsb-nav-item-font-weight, inherit);
+	letter-spacing: var(--nimsb-nav-item-letter-spacing, inherit);
+	text-transform: var(--nimsb-nav-item-text-transform, inherit);
+}
+
+

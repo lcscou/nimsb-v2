@@ -9,6 +9,7 @@ require_once get_template_directory() . '/inc/team-members-block.php';
 require_once get_template_directory() . '/inc/associate-partners-block.php';
 require_once get_template_directory() . '/inc/news-archive.php';
 require_once get_template_directory() . '/inc/news-single.php';
+require_once get_template_directory() . '/inc/navigation-enhancements.php';
 
 function nimsb_theme_setup(): void
 {
