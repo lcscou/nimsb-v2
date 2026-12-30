@@ -1,0 +1,69 @@
+# Mapa rapido do projeto (`nimsb` + `nimsb-blocks`)
+
+Indice compacto para evitar leituras repetidas de `acf-json/*.json`,
+`theme.json` e `functions.php`. Mantenha sincronizado quando adicionar/alterar
+blocos, templates, CPTs, campos SCF ou tokens.
+
+Base do tema: `wordpress/wp-content/themes/nimsb/`  
+Base do plugin: `wordpress/wp-content/plugins/nimsb-blocks/`
+
+## 1. Blocos customizados
+
+Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Layout`).
+
+| Bloco | Onde | PHP / Src | JS (Editor / Front) | CSS |
+| --- | --- | --- | --- | --- |
+| `nimsb/hero` | tema | `inc/hero-block.php` | `assets/js/hero-block.js`, `assets/js/hero.js` | `assets/css/blocks/hero.css` |
+| `nimsb/page-title` | tema | `inc/page-title-block.php` | `assets/js/page-title-block.js`, `assets/js/page-title-settings.js` | `assets/css/templates/default.css` |
+| `nimsb/card` | tema | `inc/card-block.php` | `assets/js/card-block.js` | `inc/card-block.css` (temporario) |
+| `nimsb/lottie-icon` | tema | `inc/lottie-icon-block.php` | `assets/js/lottie-icon-block.js`, `assets/js/lottie-icon.js` | `assets/css/blocks/lottie-icon.css` |
+| `nimsb/team-members` | tema | `inc/team-members-block.php` | `assets/js/team-members-block.js`, `assets/js/team-members.js` | `assets/css/blocks/team-members.css` |
+| `nimsb/associate-partners` | tema | `inc/associate-partners-block.php` | `assets/js/associate-partners-block.js` | `assets/css/blocks/associate-partners.css` |
+| `nimsb/footer-logos`, `nimsb/footer-social`, `nimsb/footer-copyright` | tema | `inc/footer-blocks.php` | `assets/js/footer-blocks.js` | `assets/css/blocks/footer-{logos,social,copyright}.css` |
+| `nimsb/news-date` (`inserter: false`) | tema | `inc/news-archive.php` | `assets/js/news-date-block.js` | `assets/css/templates/archive-news.css` |
+| `nimsb/news-back-link`, `nimsb/news-related` | tema | `inc/news-single.php` | `assets/js/news-single-blocks.js`, `assets/js/news-related-slider.js` | `assets/css/templates/single-news.css` |
+| `nimsb/section` | plugin | `src/section/index.tsx`, `block.json` | build em `build/section/` | `src/section/style.scss` |
+
+**Extensoes de blocos core no tema:**
+- `core/navigation-submenu` & `core/navigation-link`: `inc/navigation-enhancements.php` + `assets/js/navigation-editor.js` (itens sem link, titulos de coluna, estilo por item).
+- `core/button`: `assets/js/button-editor.js` + `assets/css/blocks/button.css`.
+- `core/video`: suporte a `border.radius` em `functions.php`.
+- `core/heading`, `core/post-title`, `core/query-title`: `letterSpacing` e `textTransform` expostos por padrao em `functions.php`.
+- `core/post-featured-image` (no archive de `news`): filtro em `inc/news-archive.php` para fallback SCF `list_image` e placeholder.
+
+## 2. CPTs, taxonomia e campos SCF (`nimsb/acf-json/`)
+
+Todos os CPTs tem `show_in_rest: true`.
+
+| Slug | Tipo | Arquivo | Campos SCF principais (grupo associado) |
+| --- | --- | --- | --- |
+| `teams` | CPT | `post_type_6a196beda10aa.json` | `group_6a196d7783b12.json`: `role` (text), `cienciavitae` (link), `orcid` (text), `email` (email), `linkedin` (url), `avatar` (select), `research_groups` (relationship) |
+| `research-groups` | CPT | `post_type_nimsb_research_groups.json` | `group_6a196e06165d8.json`: `order`, `joining_soon`, `hide_know_better_our_research_button`, `lab_about{profile_image,profile_name,profile_role,bio_text,email,linkedin,orcid,research_area_button,lab_about_text,publications_popup_text,awards_popup_text,links_popup_text,publications[]}`, `teams`, `location`, `overview`, `strategy`, `projects`, `main_interests`, `method`, `animal_model` |
+| `project` | CPT | `post_type_nimsb_projects.json` | `group_6a1971a267583.json`: `principal_investigator`, `start_date`, `end_date`, `funded_under`, `funding_scheme`, `grant_agreement_id`, `doi`, `short_description`, `research_group` |
+| `technology-platform` | CPT | `post_type_nimsb_technology_platforms.json` | `group_6a1994e544c95.json`: `order`, `banner` (image), `category` (select), `is_external` (true_false), `link` (link). Taxonomia: `research-areas` |
+| `associate-partner` | CPT | `post_type_nimsb_associate_partners.json` | `group_6a71e6aa39842.json`: `member` (relationship). *(Nota: campo `link` ainda nao esta neste JSON)* |
+| `news` | CPT | `post_type_nimsb_news.json` | Sem grupo proprio em `nimsb/acf-json/` (blocos de news leem `list_image` com fallback para featured image) |
+| `clippings` | CPT | `post_type_nimsb_clippings.json` | Sem grupo proprio em `nimsb/acf-json/` |
+| `research-areas` | Taxonomia | `taxonomy_nimsb_research_areas.json` | `object_type: ["technology-platform"]` *(descricao do JSON ainda cita outros tipos)* |
+| `global` | Options Page | `ui_options_page_6b1a9e6f4cdfc.json` | `group_6b1a9d17cf250.json`: `footer{logos[], social_medias[]}` |
+| `page == 1394` | Pagina | `group_6a54f1bc4153e.json` | Leadership & Organization (`board_of_directors`, `nimsb-nova_coordination_committee`, `supervisory_board`, `scientific_and_impact_advisory_board`, `private_associates`) |
+
+## 3. Templates e parts
+
+- **Parts (`parts/`):** `header.html`, `footer.html`
+- **Templates gerais (`templates/`):** `index.html`, `archive.html`, `single.html`, `search.html`, `404.html`, `page.html`
+- **Templates de pagina registrados em `functions.php`:** `page-full-width.html`, `page-wide.html`, `page-narrow.html`, `page-hero.html`, `page-sidebar.html`, `page-sidebar-right.html`, `page-blank.html`
+- **Templates de CPT:** `archive-news.html`, `single-news.html`
+
+## 4. Tokens principais (`theme.json`)
+
+- **Cores (`--wp--preset--color--<slug>`):** `primary` `#0047D4`, `primary-dark` `#0039B4`, `secondary` `#5462E6`, `accent` `#00D1D4`, `accent-bright` `#00FFE8`, `lilac` `#DDB5FA`, `body-text` `#101820`, `text-muted` `#6A7280`, `white` `#FFFFFF`, `surface` `#F4F8FC`, `border` `#C9D0D5` (paletas/gradientes padrao desativados).
+- **Fontes (`--wp--preset--font-family--<slug>`):** `body` (`Roboto, Arial, sans-serif`), `display` (`"Video Light", Roboto, Arial, sans-serif` — `assets/fonts/Video-Light.ttf`).
+- **Tamanhos de fonte:** `small` `0.875rem`, `medium` `1rem`, `large` `1.5rem`, `x-large` `2rem`, `display` `clamp(2.5rem, 6vw, 5rem)`.
+- **Espacamentos (`--wp--preset--spacing--<slug>`):** `20` `0.5rem`, `30` `0.75rem`, `40` `1rem`, `50` `1.5rem`, `60` `2.25rem`, `70` `3.5rem`, `80` `5rem`.
+- **Layout & custom:** `contentSize: 760px`, `wideSize: 1320px`, `breakpoint.mobile: 640px`, `breakpoint.tablet: 768px`, `radius.card: 2rem`, `radius.button: 9999px`, `radius.media: 1.5rem`.
+- **Defaults de elementos:** body texto `primary` em fundo `white`; headings em `display`, `weight: 400`, `letterSpacing: 2px`, `lineHeight: 1.12`, `uppercase`; buttons pill `primary-dark` com texto `white`, `Video Light`, `uppercase`, `letterSpacing: 0.2rem`.
+
+## 5. Cascata de CSS
+
+- Fonte de verdade: `assets/css/theme.css` (24 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.

@@ -1,0 +1,45 @@
+# Ignore paths that add noise and token overhead to AI search/indexing
+
+# WordPress core and runtime/uploads
+wordpress/wp-admin/
+wordpress/wp-includes/
+wordpress/wp-*.php
+wordpress/index.php
+wordpress/xmlrpc.php
+wordpress/license.txt
+wordpress/readme.html
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/backups/
+wordpress/wp-content/languages/
+
+# Third-party plugins (keep only nimsb-blocks)
+wordpress/wp-content/plugins/*
+!wordpress/wp-content/plugins/nimsb-blocks/
+
+# Other non-active/ignored themes
+wordpress/wp-content/themes/ipsum/
+
+# Dependencies, build artifacts, lockfiles, and heavy static media
+**/node_modules/
+**/vendor/
+**/package-lock.json
+**/composer.lock
+wordpress/wp-content/plugins/nimsb-blocks/build/
+**/*.min.js
+**/*.min.css
+**/*.map
+**/*.pdf
+**/*.gif
+**/*.webm
+**/*.mp4
+**/*.ttf
+**/*.woff
+**/*.woff2
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.webp
+wordpress/wp-content/themes/unl/assets/
+db_data/
