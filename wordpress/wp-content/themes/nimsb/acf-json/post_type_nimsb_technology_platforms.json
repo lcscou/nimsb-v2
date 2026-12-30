@@ -55,7 +55,7 @@
     "can_export": true,
     "delete_with_user": false,
     "has_archive": true,
-    "has_archive_slug": "facilities-technology-platforms/technology-platforms",
+    "has_archive_slug": "technology-platforms",
     "rewrite": {
         "permalink_rewrite": "post_type_key",
         "slug": "technology-platform",

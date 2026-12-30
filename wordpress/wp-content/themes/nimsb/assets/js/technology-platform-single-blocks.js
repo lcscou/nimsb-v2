@@ -86,6 +86,14 @@
 							onChange: function ( value ) {
 								setAttributes( { label: value } );
 							},
+						} ),
+						el( components.TextControl, {
+							label: __( 'Destination URL', 'nimsb' ),
+							help: __( 'Relative path (e.g., /technology-platforms/) or full URL.', 'nimsb' ),
+							value: attributes.url || '/technology-platforms/',
+							onChange: function ( value ) {
+								setAttributes( { url: value } );
+							},
 						} )
 					)
 				),

@@ -227,9 +227,16 @@ function nimsb_render_tp_single_back_link_block(array $attributes): string
 		$label = __('Back to Technology Platforms List', 'nimsb');
 	}
 
-	$archive_url = (string) get_post_type_archive_link('technology-platform');
-	if ($archive_url === '') {
-		$archive_url = home_url('/facilities-technology-platforms/technology-platforms/');
+	$raw_url = trim((string) ($attributes['url'] ?? '/technology-platforms/'));
+	if ($raw_url === '') {
+		$archive_url = home_url('/technology-platforms/');
+	} elseif (strpos($raw_url, '/') === 0) {
+		$archive_url = home_url($raw_url);
+	} else {
+		$scheme      = strtolower((string) wp_parse_url($raw_url, PHP_URL_SCHEME));
+		$archive_url = in_array($scheme, array('http', 'https'), true)
+			? esc_url($raw_url, array('http', 'https'))
+			: home_url('/technology-platforms/');
 	}
 
 	$chevron = function_exists('nimsb_rg_single_chevron_left_svg')
@@ -499,6 +506,10 @@ function nimsb_register_tp_single_blocks(): void
 				'label' => array(
 					'type'    => 'string',
 					'default' => 'Back to Technology Platforms List',
+				),
+				'url' => array(
+					'type'    => 'string',
+					'default' => '/technology-platforms/',
 				),
 			),
 			'supports'        => array(
