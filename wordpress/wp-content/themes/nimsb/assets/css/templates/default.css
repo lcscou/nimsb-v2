@@ -9,7 +9,15 @@
 	padding-block: var(--wp--preset--spacing--50);
 }
 
-.wp-block-cover.nimsb-page-banner:has(.wp-block-cover__image-background) .wp-block-cover__background.has-background-dim {
+.wp-block-cover.nimsb-page-banner.has-background-dim:has(.wp-block-cover__image-background)::before,
+.wp-block-cover.nimsb-page-banner.has-background-dim:not(.has-background-gradient):has(.wp-block-cover__image-background)::before {
+	content: none;
+	opacity: 0;
+}
+
+.wp-block-cover.nimsb-page-banner:has(.wp-block-cover__image-background) .wp-block-cover__background,
+.wp-block-cover.nimsb-page-banner:has(.wp-block-cover__image-background) .wp-block-cover__background.has-background-dim,
+.wp-block-cover.nimsb-page-banner:has(.wp-block-cover__image-background) .wp-block-cover__gradient-background {
 	opacity: 0;
 }
 
