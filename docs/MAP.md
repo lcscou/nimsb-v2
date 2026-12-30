@@ -20,6 +20,7 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 | `nimsb/team-members` | tema | `inc/team-members-block.php` | `assets/js/team-members-block.js`, `assets/js/team-members.js` | `assets/css/blocks/team-members.css` |
 | `nimsb/accordion-controls` | tema | `inc/accordion-controls-block.php` | `assets/js/accordion-controls-block.js`, `assets/js/accordion-controls.js` | `assets/css/blocks/accordion.css` |
 | `nimsb/associate-partners` | tema | `inc/associate-partners-block.php` | `assets/js/associate-partners-block.js` | `assets/css/blocks/associate-partners.css` |
+| `nimsb/research-group-card`, `nimsb/research-groups` | tema | `inc/research-groups.php` | `assets/js/research-group-card-block.js`, `assets/js/research-groups-block.js`, `assets/js/research-groups.js` | `assets/css/blocks/research-group-card.css`, `assets/css/templates/archive-research-groups.css` |
 | `nimsb/footer-logos`, `nimsb/footer-social`, `nimsb/footer-copyright` | tema | `inc/footer-blocks.php` | `assets/js/footer-blocks.js` | `assets/css/blocks/footer-{logos,social,copyright}.css` |
 | `nimsb/news-date` (`inserter: false`) | tema | `inc/news-archive.php` | `assets/js/news-date-block.js` | `assets/css/templates/archive-news.css` |
 | `nimsb/news-back-link`, `nimsb/news-related` | tema | `inc/news-single.php` | `assets/js/news-single-blocks.js`, `assets/js/news-related-slider.js` | `assets/css/templates/single-news.css` |
@@ -50,6 +51,7 @@ Todos os CPTs tem `show_in_rest: true`.
 | `news` | CPT | `post_type_nimsb_news.json` | Sem grupo proprio em `nimsb/acf-json/` (blocos de news leem `list_image` com fallback para featured image) |
 | `clippings` | CPT | `post_type_nimsb_clippings.json` | Sem grupo proprio em `nimsb/acf-json/` |
 | `research-areas` | Taxonomia | `taxonomy_nimsb_research_areas.json` | `object_type: ["technology-platform"]` *(descricao do JSON ainda cita outros tipos)* |
+| `research-area` | Taxonomia | `taxonomy_6b354f198d873.json` | `object_type: ["research-groups"]` |
 | `global` | Options Page | `ui_options_page_6b1a9e6f4cdfc.json` | `group_6b1a9d17cf250.json`: `footer{logos[], social_medias[]}` |
 | `page == 1394` | Pagina | `group_6a54f1bc4153e.json` | Leadership & Organization (`board_of_directors`, `nimsb-nova_coordination_committee`, `supervisory_board`, `scientific_and_impact_advisory_board`, `private_associates`) |
 
@@ -57,7 +59,7 @@ Todos os CPTs tem `show_in_rest: true`.
 
 - **Parts (`parts/`):** `header.html`, `footer.html`
 - **Templates gerais (`templates/`):** `index.html`, `archive.html`, `single.html`, `search.html`, `404.html`, `page.html` (template unificado de paginas com painel `Page layout` por pagina)
-- **Templates de CPT:** `archive-news.html`, `single-news.html`
+- **Templates de CPT:** `archive-news.html`, `single-news.html`, `archive-research-groups.html`
 
 ## 4. Tokens principais (`theme.json`)
 
@@ -70,4 +72,4 @@ Todos os CPTs tem `show_in_rest: true`.
 
 ## 5. Cascata de CSS
 
-- Fonte de verdade: `assets/css/theme.css` (22 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
+- Fonte de verdade: `assets/css/theme.css` (24 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
