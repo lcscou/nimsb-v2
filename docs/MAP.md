@@ -24,6 +24,7 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 | `nimsb/research-group-{header,about,team,publications}` | tema | `inc/research-group-single.php` | `assets/js/research-group-single-blocks.js`, `assets/js/team-members.js` | `assets/css/templates/single-research-groups.css`, `assets/css/blocks/team-members.css` |
 | `nimsb/research-group-know-better-{header,details,projects}` | tema | `inc/research-group-know-better.php` | `assets/js/research-group-know-better-blocks.js` | `assets/css/templates/single-research-groups-know-better.css` |
 | `nimsb/technology-platform-card`, `nimsb/technology-platforms` | tema | `inc/technology-platforms.php` | `assets/js/technology-platforms-blocks.js` | `assets/css/blocks/technology-platform-card.css`, `assets/css/templates/archive-technology-platform.css` |
+| `nimsb/technology-platform-{banner,back-link,team}` | tema | `inc/technology-platform-single.php` | `assets/js/technology-platform-single-blocks.js`, `assets/js/team-members.js` | `assets/css/templates/single-technology-platform.css`, `assets/css/blocks/team-members.css` |
 | `nimsb/footer-logos`, `nimsb/footer-social`, `nimsb/footer-copyright` | tema | `inc/footer-blocks.php` | `assets/js/footer-blocks.js` | `assets/css/blocks/footer-{logos,social,copyright}.css` |
 | `nimsb/news-date` (`inserter: false`) | tema | `inc/news-archive.php` | `assets/js/news-date-block.js` | `assets/css/templates/archive-news.css` |
 | `nimsb/news-back-link`, `nimsb/news-related` | tema | `inc/news-single.php` | `assets/js/news-single-blocks.js`, `assets/js/news-related-slider.js` | `assets/css/templates/single-news.css` |
@@ -49,7 +50,7 @@ Todos os CPTs tem `show_in_rest: true`.
 | `teams` | CPT | `post_type_6a196beda10aa.json` | `group_6a196d7783b12.json`: `role` (text), `cienciavitae` (link), `orcid` (text), `email` (email), `linkedin` (url), `avatar` (select), `research_groups` (relationship) |
 | `research-groups` | CPT | `post_type_nimsb_research_groups.json` | `group_6a196e06165d8.json`: `order`, `joining_soon`, `hide_know_better_our_research_button`, `lab_about{profile_image,profile_name,profile_role,bio_text,email,linkedin,orcid,research_area_button,lab_about_text,publications_popup_text,awards_popup_text,links_popup_text,publications[]}`, `teams`, `location`, `overview`, `strategy`, `projects`, `main_interests`, `method`, `animal_model` |
 | `project` | CPT | `post_type_nimsb_projects.json` | `group_6a1971a267583.json`: `principal_investigator`, `start_date`, `end_date`, `funded_under`, `funding_scheme`, `grant_agreement_id`, `doi`, `short_description`, `research_group` |
-| `technology-platform` | CPT | `post_type_nimsb_technology_platforms.json` | `group_6a1994e544c95.json`: `order`, `banner` (image), `category` (select), `is_external` (true_false), `link` (link). Taxonomia: `research-areas` |
+| `technology-platform` | CPT | `post_type_nimsb_technology_platforms.json` | `group_6a1994e544c95.json`: `order`, `banner` (image), `category` (select), `is_external` (true_false), `link` (link), `section_team{section_title,section_text,team}`. Archive slug: `facilities-technology-platforms/technology-platforms`. Taxonomia: `research-areas` |
 | `associate-partner` | CPT | `post_type_nimsb_associate_partners.json` | `group_6a71e6aa39842.json`: `member` (relationship). *(Nota: campo `link` ainda nao esta neste JSON)* |
 | `news` | CPT | `post_type_nimsb_news.json` | Sem grupo proprio em `nimsb/acf-json/` (blocos de news leem `list_image` com fallback para featured image) |
 | `clippings` | CPT | `post_type_nimsb_clippings.json` | Sem grupo proprio em `nimsb/acf-json/` |
@@ -62,7 +63,7 @@ Todos os CPTs tem `show_in_rest: true`.
 
 - **Parts (`parts/`):** `header.html`, `footer.html`
 - **Templates gerais (`templates/`):** `index.html`, `archive.html`, `single.html`, `search.html`, `404.html`, `page.html` (template unificado de paginas com painel `Page layout` por pagina)
-- **Templates de CPT:** `archive-news.html`, `single-news.html`, `archive-research-groups.html`, `single-research-groups.html`, `single-research-groups-know-better.html` (sub-rota `/research-groups/{slug}/know-better-our-research/`), `archive-technology-platform.html`
+- **Templates de CPT:** `archive-news.html`, `single-news.html`, `archive-research-groups.html`, `single-research-groups.html`, `single-research-groups-know-better.html` (sub-rota `/research-groups/{slug}/know-better-our-research/`), `archive-technology-platform.html`, `single-technology-platform.html`
 
 ## 4. Tokens principais (`theme.json`)
 
@@ -75,4 +76,4 @@ Todos os CPTs tem `show_in_rest: true`.
 
 ## 5. Cascata de CSS
 
-- Fonte de verdade: `assets/css/theme.css` (28 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
+- Fonte de verdade: `assets/css/theme.css` (29 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.

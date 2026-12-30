@@ -115,7 +115,8 @@
             },
             "choices": {
                 "male": "Male",
-                "female": "Female"
+                "female": "Female",
+                "group": "Group"
             },
             "default_value": "male",
             "return_format": "value",
@@ -185,5 +186,5 @@
     "enable_acf_abilities": true,
     "ai_description": "",
     "allow_ai_access": false,
-    "modified": 1798640789
+    "modified": 1798658800
 }

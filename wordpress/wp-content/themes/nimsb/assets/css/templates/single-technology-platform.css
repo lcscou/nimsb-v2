@@ -1,0 +1,376 @@
+/* Single Technology Platform template (`templates/single-technology-platform.html`) */
+
+.nimsb-single-tech-platform {
+	width: 100%;
+	min-height: calc(100dvh - 100px);
+	margin: 0;
+	padding-top: 100px;
+	overflow-x: hidden;
+	background-color: var(--wp--preset--color--white, #ffffff);
+}
+
+.nimsb-single-tech-platform > * {
+	margin-block-start: 0;
+}
+
+.nimsb-tp-single-article > * {
+	margin-block-start: 0;
+}
+
+/* Full-width Banner */
+.nimsb-tp-single-banner {
+	width: 100%;
+	margin: 0;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--secondary, #5462e6);
+	line-height: 0;
+}
+
+.nimsb-tp-single-banner__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 360px;
+	object-fit: cover;
+	object-position: center;
+}
+
+.nimsb-tp-single-banner--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 180px;
+	padding: 2rem;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.nimsb-tp-single-banner__placeholder {
+	margin: 0;
+	color: var(--wp--preset--color--white, #ffffff);
+	font-size: 0.95rem;
+}
+
+/* Title & Back Link Header */
+.nimsb-tp-single-header {
+	padding-block: 3rem;
+}
+
+.nimsb-tp-single-header > * {
+	margin-block-start: 0;
+}
+
+.nimsb-tp-single-back {
+	margin: 0 0 2rem;
+}
+
+.nimsb-tp-single-back__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.8rem 1.25rem;
+	border: 1px solid var(--wp--preset--color--primary, #0047d4);
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--white, #ffffff);
+	color: var(--wp--preset--color--primary, #0047d4);
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	font-size: 0.8rem;
+	font-weight: 400;
+	letter-spacing: 0.14em;
+	line-height: 1.2;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition:
+		background-color 220ms ease,
+		color 220ms ease,
+		border-color 220ms ease;
+}
+
+.nimsb-tp-single-back__btn svg {
+	display: block;
+	flex-shrink: 0;
+	transition: transform 250ms ease;
+}
+
+.nimsb-tp-single-back__btn:hover,
+.nimsb-tp-single-back__btn:focus-visible {
+	background-color: var(--wp--preset--color--primary, #0047d4);
+	border-color: var(--wp--preset--color--primary, #0047d4);
+	color: var(--wp--preset--color--white, #ffffff);
+	text-decoration: none;
+}
+
+.nimsb-tp-single-back__btn:hover svg,
+.nimsb-tp-single-back__btn:focus-visible svg {
+	transform: translateX(-4px);
+}
+
+.nimsb-tp-single-back__btn:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary, #0047d4);
+	outline-offset: 3px;
+}
+
+.nimsb-tp-single-title {
+	margin: 0;
+	color: var(--wp--preset--color--secondary, #5462e6);
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	font-size: clamp(1.7rem, 3vw, 2.45rem);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	line-height: 1.25;
+	text-transform: uppercase;
+}
+
+/* Main Content Shadow & Bordered Card */
+.nimsb-tp-single-box {
+	box-sizing: border-box;
+	margin-top: 0;
+	margin-bottom: 100px;
+	padding: 30px;
+	border-radius: 30px;
+	background-color: var(--wp--preset--color--white, #ffffff);
+	box-shadow: 0px 12px 25px -9px rgba(87, 98, 222, 0.54);
+}
+
+.nimsb-tp-single-content {
+	box-sizing: border-box;
+	padding: 30px 30px 10px;
+	border: 1px solid var(--wp--preset--color--secondary, #5462e6);
+	border-radius: 30px;
+	color: var(--wp--preset--color--secondary, #5462e6);
+	font-family: var(--wp--preset--font-family--body, Roboto, Arial, sans-serif);
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+.nimsb-tp-single-content > *:first-child {
+	margin-top: 0;
+}
+
+.nimsb-tp-single-content img {
+	max-width: 100%;
+	height: auto;
+}
+
+.nimsb-tp-single-content h1,
+.nimsb-tp-single-content h2,
+.nimsb-tp-single-content h3,
+.nimsb-tp-single-content h4,
+.nimsb-tp-single-content h5,
+.nimsb-tp-single-content h6 {
+	color: var(--wp--preset--color--secondary, #5462e6);
+}
+
+.nimsb-tp-single-content p {
+	color: inherit;
+}
+
+/* Team Section */
+.nimsb-tp-single-team {
+	--nimsb-tp-team-cols: 4;
+	padding: 1rem 0 4rem;
+	scroll-margin-top: 130px;
+}
+
+.nimsb-tp-single-team__title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0 0 0.5rem;
+	color: var(--wp--preset--color--secondary, #5462e6);
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.85rem);
+	font-weight: 400;
+	letter-spacing: 0.08em;
+	line-height: 1.25;
+	text-transform: uppercase;
+}
+
+.nimsb-tp-single-team__bullet {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 0.8rem;
+	height: 0.8rem;
+	margin-right: 10px;
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--lilac, #ddb5fa);
+}
+
+.nimsb-tp-single-team__divider {
+	width: 100%;
+	margin: 0 0 1.5rem;
+	border: 0;
+	border-top: 2px solid var(--wp--preset--color--secondary, #5462e6);
+	opacity: 1;
+}
+
+.nimsb-tp-single-team__text {
+	margin-bottom: 1.75rem;
+	color: var(--wp--preset--color--secondary, #5462e6);
+	font-family: var(--wp--preset--font-family--body, Roboto, Arial, sans-serif);
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+.nimsb-tp-single-team__text > *:first-child {
+	margin-top: 0;
+}
+
+.nimsb-tp-single-team__text > *:last-child {
+	margin-bottom: 0;
+}
+
+.nimsb-tp-single-team__text p {
+	color: inherit;
+}
+
+.nimsb-tp-single-team__placeholder {
+	margin: 0;
+	color: var(--wp--preset--color--text-muted, #6a7280);
+	font-style: italic;
+}
+
+.nimsb-tp-single-team__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--nimsb-tp-team-cols, 4), minmax(0, 1fr));
+	gap: 1.5rem;
+	align-items: stretch;
+}
+
+.nimsb-tp-single-member {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 1rem;
+	background-color: var(--wp--preset--color--lilac, #ddb5fa);
+	color: var(--wp--preset--color--secondary, #5462e6);
+	text-align: left;
+	font: inherit;
+	appearance: none;
+	-webkit-appearance: none;
+	box-sizing: border-box;
+	transition:
+		color 250ms ease,
+		transform 180ms ease;
+}
+
+.nimsb-tp-single-member--interactive {
+	cursor: pointer;
+}
+
+.nimsb-tp-single-member--interactive:hover,
+.nimsb-tp-single-member--interactive:focus-visible {
+	color: var(--wp--preset--color--white, #ffffff);
+}
+
+.nimsb-tp-single-member--interactive:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary, #0047d4);
+	outline-offset: 3px;
+}
+
+.nimsb-tp-single-member__media {
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.nimsb-tp-single-member__photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+}
+
+.nimsb-tp-single-member__body {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 1.25rem 1.25rem 3.5rem;
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	box-sizing: border-box;
+}
+
+.nimsb-tp-single-member__info {
+	min-width: 0;
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+}
+
+.nimsb-tp-single-member__name {
+	margin: 0 0 0.45rem;
+	color: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.nimsb-tp-single-member__role {
+	margin: 0;
+	color: inherit;
+	font-size: 0.92rem;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.nimsb-tp-single-member__plus {
+	position: absolute;
+	bottom: 1rem;
+	left: 1.25rem;
+	display: inline-flex;
+	color: inherit;
+	line-height: 1;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+	.nimsb-tp-single-team__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767.98px) {
+	.nimsb-tp-single-banner__image {
+		min-height: 180px;
+	}
+
+	.nimsb-tp-single-header {
+		padding-block: 2rem;
+	}
+
+	.nimsb-tp-single-box {
+		margin-bottom: 3rem;
+		padding: 18px;
+		border-radius: 22px;
+	}
+
+	.nimsb-tp-single-content {
+		padding: 20px 20px 10px;
+		border-radius: 22px;
+	}
+
+	.nimsb-tp-single-team__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.nimsb-tp-single-member__body {
+		padding: 1rem 1rem 3rem;
+	}
+}
+
+@media (max-width: 479.98px) {
+	.nimsb-tp-single-team__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
