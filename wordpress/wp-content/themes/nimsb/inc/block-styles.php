@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/patterns/lets-talk-about.php';
+require_once __DIR__ . '/patterns/lets-play-and-learn-together.php';
 
 /**
  * Registers NIMSB theme block styles on WordPress core blocks and
@@ -566,6 +567,17 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('lets talk about', 'healthcare', 'precision medicine', 'ai', 'omics', 'accordion'),
 			'content'     => nimsb_lets_talk_about_pattern_content(),
+		)
+	);
+
+	register_block_pattern(
+		'nimsb/lets-play-and-learn-together',
+		array(
+			'title'       => __('Let’s Play and Learn Together', 'nimsb'),
+			'description' => __('Bilingual (PT/EN) science outreach sections with Open/Close all controls and illustrated NIMSB accordions on Precision Medicine, AI, and Machine Learning.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('lets play', 'learn', 'outreach', 'kids', 'science', 'accordion', 'bilingual'),
+			'content'     => nimsb_lets_play_and_learn_together_pattern_content(),
 		)
 	);
 }
