@@ -1,0 +1,111 @@
+/* Clipping Card (`nimsb/clipping-card`) */
+
+.nimsb-clipping-card {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+}
+
+.nimsb-clipping-card__link,
+.nimsb-clipping-card__inner {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	padding: 2rem;
+	border-radius: var(--nimsb-clipping-card-radius, 30px);
+	background-color: #ebebeb;
+	color: #000000;
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	text-decoration: none;
+}
+
+.nimsb-clipping-card__link {
+	transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.nimsb-clipping-card__link:hover {
+	background-color: #e2e6ec;
+	color: #000000;
+	transform: translateY(-3px);
+	text-decoration: none;
+}
+
+.nimsb-clipping-card__link:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary, #0047d4);
+	outline-offset: 3px;
+	color: #000000;
+}
+
+.nimsb-clipping-card__date {
+	display: block;
+	color: #000000;
+	font-size: 0.95rem;
+	font-weight: 400;
+	letter-spacing: 0.2em;
+	line-height: 1.4;
+	opacity: 0.6;
+	text-transform: uppercase;
+}
+
+.nimsb-clipping-card__title {
+	margin: 0.8rem 0;
+	color: #000000;
+	font-family: var(--wp--preset--font-family--display, "Video Light", Roboto, Arial, sans-serif);
+	font-size: 1.3rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	line-height: 1.35;
+	text-transform: uppercase;
+	overflow-wrap: break-word;
+}
+
+.nimsb-clipping-card__source {
+	display: block;
+	color: #000000;
+	font-size: 0.95rem;
+	font-weight: 400;
+	letter-spacing: 0.2em;
+	line-height: 1.4;
+	opacity: 0.6;
+}
+
+.nimsb-clipping-card--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 140px;
+	padding: 1.5rem;
+	border: 2px dashed rgb(0 71 212 / 35%);
+	border-radius: var(--nimsb-clipping-card-radius, 30px);
+	background: var(--wp--preset--color--surface, #f4f8fc);
+	color: var(--wp--preset--color--primary, #0047d4);
+	font-family: var(--wp--preset--font-family--body, Roboto, Arial, sans-serif);
+	font-size: 0.9375rem;
+	text-align: center;
+}
+
+.nimsb-clipping-card__empty-preview {
+	max-width: 36ch;
+	line-height: 1.45;
+}
+
+@media (max-width: 575px) {
+	.nimsb-clipping-card__link,
+	.nimsb-clipping-card__inner {
+		padding: 1.5rem;
+	}
+
+	.nimsb-clipping-card__title {
+		font-size: 1.15rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nimsb-clipping-card__link {
+		transition: none;
+	}
+
+	.nimsb-clipping-card__link:hover {
+		transform: none;
+	}
+}

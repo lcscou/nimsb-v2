@@ -13,6 +13,7 @@ require_once get_template_directory() . '/inc/research-group-single.php';
 require_once get_template_directory() . '/inc/research-group-know-better.php';
 require_once get_template_directory() . '/inc/technology-platforms.php';
 require_once get_template_directory() . '/inc/technology-platform-single.php';
+require_once get_template_directory() . '/inc/clippings.php';
 require_once get_template_directory() . '/inc/block-styles.php';
 require_once get_template_directory() . '/inc/accordion-controls-block.php';
 require_once get_template_directory() . '/inc/news-archive.php';
@@ -46,6 +47,7 @@ function nimsb_theme_setup(): void
 		'assets/css/blocks/associate-partners.css',
 		'assets/css/blocks/research-group-card.css',
 		'assets/css/blocks/technology-platform-card.css',
+		'assets/css/blocks/clipping-card.css',
 		'assets/css/templates/shared.css',
 		'assets/css/templates/default.css',
 		'assets/css/templates/archive-news.css',
@@ -55,6 +57,7 @@ function nimsb_theme_setup(): void
 		'assets/css/templates/single-research-groups-know-better.css',
 		'assets/css/templates/archive-technology-platform.css',
 		'assets/css/templates/single-technology-platform.css',
+		'assets/css/templates/archive-clipping.css',
 	));
 	add_theme_support(
 		'custom-logo',
