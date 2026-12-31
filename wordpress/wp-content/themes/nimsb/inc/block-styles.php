@@ -387,6 +387,17 @@ HTML;
 			'content'     => nimsb_data_management_plan_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/diversity-equity-inclusion',
+		array(
+			'title'       => __('Diversity, Equity & Inclusion', 'nimsb'),
+			'description' => __('Inclusive institute overview with policy buttons and full-width Guidance Documents & Channels section.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('diversity', 'equity', 'inclusion', 'gender', 'guidance', 'documents'),
+			'content'     => nimsb_diversity_equity_inclusion_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -729,6 +740,100 @@ HTML;
 <div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="{$contacts_url}">Contact Us</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Diversity, Equity & Inclusion page pattern using core blocks and reusable NIMSB styles.
+ */
+function nimsb_diversity_equity_inclusion_pattern_content(): string
+{
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">NOVA IMSB as an inclusive institute</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB recognizes the critical importance of fostering a diverse and an inclusive environment where all individuals are valued and empowered to thrive. The NOVA IMSB Gender Equality and Inclusivity Plan underscores our commitment to create a culture that celebrates diversity and ensures equal opportunities for all, by recognizing diversity and inclusion as key element for driving innovation and excellence into research, education, and outreach.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The NIMSB Gender Equality and Inclusivity Plan outlines actionable strategies and initiatives aimed at eliminating barriers, promoting equity, and fostering a culture of belonging for everyone within our institute. Most of all, we aim to create an environment where individuals of all genders, backgrounds, and identities feel valued, respected, and empowered to reach their full potential. We firmly believe that diversity and inclusion are essential for advancing knowledge, driving positive societal change, and achieving our mission of excellence. Through our ongoing commitment to the Gender Equality and Inclusivity, we aspire to lead by example and inspire positive change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The NOVA IMSB Gender Equality and Inclusivity Plan includes a systematic monitoring process to oversee its implementation and ensure the sustainability of its activities, thereby ensuring its continuation beyond the duration of the project within which it was initially conceived.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="https://nimsb.unl.pt/wp-content/uploads/2026/10/GEIP_novo-website.pdf" target="_blank" rel="noopener noreferrer">Read more</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Gender equality across all NOVA University Lisbon schools</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NOVA University Lisbon has also implemented a Gender Equality Plan across all its schools, reaffirming its commitment to the 2030 Agenda and the Sustainable Development Goals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This comprehensive plan comprises 10 measures designed to accomplish 44 objectives spread across five key dimensions, namely: promoting work-life balance and fostering an inclusive organizational culture, ensuring gender parity in leadership and decision-making roles, fostering gender equality in recruitment and career advancement opportunities, integrating the gender equality perspective into research and teaching content, and implementing measures to combat gender-based violence, including sexual harassment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="https://nimsb.unl.pt/wp-content/uploads/2026/07/NOVA_GEP_web_v5.pdf" target="_blank" rel="noopener noreferrer">Read more</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background" id="guidance-documents-channels" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"level":2,"textColor":"white","fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-white-color has-text-color has-x-large-font-size">Guidance Documents &amp; Channels</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":3,"textColor":"lilac"} -->
+<h3 class="wp-block-heading has-lilac-color has-text-color">Guidance Documents &amp; Channels</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>NOVA whistleblower channel and guidelines – <a href="https://whistleblowersoftware.com/secure/canal_de_denuncia_UNL" target="_blank" rel="noopener noreferrer"><em>Access Link</em></a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>NOVA’s Guide to the use of inclusive language, for the Portuguese language – <a href="https://nimsb.unl.pt/wp-content/uploads/2026/07/Inclusive_Language_Guide_Web_A4_.pdf" target="_blank" rel="noopener noreferrer"><em>Download document</em></a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MDC Gender Equality Plan 2021 – 2027 – <a href="https://nimsb.unl.pt/wp-content/uploads/2026/10/nimsb_GEIP_v1.pdf" target="_blank" rel="noopener noreferrer"><em>Download document</em></a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MDC Guidelines against discrimination, bullying and harassment – <a href="https://nimsb.unl.pt/wp-content/uploads/2026/07/MDC_Guidelines_English_Web_V1_0-2.pdf" target="_blank" rel="noopener noreferrer"><em>Download document</em></a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3,"textColor":"lilac"} -->
+<h3 class="wp-block-heading has-lilac-color has-text-color">NOVA Social Services</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>NOVA Wellness facilities (sports, psychology and nutrition services, cultural activities and volunteering), available for NIMSB employees and students – <a href="https://sas.unl.pt/en/" target="_blank" rel="noopener noreferrer"><em>Access Link</em></a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;

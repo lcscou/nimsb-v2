@@ -125,6 +125,18 @@
 	margin-bottom: 0;
 }
 
+/* Preserve readable link contrast inside dark/colored groups with white text */
+.wp-block-group.has-white-color :where(a:not(.wp-element-button)),
+.wp-block-group.is-style-nimsb-mesh-blue :where(a:not(.wp-element-button)) {
+	color: var(--wp--preset--color--white, #ffffff);
+	text-decoration: underline;
+}
+
+.wp-block-group.has-white-color :where(a:not(.wp-element-button):hover, a:not(.wp-element-button):focus-visible),
+.wp-block-group.is-style-nimsb-mesh-blue :where(a:not(.wp-element-button):hover, a:not(.wp-element-button):focus-visible) {
+	color: var(--wp--preset--color--accent-bright, #00ffe8);
+}
+
 .wp-block-columns.nimsb-support-unit-lead-row {
 	gap: 1rem;
 	align-items: stretch;
