@@ -76,6 +76,15 @@ function nimsb_register_block_styles(): void
 		)
 	);
 
+	// Core Group: Mesh Section (Light) (full-width band with subtle light mesh background).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-mesh-section-light',
+			'label' => __('Mesh Section (Light)', 'nimsb'),
+		)
+	);
+
 	// Core Group: Staggered Vision Grid (two-column staggered editorial layout with decorative blobs).
 	register_block_style(
 		'core/group',
@@ -396,6 +405,17 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('diversity', 'equity', 'inclusion', 'gender', 'guidance', 'documents'),
 			'content'     => nimsb_diversity_equity_inclusion_pattern_content(),
+		)
+	);
+
+	register_block_pattern(
+		'nimsb/sustainable-development',
+		array(
+			'title'       => __('Sustainable Development', 'nimsb'),
+			'description' => __('Societal impact and United Nations Sustainable Development Goals narrative followed by a light mesh visual band.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('sustainable', 'development', 'sdg', 'goals', 'impact'),
+			'content'     => nimsb_sustainable_development_pattern_content(),
 		)
 	);
 }
@@ -835,6 +855,58 @@ function nimsb_diversity_equity_inclusion_pattern_content(): string
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Sustainable Development page pattern using core blocks and reusable NIMSB styles.
+ */
+function nimsb_sustainable_development_pattern_content(): string
+{
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Committed to having an impact on society<br>and aligned with Sustainable Development Goals</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB activities were designed to significantly and measurably align with all Expected Impacts (EIs) and outcomes (EOs) outlined for the Teaming for Excellence call, as well as the desired impacts for Portugal over the medium and longer term.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB aims to address European-level societal challenges, such as enhancing cross-border and cross-regional collaboration, addressing the lack of critical mass in complementary disciplines, and streamlining coordination among academic and industrial funding initiatives.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB activities will aim to mitigate disparities in Research and Innovation (R&amp;I) performance between Portugal and other EU countries. <strong><a href="https://www.unl.pt/en" target="_blank" rel="noopener noreferrer">NOVA University Lisbon</a></strong> (NOVA) is partnering with <strong><a href="https://www.mdc-berlin.de/" target="_blank" rel="noopener noreferrer">Max Delbrück Center for Molecular Medicine</a></strong> (MDC), an internationally leading EU institution uniquely well-qualified, to support NIMSB’s creation, ensure its long-term sustainability, and accelerate NOVA’s modernization efforts.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":4,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h4 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">United Nations Sustainable Development Goals</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB is fully aligned with all the <strong><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">United Nations Sustainable Development Goals</a></strong>. The drive for early disease detection, as well as the discovery and validation of novel therapeutic strategies, is directly related to good health and well-being (<strong><a href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noopener noreferrer">SDG3</a></strong>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>There is also a very strong link to Quality Education (<strong><a href="https://sdgs.un.org/goals/goal4" target="_blank" rel="noopener noreferrer">SDG4</a></strong>), as the project will implement a range of inclusive educational programs in emergent technologies, and a link to Industry Innovation and Infrastructure (<strong><a href="https://sdgs.un.org/goals/goal9" target="_blank" rel="noopener noreferrer">SDG9</a></strong>). By doing that, we expect to contribute to the development of innovative products and services for health.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Decent Work and Economic Growth (<strong><a href="https://sdgs.un.org/goals/goal8" target="_blank" rel="noopener noreferrer">SDG8</a></strong>) and Gender Equality (<strong><a href="https://sdgs.un.org/goals/goal5" target="_blank" rel="noopener noreferrer">SDG5</a></strong>) are also core principles that will permeate all our activities.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"is-style-nimsb-mesh-section-light","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull is-style-nimsb-mesh-section-light" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image aligncenter size-full"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/07/ods.png" alt="United Nations Sustainable Development Goals aligned with NIMSB: SDG3, SDG4, SDG5, SDG8, and SDG9"/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
 HTML;
 }

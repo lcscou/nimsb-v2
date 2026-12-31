@@ -125,6 +125,19 @@
 	margin-bottom: 0;
 }
 
+/* Core Group: Full-bleed Light Mesh Section (matches legacy .bg-malha-white) */
+.wp-block-group.is-style-nimsb-mesh-section-light {
+	box-sizing: border-box;
+	background-image: url("../../images/backgrounds/bg-blue-mesh.svg");
+	background-size: 100% auto;
+	background-position: center;
+	background-repeat: repeat-y;
+}
+
+.wp-block-group.is-style-nimsb-mesh-section-light:not(.has-background) {
+	background-color: var(--wp--preset--color--white, #ffffff);
+}
+
 /* Preserve readable link contrast inside dark/colored groups with white text */
 .wp-block-group.has-white-color :where(a:not(.wp-element-button)),
 .wp-block-group.is-style-nimsb-mesh-blue :where(a:not(.wp-element-button)) {
