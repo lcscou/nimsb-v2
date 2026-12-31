@@ -33,6 +33,7 @@ function nimsb_theme_setup(): void
 		'assets/css/blocks/group.css',
 		'assets/css/blocks/tabs.css',
 		'assets/css/blocks/accordion.css',
+		'assets/css/blocks/wpforms.css',
 		'assets/css/components/header.css',
 		'assets/css/components/header-navigation.css',
 		'assets/css/components/header-search.css',

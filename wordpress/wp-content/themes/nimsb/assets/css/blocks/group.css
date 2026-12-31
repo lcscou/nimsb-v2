@@ -138,6 +138,51 @@
 	background-color: var(--wp--preset--color--white, #ffffff);
 }
 
+/* Core Group: Full-bleed Blue Mesh Section (matches legacy .bg-page-blue + .bottom-malha) */
+.wp-block-group.is-style-nimsb-mesh-section-blue {
+	box-sizing: border-box;
+	background-image: url("../../images/backgrounds/bg-white-mesh.svg");
+	background-size: 100% auto;
+	background-position: center bottom;
+	background-repeat: no-repeat;
+}
+
+.wp-block-group.is-style-nimsb-mesh-section-blue:not(.has-background) {
+	background-color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.is-style-nimsb-mesh-section-blue:not(.has-text-color) {
+	color: var(--wp--preset--color--white, #ffffff);
+}
+
+/* Contact icons row */
+.nimsb-contact-icons .wp-block-image {
+	margin: 0;
+}
+
+.nimsb-contact-icons .wp-block-image a {
+	display: inline-flex;
+	border-radius: 50%;
+	transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.nimsb-contact-icons .wp-block-image a:hover,
+.nimsb-contact-icons .wp-block-image a:focus-visible {
+	transform: translateY(-2px);
+	opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nimsb-contact-icons .wp-block-image a {
+		transition: none;
+	}
+
+	.nimsb-contact-icons .wp-block-image a:hover,
+	.nimsb-contact-icons .wp-block-image a:focus-visible {
+		transform: none;
+	}
+}
+
 /* Preserve readable link contrast inside dark/colored groups with white text */
 .wp-block-group.has-white-color :where(a:not(.wp-element-button)),
 .wp-block-group.is-style-nimsb-mesh-blue :where(a:not(.wp-element-button)) {
@@ -148,6 +193,14 @@
 .wp-block-group.has-white-color :where(a:not(.wp-element-button):hover, a:not(.wp-element-button):focus-visible),
 .wp-block-group.is-style-nimsb-mesh-blue :where(a:not(.wp-element-button):hover, a:not(.wp-element-button):focus-visible) {
 	color: var(--wp--preset--color--accent-bright, #00ffe8);
+}
+
+.wp-block-group.has-primary-color :where(a:not(.wp-element-button)) {
+	color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.has-primary-color :where(a:not(.wp-element-button):hover, a:not(.wp-element-button):focus-visible) {
+	color: var(--wp--preset--color--primary-dark, #0039b4);
 }
 
 .wp-block-columns.nimsb-support-unit-lead-row {

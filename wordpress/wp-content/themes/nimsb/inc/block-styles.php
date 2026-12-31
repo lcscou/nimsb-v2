@@ -85,6 +85,15 @@ function nimsb_register_block_styles(): void
 		)
 	);
 
+	// Core Group: Mesh Section (Blue) (full-width primary blue band with subtle bottom white mesh).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-mesh-section-blue',
+			'label' => __('Mesh Section (Blue)', 'nimsb'),
+		)
+	);
+
 	// Core Group: Staggered Vision Grid (two-column staggered editorial layout with decorative blobs).
 	register_block_style(
 		'core/group',
@@ -416,6 +425,17 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('sustainable', 'development', 'sdg', 'goals', 'impact'),
 			'content'     => nimsb_sustainable_development_pattern_content(),
+		)
+	);
+
+	register_block_pattern(
+		'nimsb/contacts',
+		array(
+			'title'       => __('Contacts', 'nimsb'),
+			'description' => __('Full-bleed primary blue contacts layout with contact icons, address details, and a lilac WPForms card (Contact Forms).', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('contacts', 'contact', 'form', 'wpforms', 'address', 'email', 'phone'),
+			'content'     => nimsb_contacts_pattern_content(),
 		)
 	);
 }
@@ -907,6 +927,90 @@ function nimsb_sustainable_development_pattern_content(): string
 <div class="wp-block-group alignfull is-style-nimsb-mesh-section-light" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none"} -->
 <figure class="wp-block-image aligncenter size-full"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/07/ods.png" alt="United Nations Sustainable Development Goals aligned with NIMSB: SDG3, SDG4, SDG5, SDG8, and SDG9"/></figure>
 <!-- /wp:image --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Resolves the WPForms form ID by exact form title (e.g. "Contact Forms") if present.
+ */
+function nimsb_find_wpforms_id_by_title(string $title): int
+{
+	if (!post_type_exists('wpforms')) {
+		return 0;
+	}
+
+	$forms = get_posts(
+		array(
+			'post_type'              => 'wpforms',
+			'post_status'            => 'publish',
+			'title'                  => $title,
+			'numberposts'            => 1,
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		)
+	);
+
+	return !empty($forms) ? absint($forms[0]) : 0;
+}
+
+/**
+ * Builds the Contacts page pattern using core blocks, reusable NIMSB styles, and WPForms ("Contact Forms").
+ */
+function nimsb_contacts_pattern_content(): string
+{
+	$icon_email  = esc_url(get_theme_file_uri('assets/images/icons/email-icon.svg'));
+	$icon_phone  = esc_url(get_theme_file_uri('assets/images/icons/phone-icon.svg'));
+	$icon_marker = esc_url(get_theme_file_uri('assets/images/icons/marker-icon.svg'));
+
+	$contact_form_id = nimsb_find_wpforms_id_by_title('Contact Forms');
+	$wpforms_block   = $contact_form_id > 0
+		? sprintf('<!-- wp:wpforms/form-selector {"formId":"%d"} /-->', $contact_form_id)
+		: '<!-- wp:wpforms/form-selector /-->';
+
+	return <<<HTML
+<!-- wp:group {"align":"full","className":"is-style-nimsb-mesh-section-blue","style":{"spacing":{"padding":{"top":"10rem","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"}}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull is-style-nimsb-mesh-section-blue has-white-color has-primary-background-color has-text-color has-background" style="padding-top:10rem;padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:columns {"verticalAlignment":"top","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|70","left":"var:preset|spacing|70"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-top"><!-- wp:column {"verticalAlignment":"top"} -->
+<div class="wp-block-column is-vertically-aligned-top"><!-- wp:heading {"level":1,"textColor":"white","fontSize":"x-large"} -->
+<h1 class="wp-block-heading has-white-color has-text-color has-x-large-font-size">Contacts</h1>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"nimsb-contact-icons","style":{"spacing":{"blockGap":"var:preset|spacing|40","margin":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group nimsb-contact-icons" style="margin-top:var(--wp--preset--spacing--60);margin-bottom:var(--wp--preset--spacing--60)"><!-- wp:image {"width":"55px","sizeSlug":"full","linkDestination":"custom"} -->
+<figure class="wp-block-image size-full is-resized"><a href="mailto:nimsb@unl.pt"><img src="{$icon_email}" alt="Send email to NIMSB" style="width:55px"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"width":"55px","sizeSlug":"full","linkDestination":"custom"} -->
+<figure class="wp-block-image size-full is-resized"><a href="tel:+351213715618"><img src="{$icon_phone}" alt="Call NIMSB" style="width:55px"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"width":"55px","sizeSlug":"full","linkDestination":"custom"} -->
+<figure class="wp-block-image size-full is-resized"><a href="https://maps.app.goo.gl/mLi7ZzA2SUVyTm6H7" target="_blank" rel="noopener noreferrer"><img src="{$icon_marker}" alt="Open NIMSB location on Google Maps" style="width:55px"/></a></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"style":{"typography":{"letterSpacing":"0.15rem"}},"fontFamily":"display"} -->
+<p class="has-display-font-family" style="letter-spacing:0.15rem"><a href="mailto:nimsb@unl.pt">nimsb@unl.pt</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"letterSpacing":"0.15rem"}},"fontFamily":"display"} -->
+<p class="has-display-font-family" style="letter-spacing:0.15rem"><a href="tel:+351213715618">+351 213 715 618</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"letterSpacing":"0.15rem","lineHeight":"1.7"}},"fontFamily":"display"} -->
+<p class="has-display-font-family" style="letter-spacing:0.15rem;line-height:1.7">Reitoria Universidade NOVA de Lisboa<br>Campus de Campolide<br>1099-085 Lisboa<br>Portugal</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"top"} -->
+<div class="wp-block-column is-vertically-aligned-top"><!-- wp:group {"className":"is-style-nimsb-card nimsb-contact-form-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"backgroundColor":"lilac","textColor":"primary","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card nimsb-contact-form-card has-primary-color has-lilac-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--60)">{$wpforms_block}</div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->
 HTML;
 }

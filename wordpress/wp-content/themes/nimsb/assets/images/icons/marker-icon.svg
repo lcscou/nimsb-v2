@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_2" data-name="Camada 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134.89 134.89">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" data-name="Layer 1">
+    <g>
+      <circle class="cls-1" cx="67.44" cy="54.34" r="10.53" transform="translate(-10.93 17.46) rotate(-13.66)"/>
+      <path class="cls-1" d="M67.44,0C30.2,0,0,30.2,0,67.44s30.2,67.44,67.44,67.44,67.44-30.2,67.44-67.44S104.69,0,67.44,0ZM92.12,69.32l-24.66,40.09-24.7-40.09c-2.66-4.37-4.18-9.49-4.18-14.98,0-15.94,12.92-28.87,28.87-28.87s28.87,12.92,28.87,28.87c0,5.48-1.53,10.61-4.19,14.98Z"/>
+    </g>
+  </g>
+</svg>
