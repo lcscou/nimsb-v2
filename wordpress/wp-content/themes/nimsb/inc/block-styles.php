@@ -511,6 +511,17 @@ HTML;
 			'content'     => nimsb_towards_innovation_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/job-opportunities',
+		array(
+			'title'       => __('Job Opportunities', 'nimsb'),
+			'description' => __('Recruitment intro, full-width Careers surface band with Latest Positions highlight card, and Open/Closed Positions tabs with categorized NIMSB accordions.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('jobs', 'careers', 'opportunities', 'positions', 'recruitment', 'open', 'closed'),
+			'content'     => nimsb_job_opportunities_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -1690,6 +1701,162 @@ HTML;
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|70"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">{$programs_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Job Opportunities page pattern using core/tabs, core/accordion, nimsb/accordion-controls, and Bordered Boxes.
+ */
+function nimsb_job_opportunities_pattern_content(): string
+{
+	$open_categories = array(
+		array(
+			'title' => 'For PhD Students',
+			'body'  => '<!-- wp:paragraph --><p>No positions are available at the moment.</p><!-- /wp:paragraph -->',
+		),
+		array(
+			'title' => 'For Researchers',
+			'body'  => <<<HTML
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">CALL FOR APPLICATIONS FOR THE AWARD OF A RESEARCH FELLOWSHIP FOR A MASTER’S DEGREE HOLDER ENROLLED IN A NON-DEGREE COURSE WITHIN DR ANTÓNIO JACINTO’S STARTUP PROJECT, FOR NIMSB – NOVA INSTITUTE FOR MEDICAL SYSTEMS BIOLOGY<br>Ref.: BI05/2026_NIMSB</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Application period: 22/12/2026</strong> to <strong>06/01/2027</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For more information about the call, check <a href="https://nimsb.unl.pt/wp-content/uploads/2026/12/Edital_Bl_05_26UNL_AJ_nimsbSite-1.pdf" target="_blank" rel="noopener noreferrer"><strong>HERE</strong></a>.</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'For Technology Platforms',
+			'body'  => '<!-- wp:paragraph --><p>No positions are available at the moment.</p><!-- /wp:paragraph -->',
+		),
+		array(
+			'title' => 'For Staff',
+			'body'  => '<!-- wp:paragraph --><p>No positions are available at the moment.</p><!-- /wp:paragraph -->',
+		),
+	);
+
+	$open_accordion_items = '';
+	foreach ($open_categories as $cat) {
+		$open_accordion_items .= <<<HTML
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">{$cat['title']}</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel">{$cat['body']}</div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"}}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}}} -->
+<h1 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--50)">Job Opportunities</h1>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Build the future of Medical Systems Biomedicine with NOVA IMSB</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The NOVA IMSB structure and governance ensures full autonomy in all key decisions to guarantee faithful strategy implementation and sufficient modern management capacities.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The strategy focuses on long term sustainability and developing key regional, national, and international strategic partnerships to maximise impact on science, society, and economy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB is committed to establishing an excellent Research and Innovation (R&amp;I) program to tackle the societal challenges posed by the rising morbidity and mortality caused by chronic diseases.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This program will enhance scientific capabilities at <strong><a href="https://www.unl.pt/en" target="_blank" rel="noopener noreferrer">NOVA University Lisbon</a></strong> (NOVA), spanning throughout Portugal and internationally, by embracing and deploying cutting-edge technologies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Additionally, through the strategic recruitment of internationally competitive technology innovators, we aim to foster the essential critical mass and infrastructure required to cultivate innovative research at the intersection of biomedicine, engineering, data science, mathematics, and computer science.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"surface","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"textAlign":"center","level":2,"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-text-align-center has-x-large-font-size">Careers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Latest Positions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"85%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:85%"><!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">CALL FOR APPLICATIONS FOR THE AWARD OF A RESEARCH FELLOWSHIP FOR A MASTER’S DEGREE HOLDER ENROLLED IN A NON-DEGREE COURSE WITHIN DR ANTÓNIO JACINTO’S STARTUP PROJECT, FOR NIMSB – NOVA INSTITUTE FOR MEDICAL SYSTEMS BIOLOGY<br>Ref.: BI05/2026_NIMSB</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Application period: 22/12/2026</strong> to <strong>06/01/2027</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For more information about the call, check <a href="https://nimsb.unl.pt/wp-content/uploads/2026/12/Edital_Bl_05_26UNL_AJ_nimsbSite-1.pdf" target="_blank" rel="noopener noreferrer"><strong>HERE</strong></a>.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"15%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:15%"><!-- wp:image {"align":"center","width":"72px","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image aligncenter size-full is-resized"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/07/icon-people.svg" alt="" style="width:72px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Other Positions</h3>
+<!-- /wp:heading -->
+
+<!-- wp:tabs -->
+<div class="wp-block-tabs"><!-- wp:tab-list -->
+<div role="tablist" class="wp-block-tab-list"><button type="button" role="tab">Open positions</button><button type="button" role="tab">Closed positions</button></div>
+<!-- /wp:tab-list -->
+
+<!-- wp:tab-panels -->
+<div class="wp-block-tab-panels"><!-- wp:tab-panel {"label":"Open positions"} -->
+<section role="tabpanel" tabindex="0" class="wp-block-tab-panel"><!-- wp:group {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"layout":{"type":"flex","justifyContent":"right"}} -->
+<div class="wp-block-group" style="margin-bottom:var(--wp--preset--spacing--40)"><!-- wp:nimsb/accordion-controls /--></div>
+<!-- /wp:group -->
+
+<!-- wp:accordion -->
+<div role="group" class="wp-block-accordion">{$open_accordion_items}</div>
+<!-- /wp:accordion --></section>
+<!-- /wp:tab-panel -->
+
+<!-- wp:tab-panel {"label":"Closed positions"} -->
+<section role="tabpanel" tabindex="0" class="wp-block-tab-panel"><!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">CALL FOR APPLICATIONS FOR THE AWARD OF A RESEARCH FELLOWSHIP FOR A MASTER’S DEGREE HOLDER ENROLLED IN A NON-DEGREE COURSE WITHIN THE DECYPHER PROJECT, FOR NIMSB – NOVA INSTITUTE FOR MEDICAL SYSTEMS BIOLOGY<br>Ref.: BI04/2026_NIMSB</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Add archived / closed calls here separated by dividers as positions close.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></section>
+<!-- /wp:tab-panel --></div>
+<!-- /wp:tab-panels --></div>
+<!-- /wp:tabs --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;
