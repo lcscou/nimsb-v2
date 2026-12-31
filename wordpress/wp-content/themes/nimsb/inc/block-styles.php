@@ -544,6 +544,17 @@ HTML;
 			'content'     => nimsb_life_in_lisbon_oeiras_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/oeiras-life-science-campus',
+		array(
+			'title'       => __('Oeiras Life Science Campus', 'nimsb'),
+			'description' => __('Campus vision, supporting infrastructures card, YouTube embed alongside future headquarters box, and 2030 Forecast in Numbers impact dashboard.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('oeiras', 'campus', 'life science', 'impact', 'forecast', 'numbers'),
+			'content'     => nimsb_oeiras_life_science_campus_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -2281,6 +2292,243 @@ https://www.youtube.com/watch?v=_sZXARwrP6I
 <!-- wp:accordion -->
 <div role="group" class="wp-block-accordion">{$accordions_html}</div>
 <!-- /wp:accordion --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Oeiras Life Science Campus page pattern using core blocks, Cards, Bordered Box, and core/embed.
+ */
+function nimsb_oeiras_life_science_campus_pattern_content(): string
+{
+	$critical_mass = array(
+		array('icon' => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/oeiras_1.png', 'value' => '+ 2000', 'label' => 'Researchers'),
+		array('icon' => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/oeiras_2.png', 'value' => '+ 500', 'label' => 'MSc/PhD Students'),
+		array('icon' => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/oeiras_3.png', 'value' => '+ 60', 'label' => 'R&amp;D Projects awarded'),
+		array('icon' => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/oeiras_4.png', 'value' => '+ 1400', 'label' => 'Publications (WoS)'),
+		array('icon' => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/oeiras_5.png', 'value' => '+ 100 M€', 'label' => 'Research Funding'),
+	);
+
+	$critical_mass_markup = '';
+	foreach ($critical_mass as $row) {
+		$icon_url = esc_url($row['icon']);
+		$critical_mass_markup .= <<<HTML
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:image {"width":"48px","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{$icon_url}" alt="" style="width:48px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<p style="margin-top:0;margin-bottom:0"><strong>{$row['value']}</strong> {$row['label']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	$appeal_stats = array(
+		array('value' => '+ 1000', 'label' => 'Students in (bio) entrepreneurship activities'),
+		array('value' => '+ 10', 'label' => 'University Spin-offs'),
+		array('value' => '+ 600', 'label' => 'Jobs in Biotech'),
+		array('value' => '100', 'label' => 'Biotech companies'),
+		array('value' => '31', 'label' => 'Products in development phase'),
+		array('value' => '14', 'label' => 'Products being tested'),
+		array('value' => '8 M€', 'label' => 'Research collaboration with industry'),
+	);
+
+	$appeal_markup = '';
+	foreach ($appeal_stats as $stat) {
+		$appeal_markup .= <<<HTML
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"align":"center","style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"top":"0","bottom":"0"}}},"textColor":"accent-bright","fontFamily":"display","fontSize":"x-large"} -->
+<p class="has-text-align-center has-accent-bright-color has-text-color has-display-font-family has-x-large-font-size" style="margin-top:0;margin-bottom:0;font-weight:700">{$stat['value']}</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"align":"center","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"fontSize":"small"} -->
+<p class="has-text-align-center has-small-font-size" style="margin-top:0;margin-bottom:0">{$stat['label']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<h3 class="wp-block-heading" style="margin-top:0;margin-bottom:0">A look into the NEAR future</h3>
+<!-- /wp:heading -->
+
+<!-- wp:image {"width":"240px","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="https://nimsb.unl.pt/wp-content/uploads/2026/06/nimsb_oeiraslifeciencecampus.png" alt="Oeiras Life Science Campus" style="width:240px"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p>Over the next four years, the <strong>Oeiras Life Science Campus</strong> will emerge at Quinta do Marquês, Oeiras, aiming to advance Science and Innovation in a <strong>One-Health Perspective</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This venture will involve the construction of 30,000 square meters of new laboratories, located in new research centers and start-up incubator/s to bring together more than 2,000 Researchers and (Bio)entrepreneurs in one place. Besides, the Campus will harbor cutting-edge technology and facilities, allowing for disruptive, interdisciplinary, and sustainable approaches to research and innovation, whereby effective solutions to complex health challenges shall be nourished.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The National Institute of Agriculture and Veterinary (INIAV), the Institute of Chemical and Biological Technology António Xavier (ITQB NOVA), and the Institute of Experimental and Technological Biology (iBET) are already settled on the future Campus site. NOVA University Lisbon will double its presence through the implementation of NIMSB, followed by the Centre for Biomedical Research (CBR), which belongs to the Medical School of the Lisbon Catholic University.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:paragraph -->
+<p>To create the necessary conditions for living on Campus, several supporting infrastructures will also be created, taking advantage of the historical sites, countryside setting, and nearby beaches of Oeiras and Carcavelos:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Student and Researcher residences and lodging;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Outdoor leisure and sports activities like cycling, jogging, and horse riding;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Indoor fitness center: gym and pool;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Conferences center;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Food and social courts;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Security, parking, and outdoor networking corners.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:embed {"url":"https://www.youtube.com/watch?v=CTwnRZz3yRY","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=CTwnRZz3yRY
+</div></figure>
+<!-- /wp:embed --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">A look into the NEAR future</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The future NOVA IMSB headquarters will be designed to host front-end research and be open to the community. The NOVA IMSB building will play both a leading role as a platform integrating research endeavors from various R&amp;D units within and outside the Campus, while also fostering Innovation through the establishment of the Venture A5 concept with the other entities embedded in the Oeiras Life Science Campus.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|50"}},"backgroundColor":"surface","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|30"}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"textAlign":"center","level":2,"textColor":"white","fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-text-align-center has-white-color has-text-color has-x-large-font-size">Life Sciences Campus IMPACT</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"textAlign":"center","level":3,"textColor":"lilac"} -->
+<h3 class="wp-block-heading has-text-align-center has-lilac-color has-text-color">2030 Forecast in Numbers</h3>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"backgroundColor":"lilac","textColor":"primary","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-primary-color has-lilac-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"textAlign":"center","level":3,"textColor":"primary"} -->
+<h3 class="wp-block-heading has-text-align-center has-primary-color has-text-color">A 100M€ investment to build and requalify 30 000m²<br>Healthy Lifestyle &amp; Sustainable Campus</h3>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns"><!-- wp:column {"width":"25%"} -->
+<div class="wp-block-column" style="flex-basis:25%"><!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|40"}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":4,"textColor":"lilac"} -->
+<h4 class="wp-block-heading has-lilac-color has-text-color">Infrastructures</h4>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Research Centers</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Laboratories</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Green Houses</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Start-up Incubator</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Innovation hub</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"42%"} -->
+<div class="wp-block-column" style="flex-basis:42%"><!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|40"}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":4,"textColor":"lilac"} -->
+<h4 class="wp-block-heading has-lilac-color has-text-color">Expand Critical Mass</h4>
+<!-- /wp:heading -->
+
+{$critical_mass_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"33%"} -->
+<div class="wp-block-column" style="flex-basis:33%"><!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|40"}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":4,"textColor":"lilac"} -->
+<h4 class="wp-block-heading has-lilac-color has-text-color">Main Areas of Interest</h4>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Biomolecular Medicine (including veterinary)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Systems Biology &amp; Precision Medicine</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Advanced Therapeutics</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Biotechnology for Sustainability</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Plant Sciences</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|50"}},"backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:heading {"textAlign":"center","level":4,"textColor":"lilac"} -->
+<h4 class="wp-block-heading has-text-align-center has-lilac-color has-text-color">Larger Appeal to Innovators &amp; Companies</h4>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","minimumColumnWidth":"9.5rem"}} -->
+<div class="wp-block-group">{$appeal_markup}</div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;
