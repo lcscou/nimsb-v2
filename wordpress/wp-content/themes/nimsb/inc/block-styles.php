@@ -500,6 +500,17 @@ HTML;
 			'content'     => nimsb_innovation_goals_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/towards-innovation',
+		array(
+			'title'       => __('Towards Innovation', 'nimsb'),
+			'description' => __('Venture A5 ecosystem overview, three bordered Target Phase cards, Flagships & Pillars diagram in a light mesh box, and four detailed program sections.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('towards', 'innovation', 'venture a5', 'phases', 'flagship', 'startup research'),
+			'content'     => nimsb_towards_innovation_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -1467,6 +1478,219 @@ function nimsb_innovation_goals_pattern_content(): string
 <!-- wp:paragraph -->
 <p>Ultimately, NOVA IMSB aims at translating new discoveries on early pathological causative cellular changes into novel diagnostics with increased accuracy for disease detection, thus generating unforeseen therapeutic opportunities to intercept disease before the occurrence of irreparable damage to tissues and organs.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Towards Innovation page pattern using core blocks, Bordered Boxes, and Mesh Box (Light).
+ */
+function nimsb_towards_innovation_pattern_content(): string
+{
+	$phases = array(
+		array(
+			'title'    => 'Phase 1',
+			'subtitle' => 'Scientific Discovery',
+			'intro'    => 'Together with scientific research groups:',
+			'bullets'  => array(
+				'identify paths for experimentation that provide more robust and coherent proofs of concept (PoC);',
+				'promote the protection of intellectual property (IP) – build a portfolio.',
+			),
+			'icon'     => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/phase1.svg',
+		),
+		array(
+			'title'    => 'Phase 2',
+			'subtitle' => 'Definition of the Value Offer and Creative Business Model',
+			'intro'    => 'Together with teams from research groups, formed around a consistent PoC:',
+			'bullets'  => array(
+				'provide <strong>Innovation Management skills</strong> to team members;',
+				'generate a <strong>value offer</strong>, and a corresponding <strong>business model/s</strong>.',
+			),
+			'icon'     => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/phase2.svg',
+		),
+		array(
+			'title'    => 'Phase 3',
+			'subtitle' => 'Technology Transfer / Creation and Implementation of Spin-Off / Start-Up Projects',
+			'intro'    => '',
+			'bullets'  => array(
+				'<strong>Support technology transfer processes and/or creation of new Spin-Offs / Start-Ups</strong>, with high potential, e.g. by providing know-how, logistics, and financial resources;',
+				'<strong>Establishment of agreements with third parties</strong> that guarantee the sustainability of the ecosystem.',
+			),
+			'icon'     => 'https://nimsb.unl.pt/wp-content/uploads/2025/03/phase3.svg',
+		),
+	);
+
+	$phases_markup = '';
+	foreach ($phases as $phase) {
+		$icon_url = esc_url($phase['icon']);
+		$alt_text = esc_attr($phase['title']);
+		$intro_html = $phase['intro'] !== ''
+			? "<!-- wp:paragraph -->\n<p>{$phase['intro']}</p>\n<!-- /wp:paragraph -->\n\n"
+			: '';
+		$list_items = '';
+		foreach ($phase['bullets'] as $bullet) {
+			$list_items .= "<!-- wp:list-item -->\n<li>{$bullet}</li>\n<!-- /wp:list-item -->\n\n";
+		}
+		$list_items = trim($list_items);
+
+		$phases_markup .= <<<HTML
+<!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"80%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:80%"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--20)">{$phase['title']}</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4,"style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}}} -->
+<h4 class="wp-block-heading" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40)">{$phase['subtitle']}</h4>
+<!-- /wp:heading -->
+
+{$intro_html}<!-- wp:list -->
+<ul class="wp-block-list">{$list_items}</ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"20%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:20%"><!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none","className":"nimsb-phase-icon"} -->
+<figure class="wp-block-image aligncenter size-full nimsb-phase-icon"><img src="{$icon_url}" alt="{$alt_text}"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	$programs = array(
+		array(
+			'icon'       => 'https://nimsb.unl.pt/wp-content/uploads/2025/09/icon1.svg',
+			'title'      => 'Science Navigation',
+			'subtitle'   => 'Flagship Program 1',
+			'paragraphs' => array(
+				'The Science Navigation Program is carried out in the research/laboratory environment. Research groups (leaders and researchers) are subject to face-to-face interactions, in two half-day sessions, with a multidisciplinary innovation team which challenges research leaders, and team members, to identify the most relevant translational results that could lead to positive social impacts.',
+				'As a starting point, the overall structure and goals of the Venture A5 are presented and a lecture is given on Innovation Management, with emphasis on Open Innovation.',
+				'The ultimate objective of Science Navigation is to apply the Lean Start-Up method, in a front-end setting. Research groups are challenged to create a Community of Practice, involving synergistic partners and beneficiaries of the applied research. Together with these interested parties, the problem(s) to be addressed by the research are (re)defined and experimental pivots proposed that could lead to more relevant proofs of concept (PoC).',
+				'Finally, when applicable, funding sources to support PoC and the best strategies for protecting intellectual/industrial property are jointly defined.',
+			),
+		),
+		array(
+			'icon'       => 'https://nimsb.unl.pt/wp-content/uploads/2025/09/icon2.svg',
+			'title'      => 'InnoValley PoC Fund',
+			'subtitle'   => 'Flagship Program 2',
+			'paragraphs' => array(
+				'The goal of InnOValley PoC is to identify and fund projects in a translational stage that have shown promising and exciting results with innovation potential and need further validation/proof of concept in any scientific field being researched at the NOVA IMSB ecosystem.',
+				'All proposals should have a clear translational focus. InnOValley PoC aims to help projects move forward in the translational pathway to stages where the data package is robust enough to file for Intellectual Property Protection and/or be engaged in activities with industry and/or investors. The PoC is not intended to fund the creation of spin-off companies <em>per se</em>.',
+				'The scheme typically supports projects inline within the Technology Readiness Levels (TRL) 2-4.',
+				'The total budget for the yearly call is €200k. Awards are typically in the range of €40-50k for directly incurred costs only.',
+				'The InnOValley PoC is fully aligned with United Nations 2030 Agenda for Sustainable Development, namely SDG 2, 3, 9, 15, and 17, among others. Know more about the InnoValley PoC fund and how to apply at this <a href="https://www.itqb.unl.pt/facilities/knowledge-and-tech-transfer-office/innovalleypoc-22" target="_blank" rel="noopener noreferrer"><strong>Link</strong></a>.',
+			),
+		),
+		array(
+			'icon'       => 'https://nimsb.unl.pt/wp-content/uploads/2025/09/icon3.svg',
+			'title'      => 'Flight Plan / Pilots &amp; Demonstrators',
+			'subtitle'   => 'Flagship Program 3',
+			'paragraphs' => array(
+				'The goal of the Flight Plan Program is to finance projects in the Value Offer Definition and Business Model Creation Stage (PHASE 2 of Venture A5). Proposals can be submitted by teams committed to developing a Value Offer around ideas based on relevant scientific results that have been subject to successful Proofs of Concept (PoC). Value offers can be included in two types of packages: i) technology transfer (TTP), with the aim of establishing a commercial/collaborative relationship with industry partners; or ii) Spin-Off, with the aim of guaranteeing Pre-Seed/Seed investment to incorporate a new company – Start-Up. The Flight Plan consists of a grant/credit, managed by Venture A5, worth €15k, for 12 months – 80% supported by the Municipality of Oeiras and 20% by the Proposing Associated Institution. The funding is available to implement a set of tailor-made activities, designed by a team of experts appointed by Venture A5.',
+				'Activities may include: i) training and education (e.g. StartUp Research, Soft Landing, participation in international fairs, VC events), ii) other relevant training for teams, iii) specific mentoring in technical aspects (e.g. prototyping and/or scale-up), business management (e.g. preparing a business plan), intellectual property protection, regulatory affairs, benchmarking, concept generation and image; and other relevant areas identified on a case-by-case basis. An additional amount of €15k to €20k may be granted exceptionally to projects where a pilot/demonstrator is considered essential to validate/strengthen a PoC.',
+				'More information about the Flight Plan Grants and how to apply coming soon.',
+			),
+		),
+		array(
+			'icon'       => 'https://nimsb.unl.pt/wp-content/uploads/2025/09/icon4.svg',
+			'title'      => 'StartUp Research',
+			'subtitle'   => 'Pillar Program 1',
+			'paragraphs' => array(
+				'The StartUp Research program is a truly interdisciplinary postgraduation course designed by scientists and entrepreneurs from ITQB NOVA and NOVA IMSB, together with one of the most renowned European business management schools – NOVA SBE. Led by ITQB NOVA, and strongly supported by the municipality of Oeiras, the program aims at helping bridge the communication gap between scientists and business actors, providing researchers with social awareness for the phenomenon of open innovation, and the skills necessary to promote the translation of technologies and/or scientific results to create new and more sustainable business models. The Postgraduation course is open to all graduate researchers and science managers (&gt; Bachelor’s degree), preferably with more than 1 year of laboratory experience. The postgraduate course lasts for 11 weeks and grants 8 ECTS, taking place once a year, between May and July (Wednesdays, 5-9pm, and Fridays 2-7pm). The aims of the StartUp Research are to provide qualifications for innovation management, to develop skills for creating new business models in the areas of Life Sciences; and to train participants in communication techniques applied to a pitch. Know more about the StartUp Research and how to apply at this <a href="https://startupresearch.itqb.unl.pt/" target="_blank" rel="noopener noreferrer"><strong>Link</strong></a>.',
+			),
+		),
+	);
+
+	$programs_markup = '';
+	foreach ($programs as $program) {
+		$icon_url = esc_url($program['icon']);
+		$body_html = '';
+		foreach ($program['paragraphs'] as $paragraph) {
+			$body_html .= "<!-- wp:paragraph -->\n<p>{$paragraph}</p>\n<!-- /wp:paragraph -->\n\n";
+		}
+		$body_html = trim($body_html);
+
+		$programs_markup .= <<<HTML
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:image {"width":"84px","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{$icon_url}" alt="" style="width:84px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<h3 class="wp-block-heading" style="margin-top:0;margin-bottom:0">{$program['title']}</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"textColor":"accent"} -->
+<h4 class="wp-block-heading has-accent-color has-text-color" style="margin-top:0;margin-bottom:0">{$program['subtitle']}</h4>
+<!-- /wp:heading --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+{$body_html}</div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|70"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group" id="towards-innovation"><!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}}} -->
+<h1 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--50)">Towards Innovation</h1>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}}} -->
+<h2 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--30)">Innovation Ecosystem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB is immersed in an R&amp;I ecosystem – <strong>Oeiras Life Sciences Campus</strong> – with a strong focus on innovation in the <strong>One Health</strong> space. The Campus hosts several well-reputed research centres and Certified Labs dedicated to basic and translational research in the areas of Chemistry, Animal and Plant Biology, Agro-Environmental Sciences. Additionally, a Start-Up incubating facility and a science outreach centre are envisioned for the Campus. The Ecosystem centralizes innovation support actions and programs through a common initiative termed <strong>Venture A5</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|30"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:var(--wp--preset--spacing--60);margin-bottom:var(--wp--preset--spacing--30)">Innovation Support Actions / Programs – Venture A5</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Venture A5 is a Strategic Plan consisting of promoting Innovation by developing actions in close proximity to scientific research groups and researchers, in close collaboration with third parties interested in the value creation process. The actions of the strategic plan cover three sequential phases of the value creation chain / project development:</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" id="venture-a5-target-phases"><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Venture A5 Target Phases</h2>
+<!-- /wp:heading -->
+
+{$phases_markup}</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" id="venture-a5-innovation-training-programs"><!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Venture A5 <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">Innovation &amp; Training Programs – Sequential Impact</mark></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Venture A5 comprises a set of programs aimed at promoting innovation/knowledge translation and/or training in innovation management and (bio)entrepreneurship.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The series of programs is divided into Flagship Programs, which sequentially cover the three phases of the value creation chain; and Pillar Programs, that support the ecosystem from the training and educational point of view.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"is-style-nimsb-mesh-light","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-mesh-light"><!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image aligncenter size-full"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/03/NIMSB_Flagships_Pillars.svg" alt="Diagram of Venture A5 Flagship and Pillar Programs"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|70"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">{$programs_markup}</div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;
 }

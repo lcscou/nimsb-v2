@@ -201,6 +201,20 @@
 	margin: 0;
 }
 
+/* Circular primary-blue badge framing for phase icons (e.g. Towards Innovation) */
+.nimsb-phase-icon {
+	margin: 0;
+}
+
+.nimsb-phase-icon img {
+	display: block;
+	width: 100%;
+	max-width: 150px;
+	margin-inline: auto;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--primary, #0047d4);
+}
+
 .nimsb-contact-icons .wp-block-image a {
 	display: inline-flex;
 	border-radius: 50%;
