@@ -94,6 +94,15 @@ function nimsb_register_block_styles(): void
 		)
 	);
 
+	// Core Group: Mesh Section (Pink) (full-width white band with subtle bottom pink/lilac mesh).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-mesh-section-pink',
+			'label' => __('Mesh Section (Pink)', 'nimsb'),
+		)
+	);
+
 	// Core Group: Staggered Vision Grid (two-column staggered editorial layout with decorative blobs).
 	register_block_style(
 		'core/group',
@@ -436,6 +445,17 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('contacts', 'contact', 'form', 'wpforms', 'address', 'email', 'phone'),
 			'content'     => nimsb_contacts_pattern_content(),
+		)
+	);
+
+	register_block_pattern(
+		'nimsb/faq',
+		array(
+			'title'       => __('FAQ', 'nimsb'),
+			'description' => __('Frequently asked questions section with Open/Close all controls, NIMSB core accordion, and pink mesh background.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('faq', 'questions', 'accordion', 'help', 'about'),
+			'content'     => nimsb_faq_pattern_content(),
 		)
 	);
 }
@@ -1011,6 +1031,76 @@ function nimsb_contacts_pattern_content(): string
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the FAQ page pattern using core/accordion, nimsb/accordion-controls, and Mesh Section (Pink).
+ */
+function nimsb_faq_pattern_content(): string
+{
+	$faq_items = array(
+		array(
+			'question' => 'What is the NOVA institute for Medical Systems Biology?',
+			'answer'   => 'The NOVA institute for Medical Systems Biology (NIMSB) is a partnership between NOVA University Lisbon and Max Delbrück Center for Molecular Medicine (Berlin, Germany) supported by the European Union (Teaming for Excellence – Horizon Europe), the Portuguese Government and the Municipality of Oeiras.',
+		),
+		array(
+			'question' => 'What does NIMSB do?',
+			'answer'   => 'NIMSB aspires to become a leading international Center of Excellence in the development, integration and application of state-of-the-art systems biology approaches to medical research and innovation, contributing to the development of early diagnostics and advanced therapeutic solutions to deliver real Precision Medicine to patients. This will reduce mortality and improve the quality of life, increase R&amp;I intensity, promote regional and national socioeconomic development to improve Portugal’s competitive position in Europe and globally.',
+		),
+		array(
+			'question' => 'What is the relationship between NIMSB and BIMSB?',
+			'answer'   => 'NOVA University Lisbon and Max Delbrück Center (MDC) jointly established the NOVA institute for Medical Systems Biology (NIMSB). Both institutions have developed a shared vision to push the boundaries of precision medicine. The Berlin Institute for Medical Systems Biology (BIMSB) is a research institution from MDC, that is focused on investigating complex biological systems to advance understanding of disease mechanisms and develop innovative medical solutions.',
+		),
+		array(
+			'question' => 'What is the mission of NIMSB?',
+			'answer'   => 'The NIMSB Mission is to pioneer excellent interdisciplinary research aimed at detecting the earliest cellular changes that lead to the onset of disease. Such unprecedented, sensitive and precise detection is made possible by the emergence and integration of new breakthrough technologies, including single-cell and spatial multi-omics, artificial intelligence (especially machine learning), and patient-derived disease models (organoids and organ-on-a-chip).',
+		),
+		array(
+			'question' => 'How is NIMSB working?',
+			'answer'   => 'NIMSB is collaborating with NOVA schools, affiliated hospitals and other partners, to achieve critical mass and to establish infrastructure in single-cell multi-omics analytical approaches, patient-derived micro-physiological disease models (organoids and organ-on-a-chip), and Artificial Intelligence for health. The local innovation ecosystem in Precision Medicine is nascent and primed for development, while education and training programs need medical systems biology concepts to prepare researchers and healthcare workforce for the future.',
+		),
+		array(
+			'question' => 'Why is NIMSB so important?',
+			'answer'   => 'NIMSB is playing a special role in the development of breakthrough technologies to tackle high morbidity and mortality diseases. Timely detection and successful treatment of disease depend crucially on understanding and defining when, why, and how cells deviate from healthy states in specific patient groups, based on their genetic background and environmental history. Health research in diverse human populations is key for more inclusive and precise treatments within Europe and worldwide. Discovering the earliest causative pathological cellular changes will be translated through proactive innovation programs into novel diagnostics with increased accuracy for disease detection even before symptoms arise, creating unforeseen therapeutic opportunities to intercept disease and cure patients, before irreparable damage to tissues and organs.',
+		),
+		array(
+			'question' => 'Where is NIMSB headquartered?',
+			'answer'   => 'NIMSB is currently headquartered at NOVA University Lisbon, at the Palácio Flor da Murta in Paço de Arcos, Oeiras.',
+		),
+	);
+
+	$items_html = '';
+	foreach ($faq_items as $item) {
+		$items_html .= <<<HTML
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">{$item['question']}</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:paragraph -->
+<p>{$item['answer']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"align":"full","className":"is-style-nimsb-mesh-section-pink","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull is-style-nimsb-mesh-section-pink" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:0;margin-bottom:0">Frequently asked questions about us</h2>
+<!-- /wp:heading -->
+
+<!-- wp:nimsb/accordion-controls /--></div>
+<!-- /wp:group -->
+
+<!-- wp:accordion -->
+<div role="group" class="wp-block-accordion">{$items_html}</div>
+<!-- /wp:accordion --></div>
 <!-- /wp:group -->
 HTML;
 }
