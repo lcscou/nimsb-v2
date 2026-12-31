@@ -580,6 +580,17 @@ HTML;
 			'content'     => nimsb_lets_play_and_learn_together_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/nimsbinars',
+		array(
+			'title'       => __('NIMSBinars', 'nimsb'),
+			'description' => __('Full-width blue NIMSBinars intro with Upcoming NIMSBinar light mesh CTA card and Past Seminars accordions powered by native Query Loops.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('nimsbinars', 'webinars', 'seminars', 'upcoming', 'past', 'zoom'),
+			'content'     => nimsb_nimsbinars_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -2555,6 +2566,182 @@ https://www.youtube.com/watch?v=CTwnRZz3yRY
 <div class="wp-block-group">{$appeal_markup}</div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Resolves a WordPress category term ID by candidate slugs or names.
+ *
+ * @param array<int, string> $candidates
+ */
+function nimsb_find_category_id_by_candidates(array $candidates): int
+{
+	foreach ($candidates as $candidate) {
+		$by_slug = get_term_by('slug', $candidate, 'category');
+		if ($by_slug instanceof WP_Term) {
+			return (int) $by_slug->term_id;
+		}
+		$by_name = get_term_by('name', $candidate, 'category');
+		if ($by_name instanceof WP_Term) {
+			return (int) $by_name->term_id;
+		}
+	}
+
+	return 0;
+}
+
+/**
+ * Builds the NIMSBinars page pattern using core blocks, Mesh Box (Light), core/accordion, and core/query.
+ */
+function nimsb_nimsbinars_pattern_content(): string
+{
+	$seasons = array(
+		array(
+			'title'      => 'Past Seminars — NIMSBinars 4.0',
+			'candidates' => array('nimsbinars-4-0', 'nimsbinars-4', 'NIMSBinars 4.0'),
+		),
+		array(
+			'title'      => 'Past Seminars — NIMSBinars 2.0',
+			'candidates' => array('nimsbinars-2-0', 'nimsbinars-2', 'NIMSBinars 2.0'),
+		),
+		array(
+			'title'      => 'Past Seminars — NIMSBinars 1.0',
+			'candidates' => array('nimsbinars-1-0', 'nimsbinars-1', 'NIMSBinars 1.0'),
+		),
+	);
+
+	$accordions_html = '';
+	foreach ($seasons as $season) {
+		$cat_id = nimsb_find_category_id_by_candidates($season['candidates']);
+		$query_args = array(
+			'perPage'  => 12,
+			'pages'    => 0,
+			'offset'   => 0,
+			'postType' => 'post',
+			'order'    => 'desc',
+			'orderBy'  => 'date',
+			'inherit'  => false,
+		);
+		if ($cat_id > 0) {
+			$query_args['taxQuery'] = array('category' => array($cat_id));
+		}
+		$query_json = wp_json_encode(array('query' => $query_args));
+
+		$accordions_html .= <<<HTML
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">{$season['title']}</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel"><!-- wp:query {$query_json} -->
+<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-primary-background-color has-text-color has-background"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","style":{"border":{"radius":"1rem"}}} /-->
+
+<!-- wp:post-date {"textColor":"lilac","fontSize":"small"} /-->
+
+<!-- wp:post-title {"level":4,"isLink":true,"textColor":"white"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":28,"fontSize":"small"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Select the corresponding NIMSBinars category in the Query Loop block filters to display past seminars.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}},"textColor":"accent-bright"} -->
+<h2 class="wp-block-heading has-accent-bright-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--30)">NIMSBinars</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}},"textColor":"white"} -->
+<h3 class="wp-block-heading has-white-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40)">Webinar series about latest advances in the field of Precision Medicine</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NIMSBinars are a virtual series of seminars hosted by <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-bright-color"><strong>NOVA Institute for Medical Systems Biology</strong></mark> and the <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-bright-color"><strong>Max Delbrück Center for Molecular Medicine – Berlin</strong></mark>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>These seminars represent an enlightening exploration into cutting-edge research and advancements in the field of medical systems biology. In this initiative, we have curated a line-up of distinguished speakers from the Lisbon area, who will delve into various aspects of biomedical research, covering topics such as new breakthrough technologies, including single-cell and spatial multi-omics, artificial intelligence, and patient-derived disease models (organoids and organ-on-a-chip).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NIMSBinars were launched on October 1st, 2024.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"textColor":"accent-bright"} -->
+<p class="has-accent-bright-color has-text-color">Join us through the series of talks that will showcase cutting-edge science in the field of Medical Systems Biology!</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-mesh-light","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-mesh-light"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"60%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:60%"><!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|30"}}},"textColor":"primary"} -->
+<h2 class="wp-block-heading has-primary-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--30)">Upcoming NIMSBinar</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}},"textColor":"primary"} -->
+<p class="has-primary-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--20)">Join us on</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|20"}}},"textColor":"secondary"} -->
+<h3 class="wp-block-heading has-secondary-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--20)">12 January</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|20"}}},"textColor":"secondary"} -->
+<p class="has-secondary-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--20);font-weight:700">12h Lisbon time | 13h CET</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"textColor":"primary"} -->
+<p class="has-primary-color has-text-color">to hear new, exciting talks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"backgroundColor":"secondary","textColor":"white","className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link has-white-color has-secondary-background-color has-text-color has-background wp-element-button" href="https://mdc-berlin.zoom-x.de/j/64699609492" target="_blank" rel="noopener noreferrer">Click to join NIMSBinar</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"40%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:40%"></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<h2 class="wp-block-heading" style="margin-top:0;margin-bottom:0">Past Seminars</h2>
+<!-- /wp:heading -->
+
+<!-- wp:nimsb/accordion-controls /--></div>
+<!-- /wp:group -->
+
+<!-- wp:accordion -->
+<div role="group" class="wp-block-accordion">{$accordions_html}</div>
+<!-- /wp:accordion --></div>
 <!-- /wp:group -->
 HTML;
 }
