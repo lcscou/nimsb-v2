@@ -478,6 +478,17 @@ HTML;
 			'content'     => nimsb_strategic_research_areas_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/clinical-science-initiative',
+		array(
+			'title'       => __('Clinical Science Initiative', 'nimsb'),
+			'description' => __('Clinical Science Initiative overview with email CTA, three bordered visual boxes, flyer download button, and team member section.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('clinical', 'science', 'initiative', 'csi', 'flyer', 'team'),
+			'content'     => nimsb_clinical_science_initiative_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -1281,6 +1292,144 @@ HTML;
 https://www.youtube.com/watch?v=uQ4UPRNZabc
 </div></figure>
 <!-- /wp:embed --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Resolves a team member post ID by exact title (CPT `teams`) if present.
+ */
+function nimsb_find_team_member_id_by_title(string $title): int
+{
+	if (!post_type_exists('teams')) {
+		return 0;
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'              => 'teams',
+			'post_status'            => 'publish',
+			'title'                  => $title,
+			'numberposts'            => 1,
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		)
+	);
+
+	return !empty($posts) ? absint($posts[0]) : 0;
+}
+
+/**
+ * Builds the Clinical Science Initiative page pattern using core blocks, Bordered Boxes, and nimsb/team-members.
+ */
+function nimsb_clinical_science_initiative_pattern_content(): string
+{
+	$member_id = nimsb_find_team_member_id_by_title('Cláudia Queiroga');
+	$team_attrs = array(
+		'source'              => 'manual',
+		'columns'             => 4,
+		'colorPreset'         => 'custom',
+		'cardBackgroundColor' => '#FFFFFF',
+		'cardTextColor'       => '#0047D4',
+		'cardHoverTextColor'  => '#0039B4',
+		'grayscalePhoto'      => false,
+	);
+	if ($member_id > 0) {
+		$team_attrs['memberIds'] = array($member_id);
+	}
+	$team_attrs_json = wp_json_encode($team_attrs);
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p>Clinicians would like to intervene earlier and to understand better the development of a disease to make targeted therapeutic decisions for each person. Researchers are eager to see their discoveries reach the clinic – where they can make a real difference. The Clinical Science Initiative at NOVA IMSB was created to bridge this gap.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our goal is to support you in accessing, understanding, and co-developing innovative technologies that respond to your clinical priorities. Whether you are looking to explore novel biomarkers, or integrate multi-omics approaches into patient stratification, the Clinical Science Initiative is here to collaborate and to innovate with you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This department is being led by Dr. Cláudia Queiroga, who has 10 years of experience in biomedical research and has worked in the clinical environment for 7 years in Portugal and internationally.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="mailto:csi.nimsb@unl.pt">Contact us: csi.nimsb@unl.pt</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">The success of a treatment often depends on the early disease detection</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Nowadays, the therapy for a disease is given to a patient once a diagnosis is made, when the disease is already manifesting symptoms. Frequently, earlier intervention leads to higher success rates.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The organism exhibits changes in homeostasis even before the disease symptoms arise.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In addition, a deeper understanding of disease dynamics opens the door to identifying the most effective therapeutic strategies for each patient. This represents a critical window for intervention, where we propose to take action.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image aligncenter size-full"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/11/img-box.png" alt="Diagram illustrating how early disease detection enables intervention before symptoms arise"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Technological platforms to foster medical innovation with real potential to improve patient care</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>At NOVA IMSB, we are developing cutting-edge technological platforms designed to enhance our understanding of diseases, identify early biomarkers, track disease progression, and explore ways to intervene, guiding the body back to a state of homeostasis.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>These platforms will be equipped with state-of-the-art equipment and supported by a multidisciplinary team of experts who bring deep analytical and biological insight through collaborative scientific partnerships.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image aligncenter size-full"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/11/img-box2.png" alt="Overview of NIMSB technological platforms supporting medical innovation"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-bordered-box","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">We can help you develop your own study, offering support throughout the process</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We are here to construct bridges between our own scientific research and your clinical priorities:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"center","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image aligncenter size-full"><img src="https://nimsb.unl.pt/wp-content/uploads/2025/11/img-box3.png" alt="Workflow showing how the Clinical Science Initiative supports clinical studies end to end"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="https://nimsb.unl.pt/wp-content/uploads/2026/10/CSI_FlyerDigital_2026-1-1.pdf" target="_blank" rel="noopener noreferrer">Read more — Download Flyer</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--50)">Team</h3>
+<!-- /wp:heading -->
+
+<!-- wp:nimsb/team-members {$team_attrs_json} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;
 }
