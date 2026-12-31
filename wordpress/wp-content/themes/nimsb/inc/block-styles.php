@@ -533,6 +533,17 @@ HTML;
 			'content'     => nimsb_education_and_training_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/life-in-lisbon-oeiras',
+		array(
+			'title'       => __('Life in Lisbon & Oeiras', 'nimsb'),
+			'description' => __('NOVA & Portugal overview, Reasons to Work and Live in Lisbon & Oeiras highlight grid, institutional YouTube embed, and 8-item practical guide accordion.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('life', 'lisbon', 'oeiras', 'portugal', 'relocation', 'accordion', 'guide'),
+			'content'     => nimsb_life_in_lisbon_oeiras_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -2034,6 +2045,242 @@ function nimsb_education_and_training_pattern_content(): string
 <li>Focused on interdisciplinarity and career development</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Life in Lisbon & Oeiras page pattern using core blocks, Cards, core/embed, and core/accordion.
+ */
+function nimsb_life_in_lisbon_oeiras_pattern_content(): string
+{
+	$reasons = array(
+		'Cosmopolitan Cities',
+		'Quality of Life',
+		'Affordable Cost of Life',
+		'Stunning Places',
+		'Culture',
+		'Safety',
+		'Modern Infrastructures',
+		'Higher Education, Innovation &amp; Technology',
+		'Climate &amp; Gastronomy',
+	);
+
+	$reasons_markup = '';
+	foreach ($reasons as $index => $reason) {
+		$num = sprintf('%02d', $index + 1);
+		$reasons_markup .= <<<HTML
+<!-- wp:group {"className":"is-style-nimsb-card","backgroundColor":"secondary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-secondary-background-color has-text-color has-background"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|20"}}},"textColor":"accent-bright","fontSize":"large"} -->
+<p class="has-accent-bright-color has-text-color has-large-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--20);font-weight:700">{$num}</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"textColor":"white"} -->
+<h4 class="wp-block-heading has-white-color has-text-color" style="margin-top:0;margin-bottom:0">{$reason}</h4>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	$accordion_items = array(
+		array(
+			'title' => 'Entry Conditions',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>The entry conditions in Portugal depend on the citizen nationality and the agreements between Portugal and the country of origin (EU and EEA citizens or Non-EU citizens). Additional information can be found in the <a href="https://www.euraxess.pt/portugal/information-assistance/entry-conditions" target="_blank" rel="noopener noreferrer"><strong>Euraxess Portal</strong></a> and <a href="https://vistos.mne.gov.pt/en/short-stay-visas-schengen/required-documentation/short-stay-visa" target="_blank" rel="noopener noreferrer"><strong>Diplomatic Portal</strong></a>.</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'Portuguese Culture',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>There is a strong bond between Portuguese culture and the country’s geographical location and history. Portugal is Europe’s oldest nation and its Atlantic coastline provided the springboard for the Discoveries. Portugal’s cultural heritage as well as the friendly, welcoming nature of the Portuguese themselves have been marked by African, American and Asian influences and also by the peoples who lived here before the country was founded.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Additional information about our culture and better life index is available at <a href="https://www.visitportugal.com/en/" target="_blank" rel="noopener noreferrer"><strong>Visit Portugal</strong></a> and <a href="https://www.oecdbetterlifeindex.org/countries/portugal/" target="_blank" rel="noopener noreferrer"><strong>OECD Better Life Index</strong></a>.</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'Medical System',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>Portugal has a public network of bodies and services which provide complete healthcare to the whole population, through which the State guarantees people’s right to health – <a href="https://www.sns.gov.pt/" target="_blank" rel="noopener noreferrer"><strong>National Health Service (SNS)</strong></a>. Internationals living and working in Portugal have the same healthcare rights as nationals, as long as they are legal residents and contribute to social security.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In addition to the public system, citizens may also have access to private Health Insurance, at their own cost, which gives them discounts in selected private hospitals and clinics, doctors and exams.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Citizens from the EU, EEA or Switzerland can use the <a href="https://eportugal.gov.pt/en/servicos/requerer-o-cartao-europeu-de-seguro-de-doenca-da-seguranca-social" target="_blank" rel="noopener noreferrer"><strong>European Health Insurance Card (EHIC)</strong></a> in Portugal.</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'Banking',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>To live and work in Portugal, it is necessary to have a bank account to receive the salary, pay the bills, etc. Some Universities might have special agreements with specific banks, so before opening an account, confirm with your organization if there is any agreement in place. Different banks request different documentation, but normally it is important to have proof of identity (passport, fiscal number), address (evidence of address, household bills to check address, residence permit) and income (evidence of work contract, salary receipt).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="https://www.bportugal.pt/en/page/list-authorised-institutions" target="_blank" rel="noopener noreferrer"><strong>List of operating Banks in Portugal</strong></a></p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'Accommodation',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>To rent a property in Portugal, internationals must fulfil a set of mandatory requirements, namely having a Tax Identification Number (NIF) in order to sign the contract and be able to pay the rent as a deposit, in case the future landlord requests it. The property search can be done by themselves, as there are several portals dedicated to real estate in Portugal, or with recourse to a real estate mediation company, which handles all the bureaucratic processes related to the rental of property. Depending on individual income, internationals can apply for public support for housing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="https://casa.sapo.pt/en_gb/property-agents/lisboa/" target="_blank" rel="noopener noreferrer"><strong>List of real estate mediation companies in Lisbon</strong></a></p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'Education Systems Level in Portugal',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>The legal Framework of the Portuguese Education System was designed to prioritise the implementation of a people-centred education policy that guarantees equal access to public schools, promoting educational success and, in this way, equal opportunities. Additional information about the Portuguese Education System may be found at <a href="https://www.dge.mec.pt/curriculo-nacional" target="_blank" rel="noopener noreferrer"><strong>Directorate-General for Education (DGE)</strong></a> (only in PT) and in the <a href="https://www.dge.mec.pt/sites/default/files/Curriculo/portuguese_education_system_-_infographic_en.pdf" target="_blank" rel="noopener noreferrer"><strong>Infographic</strong></a> (available in EN).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The equivalence of qualifications from foreign education systems to qualifications of the Portuguese education system for primary and secondary education is ruled by Decree-Law no. 227/2005, of the 28th December, and the procedure is available at the <a href="https://www.dge.mec.pt/faq-equivalence-foreign-qualifications" target="_blank" rel="noopener noreferrer"><strong>DGE FAQs webpage</strong></a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The network of public primary and secondary schools is overseen by the Ministry of Education and integrates establishments of different types, namely: primary schools (around 4,000), primary and secondary schools (around 220), secondary schools (around 300) and art schools (9). This network can be consulted on the <a href="https://www.gesedu.pt/PesquisaRede" target="_blank" rel="noopener noreferrer"><strong>Rede Escolar platform</strong></a> (only in PT).</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'International Schools',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>The <strong>AEEP</strong> is the Portuguese entity that ensures the development of private and cooperative non-higher education, promoting the defence of fundamental rights and freedoms in the field of education and teaching and, in particular, the freedom to teach and learn, the right to choose one’s education and equal opportunities and conditions of access and attendance within the education system. The network of private schools including the ones with an international profile can be consulted on the <a href="https://www.aeep.pt/associados/#/a/pesquisa/" target="_blank" rel="noopener noreferrer"><strong>AEEP platform</strong></a> (only in PT).</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+		array(
+			'title' => 'Recognition of Diplomas',
+			'body'  => <<<HTML
+<!-- wp:paragraph -->
+<p>Portuguese higher education is organized in a binary system that integrates universities and polytechnic institutes and is taught in public and private institutions. The <a href="https://www.dges.gov.pt/en" target="_blank" rel="noopener noreferrer"><strong>Directorate-General for Higher Education (DGES)</strong></a> is the public organism under administration of the Ministry of Education, Science and Innovation and coordinates all actions related to access and admission to higher education.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Since 2019 the Recognition of Foreign Degrees/Diplomas in Portugal is a fully <a href="https://www.dges.gov.pt/recon/formul%C3%A1rio" target="_blank" rel="noopener noreferrer"><strong>digital process</strong></a> and is regulated by Decree-Law no. 66/2018. Additionally on the DGES webpage it is possible to consult the <strong>“<a href="https://www.dges.gov.pt/RecOn/Formulario/Files/Practical%20Guide%20to%20Support%20the%20Recognition%20Request.pdf" target="_blank" rel="noopener noreferrer">Practical Guide to Support the Recognition Request</a>”</strong> which is a manual to help understand the whole process and support filling out the Form step by step.</p>
+<!-- /wp:paragraph -->
+HTML,
+		),
+	);
+
+	$accordions_html = '';
+	foreach ($accordion_items as $item) {
+		$accordions_html .= <<<HTML
+<!-- wp:accordion-item -->
+<div class="wp-block-accordion-item"><!-- wp:accordion-heading -->
+<h3 class="wp-block-accordion-heading"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">{$item['title']}</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>
+<!-- /wp:accordion-heading -->
+
+<!-- wp:accordion-panel -->
+<div role="region" class="wp-block-accordion-panel">{$item['body']}</div>
+<!-- /wp:accordion-panel --></div>
+<!-- /wp:accordion-item -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p><strong>NOVA University Lisbon (NOVA)</strong> is a public higher education institution. Its mission is to serve society at local, regional and global level, by advancing and disseminating knowledge, and by fostering the understanding among cultures, societies and people.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Located in Lisbon, NOVA is a young, comprehensive, and European university. It develops activities across a broad range of areas from engineering and technology to humanities, from medicine, health and life sciences to economics and management, and from social sciences and law to information and data science.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NOVA is a global and civic University. <strong>Global</strong> since its teaching and research follow an international agenda with a quality well recognized by its partners overseas; and <strong>Civic</strong>, because it is committed to the development of society, culture and economy of the Lisbon metropolitan area, of the country, of Europe and also of the Portuguese-speaking countries, reinforcing centuries of common history.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Delivering high quality training at all levels of education that ensures the preference of employers and the success of graduates in the job market is a key priority for NOVA, together with the development of top-notch research contributing to tackle major societal challenges, in line with the United Nations Sustainable Development Goals and the European Green Deal. The recognition of its quality, both in teaching and research, ensured by international accreditations and high positions in prestigious rankings in all areas of knowledge among young European Universities, guarantees the participation in important International academic networks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>With 9 Schools spread across Lisbon metropolitan area, more than 25,000 students and 2,700 teaching staff and researchers, and about 5,000 international students from 110 nationalities enrolled in its programmes, NOVA stands out for its comprehensive nature, internationalization culture in teaching, research and in its commitment to the major challenges of society. After 50 years, NOVA intends to remain young and creative in the way to teach, research and create value for society, leaving an indelible mark for future generations.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Live and Work in Portugal, Lisbon &amp; Oeiras</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Portugal is fast becoming a global leader in science and innovation, attracting researchers and entrepreneurs with its dynamic R&amp;D landscape. The country fosters groundbreaking work in biotechnology, renewable energy, and digital technologies, supported by a strong startup ecosystem and government initiatives. Portugal also ranks second in Europe for the percentage of women inventors, highlighting its commitment to gender diversity in science and innovation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Living and working in <strong>Lisbon</strong> offers a perfect balance of professional growth and an exceptional quality of life, particularly for scientists. As the capital of Portugal, Lisbon is home to top-tier institutions like the University of Lisbon (ULisboa) and NOVA University Lisbon, renowned for cutting-edge research in biomedicine, engineering, and computer sciences. In 2023, Lisbon was named the European Capital of Innovation, a testament to its leadership in scientific research, sustainable development, and its thriving startup ecosystem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Beyond its academic excellence, Lisbon offers rich culture, a vibrant arts scene, and stunning landscapes, all with a warm Mediterranean climate. With an affordable cost of living compared to other European capitals, the city provides an unbeatable work-life balance, making it an ideal place for young scientists seeking both personal and professional fulfillment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Oeiras</strong> is emerging as a leading hub for science and innovation, making it an exciting destination for young scientists. Home to renowned scientific institutions (IGC, ITQB), Oeiras fosters pioneering research in fields such as biotechnology, bioinformatics, and personalized medicine. The municipality has invested in creating a vibrant scientific ecosystem, attracting global talent and advancing cutting-edge projects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>With its close proximity to Lisbon and excellent infrastructure, Oeiras provides a seamless balance between professional opportunities and a high quality of life. A focus on sustainability, education, and innovation makes it the perfect environment for scientists seeking both impact and a rewarding living experience.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"is-style-nimsb-mesh-section-blue","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|50"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull is-style-nimsb-mesh-section-blue has-white-color has-primary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"textAlign":"center","level":3,"textColor":"white"} -->
+<h3 class="wp-block-heading has-text-align-center has-white-color has-text-color">Reasons</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"textAlign":"center","level":2,"textColor":"accent-bright","fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-text-align-center has-accent-bright-color has-text-color has-x-large-font-size">to Work and Live in Lisbon &amp; Oeiras</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50","margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"grid","minimumColumnWidth":"20rem"}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)">{$reasons_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:embed {"url":"https://www.youtube.com/watch?v=_sZXARwrP6I","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=_sZXARwrP6I
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<h3 class="wp-block-heading" style="margin-top:0;margin-bottom:0">Practical Information</h3>
+<!-- /wp:heading -->
+
+<!-- wp:nimsb/accordion-controls /--></div>
+<!-- /wp:group -->
+
+<!-- wp:accordion -->
+<div role="group" class="wp-block-accordion">{$accordions_html}</div>
+<!-- /wp:accordion --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;
