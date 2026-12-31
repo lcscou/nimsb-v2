@@ -522,6 +522,17 @@ HTML;
 			'content'     => nimsb_job_opportunities_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/education-and-training',
+		array(
+			'title'       => __('Education and Training', 'nimsb'),
+			'description' => __('Strategic training areas, NOVA PhD programmes, PhD candidate benefits, light mesh email CTA callout, courses, and training approach.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('education', 'training', 'phd', 'courses', 'academic', 'fellowship'),
+			'content'     => nimsb_education_and_training_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -1857,6 +1868,172 @@ HTML;
 <!-- /wp:tab-panel --></div>
 <!-- /wp:tab-panels --></div>
 <!-- /wp:tabs --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Education and Training page pattern using core blocks and Mesh Box (Light).
+ */
+function nimsb_education_and_training_pattern_content(): string
+{
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p>NIMSB is building a dynamic education and training environment to support its mission of advancing precision medicine through systems biology. Training activities are closely aligned with the institute’s strategic areas:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Early disease detection</strong> – exploring the cellular and molecular mechanisms underlying disease processes.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Novel disease models</strong> – integrating computational, quantitative, and data-driven approaches to understand biological complexity.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Innovative therapeutic strategies</strong> – developing translational innovative strategies to improve diagnostics, therapeutics, and personalized medicine.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Our programs aim to equip researchers, clinicians, and technical professionals with the skills needed to drive future biomedical innovation.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">PhD programme</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NIMSB brings together researchers from diverse scientific backgrounds to address fundamental and translational challenges in human health and disease, providing a vibrant environment for advanced doctoral training.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>PhD students are enrolled in NOVA University doctoral programs, with their research activities primarily carried out at NIMSB as the host institution, while degrees are awarded by NOVA. Through NIMSB’s strategic partnerships, such as with the Max Delbrück Center for Molecular Medicine (MDC), PhD students may have the opportunity to engage with international research environments and develop part of their work within MDC laboratories.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Such activities should be included in NIMSB’s plan of activities and strategy and be developed under a doctoral program available from NOVA, namely:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"style":{"typography":{"fontWeight":"700"}}} -->
+<ul style="font-weight:700" class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://www.nms.unl.pt/en-us/education/programs/doctoral-degrees/health-sciences" target="_blank" rel="noopener noreferrer">Doctoral Programme in Health Sciences, NOVA Medical School (NMS)</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.itqb.unl.pt/education/phd-molecular-bioscience" target="_blank" rel="noopener noreferrer">PhD in Molecular Biosciences, ITQB NOVA</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://novaims.unl.pt/en/education/programs/doctoral-program-in-information-management/doctoral-program-in-information-management/" target="_blank" rel="noopener noreferrer">PhD in Information Management, NOVA IMS</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.fct.unl.pt/en/education/course/phd-biology" target="_blank" rel="noopener noreferrer">PhD in Biology, NOVA-FCT</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.fct.unl.pt/en/education/course/phd-biotechnology" target="_blank" rel="noopener noreferrer">PhD in Biotechnology, NOVA-FCT</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">PhD candidates at NIMSB</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Are integrated into internationally competitive research groups.</strong></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Benefit from interdisciplinary supervision and close mentorship.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Have <strong>access to state-of-the-art research facilities.</strong></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Receive a <strong>competitive four-year-funded fellowship</strong> (renewable annually) complemented by additional financial support provided by NIMSB (€1,359.64 Standard FCT/NIMSB stipend + NIMSB monthly top-up €200 = €1,559.64).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Receive structured support</strong> to develop both scientific and transferable skills.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-mesh-light","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group is-style-nimsb-mesh-light"><!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="mailto:nimsb.educational@unl.pt">Let’s talk</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center"><strong>Reach out to us at <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color"><a href="mailto:nimsb.educational@unl.pt">nimsb.educational@unl.pt</a></mark></strong></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Courses &amp; Training Opportunities</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NIMSB is developing a portfolio of training activities, including:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Doctoral and Master’s level courses</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Summer schools and specialized workshops</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Advanced training for clinicians, researchers, and technical staff</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>These initiatives aim to strengthen the link between research and clinical practice while addressing emerging skill needs.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Training Approach</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Education and training at NIMSB are:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Developed with research groups, platforms, and partners</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Aligned with evolving scientific and technological priorities</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Focused on interdisciplinarity and career development</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 HTML;
