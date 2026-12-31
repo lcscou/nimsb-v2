@@ -58,6 +58,15 @@ function nimsb_register_block_styles(): void
 		)
 	);
 
+	// Core Group: Feature Card (elevated rounded card with flush top cover/media and text body).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-feature-card',
+			'label' => __('Feature Card', 'nimsb'),
+		)
+	);
+
 	// Core Group: Mesh Box (Light) (bordered rounded callout with blue mesh background).
 	register_block_style(
 		'core/group',
@@ -456,6 +465,17 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('faq', 'questions', 'accordion', 'help', 'about'),
 			'content'     => nimsb_faq_pattern_content(),
+		)
+	);
+
+	register_block_pattern(
+		'nimsb/strategic-research-areas',
+		array(
+			'title'       => __('Strategic Research Areas', 'nimsb'),
+			'description' => __('Medical Systems Biology overview, three research line feature cards with photographic covers, and the full-width NOVA IMSB @ iNOVA4Health section with embedded video.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('research', 'areas', 'strategic', 'inova4health', 'disease', 'models'),
+			'content'     => nimsb_strategic_research_areas_pattern_content(),
 		)
 	);
 }
@@ -1101,6 +1121,166 @@ HTML;
 <!-- wp:accordion -->
 <div role="group" class="wp-block-accordion">{$items_html}</div>
 <!-- /wp:accordion --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Strategic Research Areas page pattern using core blocks and reusable NIMSB Feature Cards.
+ */
+function nimsb_strategic_research_areas_pattern_content(): string
+{
+	$research_lines = array(
+		array(
+			'image'      => 'https://nimsb.unl.pt/wp-content/uploads/2026/06/nimsb_research_line1.jpg',
+			'title'      => 'Early Disease Detection:<br>Unveiling the First<br>Signs of Illness',
+			'paragraphs' => array(
+				'At the forefront of biomedical innovation, our research line on <strong>Early Disease Detection</strong> is dedicated to understanding the earliest molecular and cellular changes that mark the transition from health to disease. By deciphering these initial alterations, we aim to pave the way for groundbreaking advancements in medical diagnostics and preventive care.',
+				'Our primary objective is to delve deep into the biological processes that cause a cell to deviate from its healthy state, ultimately leading to disease onset. By identifying novel biomarkers through the study of molecular heterogeneity within patient cells, we strive to develop early detection tools that can intervene before symptoms appear, offering a critical window of opportunity for treatment.',
+				'To achieve these goals, we leverage cutting-edge technology platforms, including single-cell and spatial technologies, laser micro-dissection, high-throughput DNA sequencing, and mass spectrometry. These tools enable us to gather comprehensive data sets from patient samples, capturing the intricate molecular landscape that precedes disease.',
+				'Our research does not stop at data collection. We employ advanced statistical methods and machine learning algorithms to interpret this vast array of information. By correlating molecular changes with tissue and organ abnormalities, we can trace the path of disease progression, ultimately leading to the discovery of precise biomarkers for early detection.',
+				'Our mission is to revolutionize healthcare by detecting diseases at their inception, where intervention can be most effective, and lives can be transformed.',
+			),
+		),
+		array(
+			'image'      => 'https://nimsb.unl.pt/wp-content/uploads/2026/06/nimsb_research_line2.jpg',
+			'title'      => 'Creation of Novel Disease Models:<br>Pioneering the Future of<br>Therapeutic Discovery',
+			'paragraphs' => array(
+				'In the quest to revolutionize how we understand and treat diseases, our research line on <strong>Creation of Novel Disease Models</strong> is pushing the boundaries of biomedical science. By developing innovative in vitro models that closely replicate human physiology, we aim to create powerful tools for uncovering the mechanisms of disease and accelerating the discovery of new therapies.',
+				'Our goal is to establish physiologically relevant disease models using human cells and tissues derived from patients. These models serve as invaluable platforms for studying the intricate processes of disease progression in a controlled environment, providing insights that are directly translatable to patient care.',
+				'To achieve these objectives, we are at the forefront of developing cutting-edge protocols for generating organoid cultures or organ-on-chip systems. These microphysiological systems, derived from both healthy and diseased cells, are designed to mimic the complex processes of cell differentiation, tissue composition, and organ physiology found in vivo. By replicating the progression of disease within these models, we can closely study the biological changes that occur, enabling the identification of novel therapeutic targets.',
+				'Our approach is deeply integrated with the advanced technologies used in our early disease detection projects, ensuring a comprehensive characterization of the models we create. We employ a range of techniques, including single-cell and spatial technologies, high-throughput DNA sequencing, and mass spectrometry, to analyze these models in detail.',
+				'Finally, we intend to assess the predictive power of our models by comparing their therapeutic responses to those observed in actual patients. This evaluation is crucial for validating the models as reliable tools for drug testing and personalized medicine.',
+				'We want to lead the charge in creating next-generation disease models that are set to transform therapeutic discovery and pave the way for more effective treatments tailored to individual patients.',
+			),
+		),
+		array(
+			'image'      => 'https://nimsb.unl.pt/wp-content/uploads/2026/06/nimsb_research_line3.jpg',
+			'title'      => 'Novel Therapeutic Strategies:<br>Shaping the Future of<br>Precision Medicine',
+			'paragraphs' => array(
+				'In our relentless pursuit of breakthroughs in healthcare, the <strong>Novel Therapeutic Strategies</strong> research line is dedicated to discovering and validating cutting-edge treatments that hold the promise of transforming patient outcomes. By identifying new drug targets and developing innovative therapies, we aim to lead the way in precision medicine, offering hope to those facing the most challenging diseases.',
+				'Our primary objective is to identify novel drug targets and develop therapeutic approaches that can effectively intervene in disease processes. By pinpointing the genes, proteins, and pathways that are altered in diseased states, we open new avenues for targeted treatments that could revolutionize how we combat illness.',
+				'To achieve these ambitious goals, we harness the power of multi-omics technologies and advanced data science tools. By analyzing patient samples and organoid disease models, we can uncover the molecular and cellular changes that drive disease, revealing potential drug targets with unprecedented precision.',
+				'Our approach is deeply rooted in the use of advanced patient-derived in vitro disease models. These models serve as testbeds for evaluating the efficacy of drugs and molecular interventions aimed at the identified targets. By observing how these interventions influence the course of disease within these models, we can rapidly advance the development of promising therapies.',
+				'We go further by meticulously characterizing the responses of these disease models before and after treatment. This comprehensive profiling provides critical insights into the molecular and cellular shifts that occur, guiding the refinement of therapeutic strategies and the creation of predictive tools that can inform clinical decision-making.',
+				'We want to shape the future of medicine by developing novel therapeutic strategies that are as precise as they are powerful, bringing us closer to a world where every patient receives the treatment they need, exactly when they need it.',
+			),
+		),
+	);
+
+	$cards_markup = '';
+	foreach ($research_lines as $line) {
+		$image_url   = esc_url($line['image']);
+		$body_markup = '';
+		foreach ($line['paragraphs'] as $paragraph) {
+			$body_markup .= "<!-- wp:paragraph -->\n<p>{$paragraph}</p>\n<!-- /wp:paragraph -->\n\n";
+		}
+		$body_markup = trim($body_markup);
+
+		$cards_markup .= <<<HTML
+<!-- wp:group {"className":"is-style-nimsb-feature-card","backgroundColor":"white","textColor":"primary","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-feature-card has-primary-color has-white-background-color has-text-color has-background"><!-- wp:cover {"url":"{$image_url}","dimRatio":30,"overlayColor":"primary-dark","isUserOverlayColor":true,"minHeight":260,"minHeightUnit":"px","contentPosition":"center left","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-cover has-custom-content-position is-position-center-left" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60);min-height:260px"><img class="wp-block-cover__image-background" alt="" src="{$image_url}" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-primary-dark-background-color has-background-dim-30 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":2,"textColor":"white","fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-white-color has-text-color has-x-large-font-size">{$line['title']}</h2>
+<!-- /wp:heading --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)">{$body_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}}} -->
+<h1 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--50)">Strategic Research Areas</h1>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Medical Systems Biology approaches</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB aims to pioneer excellent interdisciplinary research to detect the earliest cellular changes that cause the onset of disease. Such unprecedented, sensitive and precise detection is made possible by the emergence and integration of new breakthrough technologies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Timely detection and successful treatment of disease depend crucially on understanding and defining when, why, and how cells deviate from healthy states in specific patient groups, based on their genetic background and environmental history. Health research in diverse human populations is key for more inclusive and precise treatments within Europe and worldwide. Discovering the earliest causative pathological cellular changes will be translated through proactive innovation programs into novel diagnostics with increased accuracy for disease detection even before symptoms arise, creating unforeseen therapeutic opportunities to intercept disease and cure patients, before irreparable damage to tissues and organs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NOVA IMSB have identified three major challenges where breakthrough medical systems biology approaches have the greatest potential to benefit patients:</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+{$cards_markup}</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|40"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"level":2,"textColor":"white","fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-white-color has-text-color has-x-large-font-size">NOVA IMSB @ iNOVA4Health</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In January 2025, NOVA IMSB Research is set to join to iNOVA4Health Research Unit rated as Excellent by the Portuguese Foundation for Science and Technology (FCT).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-lilac-color"><strong>iNOVA4Health</strong></mark> is a translational medicine programme organizing the efforts of biomedical researchers involved in:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>biological understanding of disease, lead compounds and biopharmaceuticals pre-discovery;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>technological scientists involved in preclinical development;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>clinicians involved in early clinical and first-in-man clinical trials from institutions within NOVA University Lisbon.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The programme has a strong emphasis on developing therapies to promote healthy ageing and targeting chronic diseases that are responsible for two thirds of deaths worldwide and a major burden on healthcare systems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>iNOVA4Health comprises four partners which, from 2025, will be extended to five with the integration of NIMSB within the consortium:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>The <a href="https://www.ibet.pt/" target="_blank" rel="noopener noreferrer">Instituto de Biologia Experimental e Tecnológica (iBET)</a> is a private, non-profit entity created in 1989 and is specialized in biology research and drug discovery/ bioprocess development. As a Biotechnology Research Organization, iBET acts as an interface between academic and private institutions while also creating and organizing autonomous knowledge and expertise;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The <a href="https://www.itqb.unl.pt" target="_blank" rel="noopener noreferrer">Instituto de Tecnologia Química e Biológica António Xavier (ITQB NOVA)</a> is an academic research centre of NOVA University Lisbon. Its mission is to carry out scientific research and postgraduate teaching in chemistry, life sciences, and associated technologies, while also serving the community and promoting science and technology;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The <a href="https://www.nms.unl.pt/en-us/faculty" target="_blank" rel="noopener noreferrer">NOVA Medical School (NMS)</a> was created in 1977 and is the medical school of NOVA University Lisbon. NMS has a significant number of groups of excellence in biomedicine, translational research, clinical research, and epidemiology and services working under a collaborative spirit devoted to understanding a variety of chronic pathologies, from diabetes to rare auto-immune diseases;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The <a href="https://www.ipolisboa.min-saude.pt/en/" target="_blank" rel="noopener noreferrer">Instituto Português de Oncologia Francisco Gentil (IPOLFG)</a> created in 1923, is a multidisciplinary cancer center for research, education, prevention, diagnosis, treatment and rehabilitation.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"textColor":"lilac"} -->
+<p class="has-lilac-color has-text-color" style="margin-top:var(--wp--preset--spacing--50);font-weight:700">Find out more about what iNOVA4Health has to offer, watching the institutional video.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=uQ4UPRNZabc","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=uQ4UPRNZabc
+</div></figure>
+<!-- /wp:embed --></div>
 <!-- /wp:group -->
 HTML;
 }

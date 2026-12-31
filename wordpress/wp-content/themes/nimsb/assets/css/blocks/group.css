@@ -76,6 +76,34 @@
 	margin-bottom: 0;
 }
 
+/* Core Group: Feature Card (elevated rounded card with flush top media/cover + padded body) */
+.wp-block-group.is-style-nimsb-feature-card {
+	box-sizing: border-box;
+	overflow: hidden;
+	padding: 0;
+	border-radius: var(--wp--custom--radius--card, 2rem);
+	box-shadow: 0 0 32px rgba(0, 0, 0, 0.14);
+}
+
+.wp-block-group.is-style-nimsb-feature-card:not(.has-background) {
+	background-color: var(--wp--preset--color--white, #ffffff);
+}
+
+.wp-block-group.is-style-nimsb-feature-card:not(.has-text-color) {
+	color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.is-style-nimsb-feature-card > .wp-block-cover {
+	margin-top: 0;
+	margin-bottom: 0;
+	border-radius: 0;
+}
+
+.wp-block-group.is-style-nimsb-feature-card > .wp-block-group:last-child {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
 /* Core Group: Mesh Callout Boxes (Light & Blue) */
 .wp-block-group.is-style-nimsb-mesh-light,
 .wp-block-group.is-style-nimsb-mesh-blue {
