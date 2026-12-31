@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/patterns/lets-talk-about.php';
+
 /**
  * Registers NIMSB theme block styles on WordPress core blocks and
  * reusable block patterns for Support Units layouts.
@@ -553,6 +555,17 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('oeiras', 'campus', 'life science', 'impact', 'forecast', 'numbers'),
 			'content'     => nimsb_oeiras_life_science_campus_pattern_content(),
+		)
+	);
+
+	register_block_pattern(
+		'nimsb/lets-talk-about',
+		array(
+			'title'       => __('Let’s Talk About', 'nimsb'),
+			'description' => __('The New Era of Healthcare section with Open/Close all controls, light mesh background, and 11 illustrated biomedical topics in a NIMSB accordion.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('lets talk about', 'healthcare', 'precision medicine', 'ai', 'omics', 'accordion'),
+			'content'     => nimsb_lets_talk_about_pattern_content(),
 		)
 	);
 }
