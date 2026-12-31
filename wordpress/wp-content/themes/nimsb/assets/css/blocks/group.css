@@ -30,19 +30,99 @@
 }
 
 .wp-block-group.is-style-nimsb-bordered-box > .nimsb-accordion-controls:last-child,
-.wp-block-group.is-style-nimsb-bordered-box > .wp-block-nimsb-accordion-controls:last-child {
+.wp-block-group.is-style-nimsb-bordered-box > .wp-block-nimsb-accordion-controls:last-child,
+.wp-block-group.is-style-nimsb-bordered-box > .wp-block-buttons:last-child,
+.wp-block-group.is-style-nimsb-card > .wp-block-buttons:last-child,
+.wp-block-group.is-style-nimsb-card > .nimsb-card-footer:last-child {
 	margin-top: auto;
 	padding-top: 1rem;
 }
 
-/* Allow bordered boxes inside columns (e.g. Internal & Financial Services) to stretch to match adjacent cards */
-.wp-block-column:has(> .wp-block-group.is-style-nimsb-bordered-box) {
+/* Allow bordered boxes and cards inside columns to stretch to equal height */
+.wp-block-column:has(> .wp-block-group.is-style-nimsb-bordered-box),
+.wp-block-column:has(> .wp-block-group.is-style-nimsb-card) {
 	display: flex;
 	flex-direction: column;
 }
 
-.wp-block-column > .wp-block-group.is-style-nimsb-bordered-box {
+.wp-block-column > .wp-block-group.is-style-nimsb-bordered-box,
+.wp-block-column > .wp-block-group.is-style-nimsb-card {
 	flex: 1 1 auto;
+}
+
+/* Core Group: Solid / Surface Card (consistent radius, padding, and equal-height flex) */
+.wp-block-group.is-style-nimsb-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border-radius: var(--wp--custom--radius--card, 2rem);
+}
+
+:where(.wp-block-group.is-style-nimsb-card) {
+	padding: 1.5rem;
+}
+
+.wp-block-group.is-style-nimsb-card > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-group.is-style-nimsb-card > :last-child {
+	margin-bottom: 0;
+}
+
+.wp-block-group.is-style-nimsb-card .wp-block-image {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* Core Group: Mesh Callout Boxes (Light & Blue) */
+.wp-block-group.is-style-nimsb-mesh-light,
+.wp-block-group.is-style-nimsb-mesh-blue {
+	box-sizing: border-box;
+	border-radius: var(--wp--custom--radius--card, 2rem);
+	border: 1px solid var(--wp--preset--color--primary, #0047d4);
+	background-size: 124%;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+:where(.wp-block-group.is-style-nimsb-mesh-light, .wp-block-group.is-style-nimsb-mesh-blue) {
+	padding: clamp(1.75rem, 3vw, 3rem);
+}
+
+.wp-block-group.is-style-nimsb-mesh-light {
+	background-image: url("../../images/backgrounds/bg-blue-mesh.svg");
+}
+
+.wp-block-group.is-style-nimsb-mesh-light:not(.has-background) {
+	background-color: var(--wp--preset--color--white, #ffffff);
+}
+
+.wp-block-group.is-style-nimsb-mesh-light:not(.has-text-color) {
+	color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.is-style-nimsb-mesh-blue {
+	background-image: url("../../images/backgrounds/bg-white-mesh.svg");
+}
+
+.wp-block-group.is-style-nimsb-mesh-blue:not(.has-background) {
+	background-color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.is-style-nimsb-mesh-blue:not(.has-text-color) {
+	color: var(--wp--preset--color--white, #ffffff);
+}
+
+.wp-block-group.is-style-nimsb-mesh-light > :first-child,
+.wp-block-group.is-style-nimsb-mesh-blue > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-group.is-style-nimsb-mesh-light > :last-child,
+.wp-block-group.is-style-nimsb-mesh-blue > :last-child {
+	margin-bottom: 0;
 }
 
 .wp-block-columns.nimsb-support-unit-lead-row {

@@ -49,6 +49,33 @@ function nimsb_register_block_styles(): void
 		)
 	);
 
+	// Core Group: Card (rounded equal-height card adaptable to any palette background).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-card',
+			'label' => __('Card', 'nimsb'),
+		)
+	);
+
+	// Core Group: Mesh Box (Light) (bordered rounded callout with blue mesh background).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-mesh-light',
+			'label' => __('Mesh Box (Light)', 'nimsb'),
+		)
+	);
+
+	// Core Group: Mesh Box (Blue) (primary blue rounded callout with white mesh background).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-mesh-blue',
+			'label' => __('Mesh Box (Blue)', 'nimsb'),
+		)
+	);
+
 	// Core Group: Staggered Vision Grid (two-column staggered editorial layout with decorative blobs).
 	register_block_style(
 		'core/group',
@@ -349,5 +376,360 @@ HTML;
 			'content'     => $vision_mission_values_content,
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/data-management-plan',
+		array(
+			'title'       => __('Data Management Plan', 'nimsb'),
+			'description' => __('Complete Open Science & Research Data Management layout with mesh callouts, action areas, lifecycle steps, foundations cards, FAIR principles, and public deliverables.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('data', 'management', 'plan', 'open science', 'fair', 'deliverables'),
+			'content'     => nimsb_data_management_plan_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
+
+/**
+ * Builds the Data Management Plan page pattern using core blocks and reusable NIMSB block styles.
+ */
+function nimsb_data_management_plan_pattern_content(): string
+{
+	$dmp_pdf_url  = esc_url(get_theme_file_uri('assets/documents/nimsb_DMP_v1.pdf'));
+	$ospg_pdf_url = esc_url(get_theme_file_uri('assets/documents/nimsb_OSPG_v1.pdf'));
+	$contacts_url = esc_url(home_url('/contacts/'));
+
+	$icon_open_access   = esc_url(get_theme_file_uri('assets/images/icons/open-access.svg'));
+	$icon_fair_data     = esc_url(get_theme_file_uri('assets/images/icons/fair-research-data.svg'));
+	$icon_sharing       = esc_url(get_theme_file_uri('assets/images/icons/responsible-sharing.svg'));
+	$icon_reproducible  = esc_url(get_theme_file_uri('assets/images/icons/reproducible-research.svg'));
+	$icon_skills        = esc_url(get_theme_file_uri('assets/images/icons/skills-engagement.svg'));
+	$icon_check_circle  = esc_url(get_theme_file_uri('assets/images/icons/icon-check-circle.svg'));
+
+	$areas = array(
+		array(
+			'icon'  => $icon_open_access,
+			'width' => '35px',
+			'title' => 'Open<br>Access',
+			'text'  => 'Supporting open access to scientific publications and the responsible dissemination of research results.',
+		),
+		array(
+			'icon'  => $icon_fair_data,
+			'width' => '25px',
+			'title' => 'FAIR Research Data',
+			'text'  => 'Promoting data that are Findable, Accessible, Interoperable and Reusable throughout the research lifecycle.',
+		),
+		array(
+			'icon'  => $icon_sharing,
+			'width' => '35px',
+			'title' => 'Responsible Sharing',
+			'text'  => 'Enabling research outputs to be shared and reused while respecting ethical, legal and legitimate access restrictions.',
+		),
+		array(
+			'icon'  => $icon_reproducible,
+			'width' => '35px',
+			'title' => 'Reproducible Research',
+			'text'  => 'Encouraging clear documentation, metadata, protocols, software and workflows that support transparency.',
+		),
+		array(
+			'icon'  => $icon_skills,
+			'width' => '35px',
+			'title' => 'Skills &amp; Engagement',
+			'text'  => 'Building Open Science and data management awareness through guidance, training, collaboration and public engagement.',
+		),
+	);
+
+	$areas_markup = '';
+	foreach ($areas as $area) {
+		$areas_markup .= <<<HTML
+<!-- wp:group {"className":"is-style-nimsb-card","backgroundColor":"primary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-primary-background-color has-text-color has-background"><!-- wp:image {"width":"{$area['width']}","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{$area['icon']}" alt="" style="width:{$area['width']}"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":5,"style":{"spacing":{"margin":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|30"}}},"textColor":"accent-bright"} -->
+<h5 class="wp-block-heading has-accent-bright-color has-text-color" style="margin-top:var(--wp--preset--spacing--40);margin-bottom:var(--wp--preset--spacing--30)">{$area['title']}</h5>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">{$area['text']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	$lifecycle_steps = array(
+		array('title' => '01. PLAN', 'text' => 'Define responsibilities and data needs.'),
+		array('title' => '02. COLLECT', 'text' => 'Record methods and provenance.'),
+		array('title' => '03. ORGANISE', 'text' => 'Apply structured naming &amp; documentation.'),
+		array('title' => '04. STORE &amp; PROTECT', 'text' => 'Use appropriate storage &amp; access controls.'),
+		array('title' => '05. SHARE &amp; PRESERVE', 'text' => 'Select suitable repositories &amp; licences.'),
+		array('title' => '06. REUSE', 'text' => 'Support discovery &amp; new research.'),
+	);
+
+	$lifecycle_markup = '';
+	foreach ($lifecycle_steps as $step) {
+		$lifecycle_markup .= <<<HTML
+<!-- wp:group {"className":"is-style-nimsb-card","backgroundColor":"primary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-primary-background-color has-text-color has-background"><!-- wp:heading {"level":6,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}},"textColor":"accent-bright"} -->
+<h6 class="wp-block-heading has-accent-bright-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--20)">{$step['title']}</h6>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">{$step['text']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	$foundations = array(
+		array(
+			'title'  => 'Electronic Laboratory Notebooks',
+			'text'   => 'NIMSB is implementing eLabFTW as its institutional Electronic Laboratory Notebook solution. Electronic laboratory notebooks can strengthen experimental documentation, traceability, collaboration and reproducibility by connecting protocols, samples, observations and related research outputs.',
+			'footer' => 'Structured documentation &amp; sample traceability',
+		),
+		array(
+			'title'  => 'FAIR Data and Metadata',
+			'text'   => 'NIMSB promotes high-quality metadata, persistent identifiers (PIDs) and appropriate domain standards to improve the discovery, interpretation, citation and reuse of research outputs across global biomedical networks.',
+			'footer' => 'Standardized schema &amp; persistent identifiers',
+		),
+		array(
+			'title'  => 'Trusted Repositories &amp; Preservation',
+			'text'   => 'Research outputs should be deposited in appropriate trusted repositories whenever possible. Priority is given to discipline-specific repositories (bioimaging, genomics, proteomics), followed by national, institutional and trusted multidisciplinary platforms.',
+			'footer' => 'Domain-specific &amp; national repository alignment',
+		),
+	);
+
+	$foundations_markup = '';
+	foreach ($foundations as $item) {
+		$foundations_markup .= <<<HTML
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"backgroundColor":"white","textColor":"primary","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-primary-color has-white-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"700","textTransform":"uppercase","letterSpacing":"1px"},"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}},"textColor":"accent","fontSize":"small"} -->
+<p class="has-accent-color has-text-color has-small-font-size" style="margin-bottom:var(--wp--preset--spacing--20);font-weight:700;letter-spacing:1px;text-transform:uppercase">Implementation Active</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4,"style":{"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|40"}}}} -->
+<h4 class="wp-block-heading" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--40)">{$item['title']}</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>{$item['text']}</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"nimsb-card-footer","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group nimsb-card-footer"><!-- wp:image {"width":"30px","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full is-resized"><img src="{$icon_check_circle}" alt="" style="width:30px"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"fontSize":"small"} -->
+<p class="has-small-font-size" style="margin-top:0;margin-bottom:0">{$item['footer']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+HTML;
+	}
+
+	$fair_items = array(
+		array('letter' => 'F', 'title' => 'Findable', 'text' => 'Described with rich metadata and persistent identifiers (DOIs, ORCIDs).'),
+		array('letter' => 'A', 'title' => 'Accessible', 'text' => 'Retrievable by standard protocols under clear authorization conditions.'),
+		array('letter' => 'I', 'title' => 'Interoperable', 'text' => 'Structured using controlled vocabularies and open formats.'),
+		array('letter' => 'R', 'title' => 'Reusable', 'text' => 'Documented with precise provenance and clear usage licences.'),
+	);
+
+	$fair_markup = '';
+	foreach ($fair_items as $fair) {
+		$fair_markup .= <<<HTML
+<!-- wp:group {"className":"is-style-nimsb-card","backgroundColor":"primary","textColor":"white","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-white-color has-primary-background-color has-text-color has-background"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"700","lineHeight":"1.1"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|20"}}},"textColor":"accent","fontSize":"x-large"} -->
+<p class="has-accent-color has-text-color has-x-large-font-size" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--20);font-weight:700;line-height:1.1">{$fair['letter']}</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":6,"style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"top":"0","bottom":"var:preset|spacing|20"}}},"textColor":"white"} -->
+<h6 class="wp-block-heading has-white-color has-text-color" style="margin-top:0;margin-bottom:var(--wp--preset--spacing--20);font-weight:700">{$fair['title']}</h6>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">{$fair['text']}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+HTML;
+	}
+
+	return <<<HTML
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|70"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":2,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h2 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Open Science &amp; Research Data Management</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NIMSB is committed to making research more transparent, accessible, reproducible and reusable. We integrate Open Science and responsible Research Data Management throughout the research lifecycle, while protecting personal data, confidential information, intellectual property and other legitimate restrictions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"blockGap":"var:preset|spacing|40","margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="{$dmp_pdf_url}" target="_blank" rel="noopener noreferrer">View Data Management Plan</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="{$ospg_pdf_url}" target="_blank" rel="noopener noreferrer">View Open Science Policy</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"is-style-nimsb-mesh-light","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-mesh-light"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Open and responsible research at NIMSB</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open Science strengthens research quality, collaboration and societal impact by making knowledge and research outputs accessible and reusable whenever appropriate. At NIMSB, Open Science is supported by responsible data management, research integrity, Open Access, FAIR principles and the long-term preservation of research outputs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our approach is aligned with European and national Open Science expectations and with initiatives including Horizon Europe, the European Open Science Cloud, OpenAIRE, FCT and national research infrastructures. Openness is implemented responsibly, taking account of ethical, legal, contractual, security and intellectual property requirements.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Areas of action</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open Science strengthens research quality, collaboration and societal impact by making knowledge and research outputs accessible and reusable whenever appropriate. At NIMSB, Open Science is supported by responsible data management, research integrity, Open Access, FAIR principles and the long-term preservation of research outputs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our approach is aligned with European and national Open Science expectations and with initiatives including Horizon Europe, the European Open Science Cloud, OpenAIRE, FCT and national research infrastructures. Openness is implemented responsibly, taking account of ethical, legal, contractual, security and intellectual property requirements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50","margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"grid","minimumColumnWidth":"14rem"}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)">{$areas_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Supporting the research data lifecycle</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Responsible data management begins when research is planned and continues through data collection, documentation, storage, analysis, sharing, preservation and reuse. NIMSB is developing a coordinated framework to support researchers across these stages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50","margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"grid","minimumColumnWidth":"20rem"}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)">{$lifecycle_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"level":3,"textColor":"accent-bright"} -->
+<h3 class="wp-block-heading has-accent-bright-color has-text-color">Building the foundations for better research data</h3>
+<!-- /wp:heading -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns">{$foundations_markup}</div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"className":"is-style-nimsb-card","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60","right":"var:preset|spacing|60"}}},"backgroundColor":"white","textColor":"primary","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-card has-primary-color has-white-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":4,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}}} -->
+<h4 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--20)">FAIR Principles at a Glance</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Operationalizing data stewardship across four core dimensions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50","margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"grid","minimumColumnWidth":"15rem"}} -->
+<div class="wp-block-group" style="margin-top:var(--wp--preset--spacing--50)">{$fair_markup}</div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|30","right":"var:preset|spacing|30"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"constrained","contentSize":"1320px","wideSize":"1320px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--30)"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Our policies and commitments</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NIMSB’s public deliverables describe the institutional framework for Open Science and Research Data Management. Together, they set out our principles, responsibilities, implementation direction and commitment to responsible, FAIR and reusable research.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"is-style-nimsb-bordered-box","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box"><!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Public Deliverables Status Note</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>These public deliverables reflect NIMSB’s current implementation framework (2024–2029) and will be updated as institutional services, technical platforms, and policy guidelines develop.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"is-style-nimsb-bordered-box","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}},"textColor":"accent"} -->
+<p class="has-accent-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--20);font-weight:700">Public Deliverable 2024–2029</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Data Management Plan</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The institutional framework for planning, organising, documenting, storing, protecting, sharing and preserving research data at NIMSB.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="{$dmp_pdf_url}" target="_blank" rel="noopener noreferrer">Read Document</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"className":"is-style-nimsb-bordered-box","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-bordered-box"><!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"bottom":"var:preset|spacing|20"}}},"textColor":"accent"} -->
+<p class="has-accent-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--20);font-weight:700">Public Deliverable 2024–2029</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading">Open Science Policy and Guidelines</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NIMSB’s principles and commitments concerning open research practices, Open Access, research integrity, training, public engagement and research assessment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="{$ospg_pdf_url}" target="_blank" rel="noopener noreferrer">Read Document</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"className":"is-style-nimsb-mesh-blue","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-mesh-blue"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}},"textColor":"accent"} -->
+<h3 class="wp-block-heading has-accent-color has-text-color" style="margin-bottom:var(--wp--preset--spacing--40)">Open Science and Data Management at NIMSB</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open Science and Research Data Management activities are coordinated through NIMSB’s Data Management and Research Computing support function. For institutional information, collaboration opportunities or questions concerning NIMSB’s public Open Science and data management framework, please contact us.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"className":"has-chevron-right"} -->
+<div class="wp-block-button has-chevron-right"><a class="wp-block-button__link wp-element-button" href="{$contacts_url}">Contact Us</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
