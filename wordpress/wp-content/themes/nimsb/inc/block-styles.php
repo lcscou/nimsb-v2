@@ -489,6 +489,17 @@ HTML;
 			'content'     => nimsb_clinical_science_initiative_pattern_content(),
 		)
 	);
+
+	register_block_pattern(
+		'nimsb/innovation-goals',
+		array(
+			'title'       => __('Innovation Goals', 'nimsb'),
+			'description' => __('Editorial overview of NOVA IMSB Systems Biology and Precision Medicine innovation goals.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('innovation', 'goals', 'systems biology', 'precision medicine'),
+			'content'     => nimsb_innovation_goals_pattern_content(),
+		)
+	);
 }
 add_action('init', 'nimsb_register_support_units_patterns');
 
@@ -1430,6 +1441,32 @@ function nimsb_clinical_science_initiative_pattern_content(): string
 
 <!-- wp:nimsb/team-members {$team_attrs_json} /--></div>
 <!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+}
+
+/**
+ * Builds the Innovation Goals page pattern using core blocks.
+ */
+function nimsb_innovation_goals_pattern_content(): string
+{
+	return <<<HTML
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|40"}}}} -->
+<h3 class="wp-block-heading" style="margin-bottom:var(--wp--preset--spacing--40)">Using Systems Biology and Precision Medicine to achieve Medical Innovation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A major barrier to the early detection and diagnosis of chronic diseases, as well as selecting the most effective therapy for an individual patient, is the insufficient understanding of the disease at the cellular level. Defining when, why, and how cells deviate from healthy states in stratified patient groups, is key for developing more inclusive and precise treatments.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The NOVA IMSB mission is to pioneer excellent interdisciplinary research aimed at detecting – with unprecedented precision – the earliest cellular changes that trigger the onset of disease. Such sensitive detection is made possible by the integration of new breakthrough technologies, including single-cell and spatial multi-omics, artificial intelligence, and patient-derived disease models, such as organoids and organs-on-a-chip.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ultimately, NOVA IMSB aims at translating new discoveries on early pathological causative cellular changes into novel diagnostics with increased accuracy for disease detection, thus generating unforeseen therapeutic opportunities to intercept disease before the occurrence of irreparable damage to tissues and organs.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 HTML;
 }
