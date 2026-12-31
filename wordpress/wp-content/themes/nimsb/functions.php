@@ -29,6 +29,7 @@ function nimsb_theme_setup(): void
 	add_editor_style(array(
 		'assets/css/global.css',
 		'assets/css/blocks/button.css',
+		'assets/css/blocks/heading.css',
 		'assets/css/blocks/group.css',
 		'assets/css/blocks/tabs.css',
 		'assets/css/blocks/accordion.css',

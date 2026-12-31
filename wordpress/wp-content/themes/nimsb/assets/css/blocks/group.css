@@ -49,3 +49,114 @@
 	gap: 1rem;
 	align-items: stretch;
 }
+
+/* Core Group: Staggered Vision Grid (Vision, mission and values editorial layout) */
+
+body:has(.is-style-nimsb-vision-grid) {
+	overflow-x: clip;
+}
+
+.wp-block-group.is-style-nimsb-vision-grid {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 2.5rem 2rem;
+	padding-block: 3rem;
+}
+
+.wp-block-group.is-style-nimsb-vision-grid:not(.has-text-color) {
+	color: var(--wp--preset--color--primary, #0047d4);
+}
+
+.wp-block-group.is-style-nimsb-vision-grid > p {
+	position: relative;
+	flex: 1 1 100%;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group {
+	flex: 1 1 calc(50% - 1rem);
+	max-width: 100%;
+	min-width: min(300px, 100%);
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group > p:last-child {
+	margin-bottom: 0;
+}
+
+@media screen and (min-width: 768px) {
+	.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group:nth-child(2) {
+		position: relative;
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group:nth-child(2)::after {
+		content: "";
+		position: absolute;
+		bottom: -162px;
+		left: -185px;
+		width: 290px;
+		height: 215px;
+		background-image: url("../../images/blobs/blob4.svg");
+		background-size: contain;
+		background-repeat: no-repeat;
+		transform: scaleX(-1);
+		pointer-events: none;
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group:nth-child(odd) {
+		margin-top: 70px;
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group:nth-child(2n + 4) {
+		position: relative;
+		left: 11%;
+		max-width: calc(100% - 11%);
+	}
+}
+
+@media screen and (hover: hover) and (min-width: 768px) {
+	.wp-block-group.is-style-nimsb-vision-grid > p::before,
+	.wp-block-group.is-style-nimsb-vision-grid > p::after {
+		content: "";
+		position: absolute;
+		background-size: contain;
+		background-repeat: no-repeat;
+		pointer-events: none;
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > p::before {
+		top: -120px;
+		right: -380px;
+		width: 340px;
+		height: 285px;
+		background-image: url("../../images/blobs/blob4.svg");
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > p::after {
+		bottom: -110px;
+		right: -220px;
+		width: 80px;
+		height: 80px;
+		background-image: url("../../images/blobs/blob1.svg");
+	}
+}
+
+@media screen and (max-width: 768px) {
+	.wp-block-group.is-style-nimsb-vision-grid {
+		gap: 3rem;
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group:nth-child(odd) {
+		margin-top: 0;
+	}
+
+	.wp-block-group.is-style-nimsb-vision-grid > .wp-block-group:nth-child(2n + 4) {
+		left: 0;
+		max-width: 100%;
+	}
+}

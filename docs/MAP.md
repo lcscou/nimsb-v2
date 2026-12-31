@@ -36,8 +36,9 @@ Todos os blocos do tema `nimsb` pertencem a categoria `nimsb-layout` (`NIMSB Lay
 - `core/navigation-submenu` & `core/navigation-link`: `inc/navigation-enhancements.php` + `assets/js/navigation-editor.js` (itens sem link, titulos de coluna, estilo por item).
 - `core/button`: `assets/js/button-editor.js` + `assets/css/blocks/button.css` + estilo `Hollow` (`is-style-nimsb-hollow`) em `inc/block-styles.php`.
 - `core/tabs` & `core/accordion`: estilos default NIMSB (`nimsb-cards`, `nimsb-support`) + variante `Plain` (`is-style-plain`) em `inc/block-styles.php`, `assets/css/blocks/{tabs,accordion}.css`.
-- `core/group`: estilo `Bordered Box` (`is-style-nimsb-bordered-box`) em `inc/block-styles.php` + `assets/css/blocks/group.css`.
-- **Patterns do tema (`inc/block-styles.php`, categoria `nimsb`):** `nimsb/support-units-tabs`, `nimsb/support-unit-tab-standard`, `nimsb/support-unit-tab-with-lead`.
+- `core/group`: estilos `Bordered Box` (`is-style-nimsb-bordered-box`) e `Staggered Vision Grid` (`is-style-nimsb-vision-grid`) em `inc/block-styles.php` + `assets/css/blocks/group.css` + `assets/images/blobs/blob{1,4}.svg`.
+- `core/heading`: estilo `Pill` (`is-style-nimsb-pill`) em `inc/block-styles.php` + `assets/css/blocks/heading.css`.
+- **Patterns do tema (`inc/block-styles.php`, categoria `nimsb`):** `nimsb/support-units-tabs`, `nimsb/support-unit-tab-standard`, `nimsb/support-unit-tab-with-lead`, `nimsb/vision-mission-values`.
 - `core/video`: suporte a `border.radius` em `functions.php`.
 - `core/heading`, `core/post-title`, `core/query-title`: `letterSpacing` e `textTransform` expostos por padrao em `functions.php`.
 - `core/post-featured-image` (no archive de `news`): filtro em `inc/news-archive.php` para fallback SCF `list_image` e placeholder.
@@ -77,4 +78,4 @@ Todos os CPTs tem `show_in_rest: true`.
 
 ## 5. Cascata de CSS
 
-- Fonte de verdade: `assets/css/theme.css` (31 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.
+- Fonte de verdade: `assets/css/theme.css` (32 `@import`) espelhado exatamente em `add_editor_style()` no `functions.php`. Valide com `node scripts/verify-nimsb.mjs`.

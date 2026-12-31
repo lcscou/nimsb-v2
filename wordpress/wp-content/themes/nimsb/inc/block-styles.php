@@ -49,6 +49,24 @@ function nimsb_register_block_styles(): void
 		)
 	);
 
+	// Core Group: Staggered Vision Grid (two-column staggered editorial layout with decorative blobs).
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'nimsb-vision-grid',
+			'label' => __('Staggered Vision Grid', 'nimsb'),
+		)
+	);
+
+	// Core Heading: Pill badge heading (solid primary blue pill with white uppercase text).
+	register_block_style(
+		'core/heading',
+		array(
+			'name'  => 'nimsb-pill',
+			'label' => __('Pill', 'nimsb'),
+		)
+	);
+
 	// Core Button: Hollow pill button matching the legacy .btn__hollow style.
 	register_block_style(
 		'core/button',
@@ -268,6 +286,67 @@ HTML;
 			'categories'  => array('nimsb'),
 			'keywords'    => array('support', 'units', 'tabs', 'accordion', 'team'),
 			'content'     => $tabs_section_content,
+		)
+	);
+
+	$vision_page_title = esc_html__('Vision, mission and values', 'nimsb');
+	$vision_heading    = esc_html__('Our vision', 'nimsb');
+	$mission_heading   = esc_html__('Our mission', 'nimsb');
+	$values_heading    = esc_html__('Our values', 'nimsb');
+	$vision_text       = esc_html__('NOVA IMSB will become a leading international Centre of Excellence (CoE) in the development, integration, and application of state-of-the-art systems biology approaches to medical research and innovation, contributing to the development of early diagnostics and advanced therapeutic solutions to deliver real Precision Medicine to patients.', 'nimsb');
+	$mission_text      = esc_html__('These innovative approaches will diminish mortality rates, enhance quality of life, elevate research and innovation intensity, and foster national socioeconomic advancement, thus fortifying Portugal’s competitive stance both within Europe and on a global scale. NIMSB will collaborate with a comprehensive ecosystem including NOVA Institutes and Schools, affiliated Hospitals and multiple quadruple-helix stakeholders, to achieve critical mass, to establish a Precision Medicine infrastructure and develop education and training programs that will prepare researchers and healthcare practitioners for the future.', 'nimsb');
+	$values_text       = esc_html__('NIMSB is committed to foster excellence in research, innovation, and interdisciplinary collaboration, aimed at advancing medical knowledge and improving patient outcomes with a steadfast dedication to integrity and ethical conduct.', 'nimsb');
+
+	$vision_mission_values_content = <<<HTML
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">{$vision_page_title}</h1>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"is-style-nimsb-vision-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-nimsb-vision-grid"><!-- wp:paragraph -->
+<p>The NOVA institute for Medical Systems Biology (NOVA IMSB) is a partnership between <strong><a href="https://www.unl.pt/" target="_blank" rel="noopener noreferrer">NOVA University Lisbon</a></strong> (NOVA) and <strong><a href="https://www.mdc-berlin.de/" target="_blank" rel="noopener noreferrer">Max Delbrück Center for Molecular Medicine</a></strong> (MDC) supported by the European Union (Teaming for Excellence – Horizon Europe), the Portuguese Government and the Municipality of Oeiras.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"is-style-nimsb-pill"} -->
+<h3 class="wp-block-heading is-style-nimsb-pill">{$vision_heading}</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>{$vision_text}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"is-style-nimsb-pill"} -->
+<h3 class="wp-block-heading is-style-nimsb-pill">{$mission_heading}</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>{$mission_text}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"is-style-nimsb-pill"} -->
+<h3 class="wp-block-heading is-style-nimsb-pill">{$values_heading}</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>{$values_text}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+HTML;
+
+	register_block_pattern(
+		'nimsb/vision-mission-values',
+		array(
+			'title'       => __('Vision, Mission & Values', 'nimsb'),
+			'description' => __('Staggered two-column Vision, Mission, and Values layout with pill headings and decorative blobs.', 'nimsb'),
+			'categories'  => array('nimsb'),
+			'keywords'    => array('vision', 'mission', 'values', 'about', 'pillars'),
+			'content'     => $vision_mission_values_content,
 		)
 	);
 }
